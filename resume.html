@@ -53,7 +53,7 @@
        data-edition="day" in the markup, so it is paper in either edition)
        on the plain ground. The sheet is set at its printed size in inches
        and points, so a wide screen shows the page the PDF prints, line for
-       line. render-resume-pdf.js prints it to the six PDFs. */
+       line. render-resume-pdf.js prints it to the seven PDFs. */
     .resume-desk { padding-bottom: var(--space-8); }
 
     /* The tool bar: back to the site, then the PDF and the one orange button.
@@ -79,9 +79,9 @@
     .resume-sheet a { color: inherit; text-decoration-color: var(--rule); }
     .resume-sheet a:hover { text-decoration-color: var(--spot); }
     .resume-sheet strong { font-weight: 600; }
-    /* Four sheets share this one: Proptech (the default), Payments, which
-       the Payments, AI-Native and General versions print, Clipboard, and
-       Mixer, the Payments sheet with bold on numbers only.
+    /* Five sheets share this one: Proptech (the default), Payments, which
+       the Payments, AI-Native and General versions print, Clipboard, Mixer
+       (the Payments sheet with bold on numbers only) and GPX.
        Lines that belong to some carry data-sheet, naming them with spaces
        between; the script hides the rest with [hidden], and the markup
        ships with the default's showing. */
@@ -274,28 +274,32 @@
             <h1 class="resume-name">Ben Siverly</h1>
             <p class="resume-role" id="roleTitle">Product Manager · Proptech, Data Platforms &amp; AI</p>
             <p class="resume-tagline" data-sheet="clipboard" hidden>Technical PM · Recovering Data Scientist · Decisions in writing</p>
+            <p class="resume-tagline" data-sheet="gpx" hidden>Technical PM · Recovering Data Scientist</p>
           </div>
           <ul class="resume-contact">
             <li data-sheet="proptech clipboard">San Mateo, CA</li>
             <li data-sheet="payments mixer" hidden>San Francisco Bay Area</li>
+            <li data-sheet="gpx" hidden>San Mateo, CA (SF Bay Area)</li>
             <li><a href="mailto:benjaminsiverly@gmail.com">benjaminsiverly@gmail.com</a></li>
             <li><a href="https://www.linkedin.com/in/be-ns/">linkedin.com/in/be-ns</a></li>
             <li><a href="https://github.com/be-ns">github.com/be-ns</a> &middot; <a href="https://bensiverly.com">bensiverly.com</a></li>
           </ul>
         </header>
         <p class="resume-summary" data-sheet="proptech">Data scientist turned PM. Nearly four years in proptech. I turn messy, regulated data into decisions people can trust, for parties who don’t fully trust each other and can’t afford to be wrong.</p>
+        <p class="resume-summary" data-sheet="gpx" hidden>Product manager who builds where money and trust move between parties. Rebuilt AppFolio’s rental application, an onboarding and payments flow used by 23,000+ property management companies, and built the money movement and $50M+ asset migration at Lively. Designs agent-ready product: tools a customer’s own agent can call, on an auditable system of record.</p>
 
         <section class="resume-section">
           <h2 class="resume-h" id="experience">Experience</h2>
 
           <div class="job">
             <div class="job-head">
-              <h3 class="job-company"><a href="https://www.appfolio.com" target="_blank" rel="noopener">AppFolio</a> &middot; <span class="job-role"><span data-sheet="proptech clipboard">Product Manager, Rental Applications</span><span data-sheet="payments mixer" hidden>Product Manager, Rental Applications &amp; Payments</span></span></h3>
+              <h3 class="job-company"><a href="https://www.appfolio.com" target="_blank" rel="noopener">AppFolio</a> &middot; <span class="job-role"><span data-sheet="proptech clipboard">Product Manager, Rental Applications</span><span data-sheet="payments mixer gpx" hidden>Product Manager, Rental Applications &amp; Payments</span></span></h3>
               <span class="job-meta">Jan 2023 – Oct 2026</span>
             </div>
             <p class="job-desc" data-sheet="proptech">Property-management software for 23,000+ customers.</p>
             <p class="job-desc" data-sheet="payments mixer" hidden>Property-management software for 23,000+ customers. <span class="job-scope">Sole PM for the rental application line, across two codebases.</span></p>
             <p class="job-desc" data-sheet="clipboard" hidden>Property-management software. The rental application is where both sides meet: 9M+ applicants a year, 23,000+ property management companies, and $200M+ in application fees between them.</p>
+            <p class="job-desc" data-sheet="gpx" hidden>Property management software for 23,000+ residential operators.</p>
             <ul class="bullets" id="appfolioBullets" data-sheet="proptech payments">
               <li data-bullet="sole-pm">Sole PM for the rental application: <strong>9M+ application starts and $200M in fees</strong> processed a year, across two codebases. Led the rebuild: submission rose from <strong>44% to 70%</strong>, and vacancies filled <strong>3.4 days faster</strong> than offline workflows.</li>
               <li data-bullet="compliance">Turned fair-housing and screening-compliance rules into product requirements. Kept applicant follow-up inside the authenticated app so every interaction is auditable; customer satisfaction rose <strong>18%</strong>.</li>
@@ -317,6 +321,15 @@
               <li>Shipped follow-up for incomplete applications inside the authenticated app, not over email or text, so every interaction stays auditable for fair-housing compliance. Customer satisfaction on rental applications rose <strong>18%</strong>.</li>
               <li>Moved my team to spec-driven work: behavior written and pressure-tested before code, every release gated on tests and evals.</li>
             </ul>
+            <ul class="bullets" data-sheet="gpx" hidden>
+              <li>Rebuilt the rental application, the onboarding flow where applicants prove identity and income, upload documents and pay. Submission rose from <strong>44% to 70%</strong> with zero change failures, <strong>70%</strong> of customers adopted it, and vacancies fill <strong>3.4 days</strong> faster.</li>
+              <li>Found in the data that <strong>just under half</strong> of mobile document uploads were photos of a screen, each leaving a property manager chasing the real one. Rebuilt intake so identity (Plaid) and income (Nova Credit) verification run inside the application.</li>
+              <li>Designed the application tools as a kit callable from AppFolio’s visual workflow builder, built so a customer’s own agent can call them next, on data AppFolio keeps as the system of record.</li>
+              <li>Owned the application payment experience, checkout and failed-payment recovery, on an internal payments API, for a line processing over <strong>$200M</strong> a year in application fees. The payer and the user are different people; the product serves both.</li>
+              <li>Moved follow-up for incomplete applications into the authenticated app instead of email or text, so every interaction leaves an audit trail for screening compliance. Customer satisfaction on applications rose <strong>18%</strong>.</li>
+              <li>Built an API that moves applicant PII between platforms to pre-fill applications; launched with Zillow, <strong>70%</strong> customer adoption. When low-intent applications spiked, split pre-fill from online applications and defaulted new customers to off.</li>
+              <li>Built a verified jobs-to-be-done map from <strong>50–100</strong> customer calls a year, and a spec-driven team process where tests and evals gate every release.</li>
+            </ul>
             <ul class="bullets" data-sheet="mixer" hidden>
               <li>Owned checkout for <strong>$200M a year</strong> in application fees, built on AppFolio’s internal payments API. <strong>70%</strong> of applications carry an embedded payment: the applicant pays, the property manager acts on it. Designed an assumed-success window and a tokenized failed-payment recovery path, reaching <strong>99.1%</strong> application-payment completion.</li>
               <li>On the payments team, sized offline rent from accounting receipts and interviewed renters on why they pay offline: irregular gig pay, unbanked renters driving <strong>15–30 minutes</strong> for certified funds, <strong>2–3 day</strong> ACH. Presented to payments leadership, who funded teams to build <span class="nobreak">rent-split</span> payments with Flex and a digital certified-funds partnership.</li>
@@ -332,6 +345,7 @@
             </div>
             <p class="job-desc" data-sheet="proptech">HSA platform offered through financial-institution partners. 45-person Series B.</p>
             <p class="job-desc" data-sheet="payments mixer" hidden>HSA platform for tax-advantaged health spending, offered through financial-institution partners.</p>
+            <p class="job-desc" data-sheet="gpx" hidden>HSA and FSA platform for tax-advantaged health spending.</p>
             <p class="job-desc" data-sheet="clipboard" hidden>HSA platform. Partners on one side, account holders on the other, money moving between banks underneath.</p>
             <ul class="bullets" data-sheet="proptech">
               <li><strong>First data hire.</strong> Stood up the data platform end to end: ingestion, data modeling, BI, product analytics. Promoted to PM in 2021 when the platform became the roadmap.</li>
@@ -349,6 +363,11 @@
               <li>Built the platform under it: money movement across banks and card networks, processor integrations, ledgers, and the data model partners built on, so they could offer compliant HSA accounts without building the infrastructure themselves.</li>
               <li>Stood up the first data-science function and data platform; promoted to PM in 2021 as the work became the roadmap.</li>
             </ul>
+            <ul class="bullets" data-sheet="gpx" hidden>
+              <li>Built the partner APIs and migration pipelines that moved <strong>$50M+</strong> in HSA assets across financial institutions with zero data loss, cutting the work from two migration teams to one.</li>
+              <li>Built the platform under it: money movement across banks and card networks, processor integrations, ledgers, and the data model partners built on, so partners could offer compliant accounts without building the infrastructure.</li>
+              <li>Stood up the company’s first data science function and data services platform; promoted to PM in 2021 as the work became the roadmap.</li>
+            </ul>
             <ul class="bullets" data-sheet="mixer" hidden>
               <li>Built the money-movement platform: bank and card-network transfers, processor integrations, ledgers, and the partner data model. Financial-institution partners could offer compliant HSAs without building their own infrastructure.</li>
               <li>Scoped multi-tenancy with our second partner bank’s executives. The move captured <strong>~90 bps</strong> more yield on AUM as rates rose, and opened room for future partners.</li>
@@ -362,11 +381,15 @@
               <h3 class="job-company"><a href="https://www.oracle.com" target="_blank" rel="noopener">Oracle</a> &middot; <span class="job-role">Data Scientist, Applied Research</span></h3>
               <span class="job-meta">Sep 2017 – Sep 2019</span>
             </div>
+            <p class="job-desc" data-sheet="gpx" hidden>Consumer data research in Oracle Data Cloud.</p>
             <ul class="bullets" data-sheet="proptech">
               <li>Found and corrected a sampling skew that distorted model performance; rebuilt validation on a representative U.S. population sample. Automated a pipeline that took two analysts full-time.</li>
             </ul>
             <ul class="bullets" data-sheet="payments mixer" hidden>
               <li>Rebuilt model validation on a representative U.S. population sample, correcting a skew that distorted model performance. Automated a data pipeline that had taken two analysts full-time.</li>
+            </ul>
+            <ul class="bullets" data-sheet="gpx" hidden>
+              <li>Rebuilt model validation on a representative U.S. population sample, correcting a data skew that distorted how model performance was measured.</li>
             </ul>
             <ul class="bullets" data-sheet="clipboard" hidden>
               <li>Rebuilt the model-validation methodology on a representative U.S. population sample, correcting a data skew that had distorted how we measured model performance.</li>
@@ -377,7 +400,7 @@
         </section>
 
         <section class="resume-section">
-          <h2 class="resume-h" id="selected-work"><span data-sheet="proptech">Selected AI Product Work</span><span data-sheet="payments clipboard mixer" hidden>Selected Work</span></h2>
+          <h2 class="resume-h" id="selected-work"><span data-sheet="proptech">Selected AI Product Work</span><span data-sheet="payments clipboard mixer gpx" hidden>Selected Work</span></h2>
           <p class="resume-row" data-sheet="proptech"><span class="lead-in">Housing as an API call</span> (in progress). Side project: given capital and a target market, map parcels, use LLMs to extract buildable envelopes from city zoning codes, and estimate whether a project pencils.</p>
           <p class="resume-row" data-sheet="proptech"><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles for youth athletes, built with my brother. AI pipeline: coach-verified stats in, benchmark rankings and generated media out. Ran a COPPA privacy review; built with AI coding agents.</p>
           <p class="resume-row" data-sheet="proptech"><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source Hermes Agent plugin that picks the best free model daily and falls back to a local model.</p>
@@ -387,6 +410,8 @@
           <p class="resume-row" data-sheet="clipboard" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source AI agent that runs our family calendar over iMessage. A complexity router and a daily best-free-model picker keep it free by default.</p>
           <p class="resume-row" data-sheet="mixer" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Automated college-recruiting profiles for youth athletes, launching with women’s soccer outside major metros. Built with my brother. Sized the market across five sports, ran a COPPA and privacy review for minors’ data, and built the AI production pipeline: coach-verified stats, benchmark rankings, generated media. Payments on Stripe: a parent checkout flow built from scratch with AI coding agents.</p>
           <p class="resume-row" data-sheet="mixer" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source AI assistant over iMessage for our family calendar. Lets your personal agent find the best free model for itself every day, or fall back to a local model.</p>
+          <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles for women’s soccer athletes, built with my brother on an AI-assisted production pipeline. Live with paying customers.</p>
+          <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source plugin for a home AI agent that runs our family calendar over iMessage. A complexity router and a daily best-free-model picker keep it free by default.</p>
         </section>
 
         <section class="resume-section skills">
@@ -400,6 +425,7 @@
           <p class="resume-row" data-sheet="payments mixer" hidden><strong>Data:</strong>&nbsp;SQL, Python, experimentation, pipelines</p>
           <p class="resume-row" data-sheet="payments mixer" hidden><strong>AI:</strong>&nbsp;RAG, tool use, agents, evals</p>
           <p class="resume-row" data-sheet="clipboard" hidden>SQL · Python · Experimentation · Metric design · Payments · Data pipelines &amp; APIs · AI agents, RAG &amp; evals · OOUX</p>
+          <p class="resume-row" data-sheet="gpx" hidden>Agent-ready product (MCP, tool use, agents, evals) · workflow design: deterministic vs. agentic steps · onboarding, identity &amp; document verification · payments, ledgers &amp; money movement · data pipelines &amp; APIs · SQL · Python · object modeling (OOUX)</p>
           <p class="resume-row" data-sheet="proptech payments mixer"><strong>Writing:</strong>&nbsp;Published poet (<a href="https://opol.space">opol.space</a>, 2026)</p>
         </section>
 
@@ -441,7 +467,7 @@
   <script>
     (function () {
       const DEFAULT = 'proptech';
-      // Each version prints one of the four sheets (data-sheet) and lists its
+      // Each version prints one of the five sheets (data-sheet) and lists its
       // AppFolio lines in order; a line no list names stays hidden.
       const VERSIONS = {
         'proptech': {
@@ -479,11 +505,17 @@
           sheet: 'mixer',
           bulletOrder: [],
           pdf: 'Ben_Siverly_Resume.pdf'
+        },
+        'gpx': {
+          title: 'Senior Product Manager · Onboarding, Payments & Agent-Ready Platforms',
+          sheet: 'gpx',
+          bulletOrder: [],
+          pdf: 'Ben-Siverly-Resume-GPX.pdf'
         }
       };
 
       // The download line under the sheet names the version it offers.
-      const LABELS = { 'proptech': 'Proptech', 'payments': 'Payments', 'ai-native': 'AI-Native', 'general': 'General', 'clipboard': 'Clipboard', 'mixer': 'Mixer' };
+      const LABELS = { 'proptech': 'Proptech', 'payments': 'Payments', 'ai-native': 'AI-Native', 'general': 'General', 'clipboard': 'Clipboard', 'mixer': 'Mixer', 'gpx': 'GPX' };
 
       const sheetEl = document.querySelector('.resume-sheet');
       const titleEl = document.getElementById('roleTitle');
