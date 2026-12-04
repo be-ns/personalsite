@@ -20,7 +20,7 @@ const vm = require('node:vm');
 
 const { ROOT, readPage, inlineScripts } = require('./helpers');
 const { parseHtml, findAll, hasClass, textContent, loadSite } = require('../build-pages');
-const { inspect, fills, VERSIONS: RENDERED, FACES } = require('../render-resume-pdf');
+const { inspect, fills, rects, VERSIONS: RENDERED, FACES } = require('../render-resume-pdf');
 
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'resume-content.json'), 'utf8'));
 const contract = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'agent-contract.json'), 'utf8')).resume;
@@ -139,8 +139,11 @@ for (const { q, out } of RENDERED) {
     const { palette } = JSON.parse(fs.readFileSync(path.join(ROOT, 'theme.json'), 'utf8'));
     const inked = fills(fs.readFileSync(path.join(ROOT, out)));
     const markers = findAll(sheet, (el) => el.tag === 'li' && hasClass(el.parent, 'bullets') && shows(el, script().versions[q])).length;
-    // The version's title is Burnt Orange too, so one more than the lines.
-    assert.ok(inked[palette['burnt-orange'].$value.toUpperCase()] >= markers + 1, `${out} paints ${markers} line markers in Burnt Orange: ${JSON.stringify(inked)}`);
+    // Each marker is one filled square; the version's title is Burnt Orange
+    // text, not a square.
+    const squares = rects(fs.readFileSync(path.join(ROOT, out)));
+    assert.equal(squares[palette['burnt-orange'].$value.toUpperCase()], markers, `${out} paints ${markers} line markers in Burnt Orange: ${JSON.stringify(squares)}`);
+    assert.equal(squares[palette['toxic-orange'].$value.toUpperCase()], 1, `${out} paints the end mark as one Toxic Orange square: ${JSON.stringify(squares)}`);
     assert.equal(inked[palette['toxic-orange'].$value.toUpperCase()], 1, `${out} paints the end mark once in Toxic Orange: ${JSON.stringify(inked)}`);
     assert.ok(!inked['#FFFFFF'], `${out} paints nothing white on white paper: ${JSON.stringify(inked)}`);
   });

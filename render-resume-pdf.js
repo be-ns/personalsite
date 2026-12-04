@@ -28,7 +28,10 @@
 //     the same with Background graphics off or on
 //   - tagged, so its text reads in the page's order; when pdftotext
 //     (poppler) is installed, the extracted text is checked word for word
-//     against the sheet.
+//     against the sheet, and so is the content stream's own order
+//     (pdftotext -raw, letters only, since raw mode drops narrow spaces):
+//     parsers such as an applicant tracking system read the stream as
+//     drawn, and a positioned box is drawn after everything else.
 //
 // Puppeteer is a devDependency (npm install). Set PUPPETEER_EXECUTABLE_PATH
 // to use another Chrome.
@@ -88,7 +91,7 @@ function inspect(pdf) {
 // set), read from its Flate-compressed content streams; embedded font
 // programs and images are skipped. A mark dropped by the print dialog's
 // Background graphics box shows up here as a missing colour or as white.
-function fills(pdf) {
+function fills(pdf, squares = null) {
   const text = pdf.toString('latin1');
   const counts = {};
   for (const m of text.matchAll(/\d+ \d+ obj\s*(<<(?:(?!endobj)[\s\S])*?>>)\s*stream\r?\n/g)) {
@@ -103,8 +106,25 @@ function fills(pdf) {
       const colour = `#${rgb.map((n) => Math.round(Number(n) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
       counts[colour] = (counts[colour] || 0) + 1;
     }
+    if (squares) {
+      // Walk the stream: each rectangle filled ("re" then "f") counts for the
+      // fill colour set before it. One colour can paint many marks in a row.
+      let current = null;
+      for (const op of body.matchAll(/(?<![\d.])([\d.]+) ([\d.]+) ([\d.]+) rg\b|\bre\s+f\*?(?![\w*])/g)) {
+        if (op[1] !== undefined) current = `#${[op[1], op[2], op[3]].map((n) => Math.round(Number(n) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+        else if (current) squares[current] = (squares[current] || 0) + 1;
+      }
+    }
   }
   return counts;
+}
+
+// The rectangles a PDF fills, by colour ('#RRGGBB' -> how many): the line
+// markers and the end mark are each one filled square.
+function rects(pdf) {
+  const squares = {};
+  fills(pdf, squares);
+  return squares;
 }
 
 // 'rgb(182, 58, 20)' as '#B63A14'.
@@ -113,11 +133,12 @@ const hex = (css) => `#${(css.match(/\d+/g) || []).slice(0, 3).map((n) => Number
 const words = (s) => s.replace(/[\s ]+/g, ' ').trim().split(' ');
 
 // pdftotext, when poppler is installed; null when it is not.
-function extractText(pdf) {
+// With raw, the text in the order the content stream draws it.
+function extractText(pdf, raw = false) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'site-pdf-')), 'page.pdf');
   fs.writeFileSync(file, pdf);
   try {
-    return execFileSync('pdftotext', ['-enc', 'UTF-8', file, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return execFileSync('pdftotext', ['-enc', 'UTF-8', ...(raw ? ['-raw'] : []), file, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   } catch (err) {
     if (err.code === 'ENOENT') return null;
     throw err;
@@ -185,7 +206,16 @@ async function render(browser, base, v) {
         const i = at >= 0 ? at : Math.min(want.length, got.length);
         throw new Error(`${v.out}: the PDF's text leaves the sheet's order at word ${i}: want "${want.slice(i, i + 8).join(' ')}", got "${got.slice(i, i + 8).join(' ')}"`);
       }
-      order = `${got.length} words in reading order`;
+      // The stream's order, letters only: raw mode drops the narrow space in
+      // the name, so spaces are not compared, but a line drawn out of order is.
+      const letters = (s) => s.replace(/\s+/g, '');
+      const sheetLetters = letters(state.text);
+      const streamLetters = letters(extractText(pdf, true));
+      if (streamLetters !== sheetLetters) {
+        const i = [...sheetLetters].findIndex((c, k) => c !== streamLetters[k]);
+        throw new Error(`${v.out}: the PDF's content stream leaves the sheet's order: want "${sheetLetters.slice(i, i + 40)}", got "${streamLetters.slice(i, i + 40)}"`);
+      }
+      order = `${got.length} words in reading order, in the content stream too`;
     }
     return { pdf, note: `${state.title}; 1 Letter page; ${info.fonts.join(', ')}; ${order}` };
   } finally {
@@ -228,4 +258,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { inspect, fills, extractText, VERSIONS, FACES };
+module.exports = { inspect, fills, rects, extractText, VERSIONS, FACES };

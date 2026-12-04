@@ -121,7 +121,7 @@
     .resume-earlier { margin-top: 0.08in; }
     .resume-earlier strong { color: var(--ink); }
     .bullets { list-style: none; margin-top: 0.04in; }
-    .bullets li { position: relative; padding-left: 0.17in; }
+    .bullets li { padding-left: 0.17in; }
     .bullets li:not([hidden]) ~ li { margin-top: 0.03in; }
     /* A small square in Burnt Orange marks each line: a drawing, not a
        character, so the PDF's text stays the words alone. The marks are
@@ -129,7 +129,11 @@
        told otherwise (Background graphics is off by default), so they say
        exact: Print / Save as PDF keeps them with the box unticked. */
     .bullets li::before, .resume-end { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .bullets li::before { content: ""; position: absolute; left: 0.035in; top: 0.52em; width: 0.26em; height: 0.26em; background: var(--spot); }
+    /* The marker floats into the line's left padding rather than sitting
+       absolutely in a positioned <li>: a positioned box paints after all
+       in-flow content, so every line's words would come last in the PDF's
+       content stream, after Education, where ATS parsers read them. */
+    .bullets li::before { content: ""; float: left; width: 0.26em; height: 0.26em; margin: 0.52em 0 0 calc(0.035in - 0.17in); background: var(--spot); }
 
     /* Selected work, skills and education */
     .resume-row:not([hidden]) ~ .resume-row { margin-top: 0.05in; }
@@ -299,7 +303,7 @@
             <p class="job-desc" data-sheet="proptech">Property-management software for 23,000+ customers.</p>
             <p class="job-desc" data-sheet="payments mixer" hidden>Property-management software for 23,000+ customers. <span class="job-scope">Sole PM for the rental application line, across two codebases.</span></p>
             <p class="job-desc" data-sheet="clipboard" hidden>Property-management software. The rental application is where both sides meet: 9M+ applicants a year, 23,000+ property management companies, and $200M+ in application fees between them.</p>
-            <p class="job-desc" data-sheet="gpx" hidden>Property management software for 23,000+ residential operators.</p>
+            <p class="job-desc" data-sheet="gpx" hidden>Property management software for residential operators.</p>
             <ul class="bullets" id="appfolioBullets" data-sheet="proptech payments">
               <li data-bullet="sole-pm">Sole PM for the rental application: <strong>9M+ application starts and $200M in fees</strong> processed a year, across two codebases. Led the rebuild: submission rose from <strong>44% to 70%</strong>, and vacancies filled <strong>3.4 days faster</strong> than offline workflows.</li>
               <li data-bullet="compliance">Turned fair-housing and screening-compliance rules into product requirements. Kept applicant follow-up inside the authenticated app so every interaction is auditable; customer satisfaction rose <strong>18%</strong>.</li>
@@ -322,7 +326,7 @@
               <li>Moved my team to spec-driven work: behavior written and pressure-tested before code, every release gated on tests and evals.</li>
             </ul>
             <ul class="bullets" data-sheet="gpx" hidden>
-              <li>Rebuilt the rental application, the onboarding flow where applicants prove identity and income, upload documents and pay. Submission rose <strong>44% to 70%</strong> with zero change failures, <strong>70%</strong> of customers adopted it, and units on it fill <strong>3.4 days</strong> faster.</li>
+              <li>Rebuilt the rental application, the onboarding flow where applicants prove identity and income, upload documents and pay. Submission rose <strong>44% to 70%</strong> with a zero change failure rate, <strong>70%</strong> of customers adopted it, and units on it fill <strong>3.4 days</strong> faster.</li>
               <li>Found in the data that <strong>just under half</strong> of mobile document uploads were photos of a screen, each leaving a property manager chasing the real one. Rebuilt intake so identity verification (Plaid) and income checks (Nova Credit) run inside the flow.</li>
               <li>Shaped the application tools so AppFolio’s visual workflow builder or a customer’s own agent can call them, on data where AppFolio is the system of record.</li>
               <li>Owned checkout and failed-payment recovery for <strong>$200M</strong> a year in application fees on an internal payments API, reaching <strong>99.1%</strong> payment completion. A two-sided product: the applicant pays, the property manager acts on it.</li>
@@ -410,7 +414,7 @@
           <p class="resume-row" data-sheet="clipboard" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source AI agent that runs our family calendar over iMessage. A complexity router and a daily best-free-model picker keep it free by default.</p>
           <p class="resume-row" data-sheet="mixer" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Automated college-recruiting profiles for youth athletes, launching with women’s soccer outside major metros. Built with my brother. Sized the market across five sports, ran a COPPA and privacy review for minors’ data, and built the AI production pipeline: coach-verified stats, benchmark rankings, generated media. Payments on Stripe: a parent checkout flow built from scratch with AI coding agents.</p>
           <p class="resume-row" data-sheet="mixer" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source AI assistant over iMessage for our family calendar. Lets your personal agent find the best free model for itself every day, or fall back to a local model.</p>
-          <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles for women’s soccer athletes, built with my brother on an AI-assisted production pipeline. Live with paying customers.</p>
+          <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles for women’s soccer athletes, built with my brother on an AI-assisted production pipeline. Coach-verified stats and benchmark rankings. Live with paying customers.</p>
           <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source plugin for a home AI agent that runs our family calendar over iMessage. A complexity router and a daily best-free-model picker keep it free by default.</p>
         </section>
 
