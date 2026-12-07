@@ -1,4 +1,4 @@
-// Prints resume.html to the seven downloadable PDFs (npm run generate-resume-pdf).
+// Prints resume.html to the eight downloadable PDFs (npm run generate-resume-pdf).
 //
 //   ?version=proptech   Ben-Siverly-Resume-Proptech.pdf   the public one (site.json)
 //   ?version=payments   Ben-Siverly-Resume-Payments.pdf
@@ -7,6 +7,7 @@
 //   ?version=clipboard  Ben-Siverly-Resume-Clipboard.pdf
 //   ?version=mixer      Ben_Siverly_Resume.pdf
 //   ?version=gpx        Ben-Siverly-Resume-GPX.pdf
+//   ?version=trayo      Ben-Siverly-Resume-Trayo.pdf
 //
 // Serves the checkout over http so the page's own script picks the version,
 // then prints through the page's print CSS and its @page rule (Letter, the
@@ -55,6 +56,7 @@ const VERSIONS = [
   { q: 'clipboard', out: 'Ben-Siverly-Resume-Clipboard.pdf' },
   { q: 'mixer', out: 'Ben_Siverly_Resume.pdf' },
   { q: 'gpx', out: 'Ben-Siverly-Resume-GPX.pdf' },
+  { q: 'trayo', out: 'Ben-Siverly-Resume-Trayo.pdf' },
 ];
 
 // The families the sheet is set in, as the page loads them and as the PDF

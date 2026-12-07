@@ -53,7 +53,7 @@
        data-edition="day" in the markup, so it is paper in either edition)
        on the plain ground. The sheet is set at its printed size in inches
        and points, so a wide screen shows the page the PDF prints, line for
-       line. render-resume-pdf.js prints it to the seven PDFs. */
+       line. render-resume-pdf.js prints it to the eight PDFs. */
     .resume-desk { padding-bottom: var(--space-8); }
 
     /* The tool bar: back to the site, then the PDF and the one orange button.
@@ -79,9 +79,11 @@
     .resume-sheet a { color: inherit; text-decoration-color: var(--rule); }
     .resume-sheet a:hover { text-decoration-color: var(--spot); }
     .resume-sheet strong { font-weight: 600; }
-    /* Five sheets share this one: Proptech (the default), Payments, which
+    /* Six sheets share this one: Proptech (the default), Payments, which
        the Payments, AI-Native and General versions print, Clipboard, Mixer
-       (the Payments sheet with bold on numbers only) and GPX.
+       (the Payments sheet with bold on numbers only), GPX and Trayo. Trayo
+       moves Selected AI Work up, after AppFolio, so its Lively, Oracle and
+       Earlier lines sit in a section of their own after it.
        Lines that belong to some carry data-sheet, naming them with spaces
        between; the script hides the rest with [hidden], and the markup
        ships with the default's showing. */
@@ -279,9 +281,10 @@
             <p class="resume-role" id="roleTitle">Product Manager · Proptech, Data Platforms &amp; AI</p>
             <p class="resume-tagline" data-sheet="clipboard" hidden>Technical PM · Recovering Data Scientist · Decisions in writing</p>
             <p class="resume-tagline" data-sheet="gpx" hidden>Technical PM · Recovering Data Scientist</p>
+            <p class="resume-tagline" data-sheet="trayo" hidden>Technical PM · Recovering Data Scientist · Builds 0 to 1</p>
           </div>
           <ul class="resume-contact">
-            <li data-sheet="proptech clipboard">San Mateo, CA</li>
+            <li data-sheet="proptech clipboard trayo">San Mateo, CA</li>
             <li data-sheet="payments mixer" hidden>San Francisco Bay Area</li>
             <li data-sheet="gpx" hidden>San Mateo, CA (SF Bay Area)</li>
             <li><a href="mailto:benjaminsiverly@gmail.com">benjaminsiverly@gmail.com</a></li>
@@ -290,6 +293,7 @@
           </ul>
         </header>
         <p class="resume-summary" data-sheet="proptech">Data scientist turned PM. Nearly four years in proptech. I turn messy, regulated data into decisions people can trust, for parties who don’t fully trust each other and can’t afford to be wrong.</p>
+        <p class="resume-summary" data-sheet="trayo" hidden>Product manager and former data scientist who builds AI-native product from the first customer call to launch. At AppFolio, shaped rental-application tools that a workflow builder or a customer’s own agent can call, and rebuilt the end-user flow they serve. Outside work, ships AI products end to end.</p>
         <p class="resume-summary" data-sheet="gpx" hidden>Product manager who builds where money and trust move between parties. Rebuilt AppFolio’s rental application, an onboarding and payments flow used by 23,000+ property management companies, and built the money movement and $50M+ asset migration at Lively. Designs agent-ready product: tools a customer’s own agent can call, on an auditable system of record.</p>
 
         <section class="resume-section">
@@ -297,13 +301,14 @@
 
           <div class="job">
             <div class="job-head">
-              <h3 class="job-company"><a href="https://www.appfolio.com" target="_blank" rel="noopener">AppFolio</a> &middot; <span class="job-role"><span data-sheet="proptech clipboard">Product Manager, Rental Applications</span><span data-sheet="payments mixer gpx" hidden>Product Manager, Rental Applications &amp; Payments</span></span></h3>
+              <h3 class="job-company"><a href="https://www.appfolio.com" target="_blank" rel="noopener">AppFolio</a> &middot; <span class="job-role"><span data-sheet="proptech clipboard trayo">Product Manager, Rental Applications</span><span data-sheet="payments mixer gpx" hidden>Product Manager, Rental Applications &amp; Payments</span></span></h3>
               <span class="job-meta">Jan 2023 – Oct 2026</span>
             </div>
             <p class="job-desc" data-sheet="proptech">Property-management software for 23,000+ customers.</p>
             <p class="job-desc" data-sheet="payments mixer" hidden>Property-management software for 23,000+ customers. <span class="job-scope">Sole PM for the rental application line, across two codebases.</span></p>
             <p class="job-desc" data-sheet="clipboard" hidden>Property-management software. The rental application is where both sides meet: 9M+ applicants a year, 23,000+ property management companies, and $200M+ in application fees between them.</p>
             <p class="job-desc" data-sheet="gpx" hidden>Property management software for residential operators.</p>
+            <p class="job-desc" data-sheet="trayo" hidden>Property management software. Sole PM for rental applications: 9M+ applicants a year, 23,000+ property management customers.</p>
             <ul class="bullets" id="appfolioBullets" data-sheet="proptech payments">
               <li data-bullet="sole-pm">Sole PM for the rental application: <strong>9M+ application starts and $200M in fees</strong> processed a year, across two codebases. Led the rebuild: submission rose from <strong>44% to 70%</strong>, and vacancies filled <strong>3.4 days faster</strong> than offline workflows.</li>
               <li data-bullet="compliance">Turned fair-housing and screening-compliance rules into product requirements. Kept applicant follow-up inside the authenticated app so every interaction is auditable; customer satisfaction rose <strong>18%</strong>.</li>
@@ -325,6 +330,14 @@
               <li>Shipped follow-up for incomplete applications inside the authenticated app, not over email or text, so every interaction stays auditable for fair-housing compliance. Customer satisfaction on rental applications rose <strong>18%</strong>.</li>
               <li>Moved my team to spec-driven work: behavior written and pressure-tested before code, every release gated on tests and evals.</li>
             </ul>
+            <ul class="bullets" data-sheet="trayo" hidden>
+              <li>Shaped the application tools as a kit that AppFolio’s visual workflow builder or a customer’s own agent can call, on data AppFolio keeps as the system of record.</li>
+              <li>Rebuilt the rental application: save-and-resume across devices, questions that build only the application each person needs, a consumer-grade design system. Submission rose <strong>44% to 70%</strong> with a zero change failure rate; units on it fill <strong>3.4 days</strong> faster.</li>
+              <li>Found in the upload data that <strong>just under half</strong> of mobile document uploads were photos of a screen, each one leaving a property manager chasing the real document. Moved identity (Plaid) and income (Nova Credit) checks inside the flow.</li>
+              <li>Launched an applicant-data API with Zillow and reached <strong>70%</strong> customer adoption. When low-intent applications spiked, split pre-fill from online applications and defaulted new customers to off. More applicants did not mean better matches.</li>
+              <li>Built a jobs-to-be-done map from <strong>50–100</strong> customer calls a year and kept it as a corpus with an internal RAG tool on top. Ran the team on specs, with tests and evals gating every release.</li>
+              <li>Owned checkout and failed-payment recovery for over <strong>$200M</strong> a year in application fees, reaching <strong>99.1%</strong> payment completion.</li>
+            </ul>
             <ul class="bullets" data-sheet="gpx" hidden>
               <li>Rebuilt the rental application, the onboarding flow where applicants prove identity and income, upload documents and pay. Submission rose <strong>44% to 70%</strong> with a zero change failure rate, <strong>70%</strong> of customers adopted it, and units on it fill <strong>3.4 days</strong> faster.</li>
               <li>Found in the data that <strong>just under half</strong> of mobile document uploads were photos of a screen, each leaving a property manager chasing the real one. Rebuilt intake so identity verification (Plaid) and income checks (Nova Credit) run inside the flow.</li>
@@ -342,7 +355,7 @@
             </ul>
           </div>
 
-          <div class="job">
+          <div class="job" data-sheet="proptech payments clipboard mixer gpx">
             <div class="job-head">
               <h3 class="job-company"><a href="https://livelyme.com" target="_blank" rel="noopener">Lively</a> &middot; <span class="job-role">Data Scientist &rarr; Product Manager</span></h3>
               <span class="job-meta">Nov 2019 – Dec 2022</span>
@@ -380,7 +393,7 @@
             </ul>
           </div>
 
-          <div class="job">
+          <div class="job" data-sheet="proptech payments clipboard mixer gpx">
             <div class="job-head">
               <h3 class="job-company"><a href="https://www.oracle.com" target="_blank" rel="noopener">Oracle</a> &middot; <span class="job-role">Data Scientist, Applied Research</span></h3>
               <span class="job-meta">Sep 2017 – Sep 2019</span>
@@ -404,7 +417,7 @@
         </section>
 
         <section class="resume-section">
-          <h2 class="resume-h" id="selected-work"><span data-sheet="proptech">Selected AI Product Work</span><span data-sheet="payments clipboard mixer gpx" hidden>Selected Work</span></h2>
+          <h2 class="resume-h" id="selected-work"><span data-sheet="proptech">Selected AI Product Work</span><span data-sheet="trayo" hidden>Selected AI Work</span><span data-sheet="payments clipboard mixer gpx" hidden>Selected Work</span></h2>
           <p class="resume-row" data-sheet="proptech"><span class="lead-in">Housing as an API call</span> (in progress). Side project: given capital and a target market, map parcels, use LLMs to extract buildable envelopes from city zoning codes, and estimate whether a project pencils.</p>
           <p class="resume-row" data-sheet="proptech"><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles for youth athletes, built with my brother. AI pipeline: coach-verified stats in, benchmark rankings and generated media out. Ran a COPPA privacy review; built with AI coding agents.</p>
           <p class="resume-row" data-sheet="proptech"><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source Hermes Agent plugin that picks the best free model daily and falls back to a local model.</p>
@@ -416,6 +429,34 @@
           <p class="resume-row" data-sheet="mixer" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source AI assistant over iMessage for our family calendar. Lets your personal agent find the best free model for itself every day, or fall back to a local model.</p>
           <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles for women’s soccer athletes, built with my brother on an AI-assisted production pipeline. Coach-verified stats and benchmark rankings. Live with paying customers.</p>
           <p class="resume-row" data-sheet="gpx" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source plugin for a home AI agent that runs our family calendar over iMessage. A complexity router and a daily best-free-model picker keep it free by default.</p>
+          <p class="resume-row" data-sheet="trayo" hidden><span class="lead-in">Brava</span> (<a href="https://bravamade.com">bravamade.com</a>). Recruiting profiles that help women’s soccer athletes outside major metros get seen by college coaches. Built with my brother; live with paying customers. Designed and shipped it myself, from the first research call to the brand. AI pipeline turns coach-verified stats into rankings and media; coded the Stripe checkout with AI agents.</p>
+          <p class="resume-row" data-sheet="trayo" hidden><span class="lead-in">AbiertoClaw</span> (<a href="https://github.com/be-ns/AbiertoClaw">github.com/be-ns/AbiertoClaw</a>). Open-source plugin for the Hermes agent that runs our family calendar over iMessage. Each day it finds the best free model that passes a live tool-call test, with a local model as the fallback.</p>
+        </section>
+
+        <section class="resume-section" data-sheet="trayo" hidden>
+          <h2 class="resume-h" id="earlier-experience">Earlier Experience</h2>
+          <div class="job">
+            <div class="job-head">
+              <h3 class="job-company"><a href="https://livelyme.com" target="_blank" rel="noopener">Lively</a> &middot; <span class="job-role">Data Scientist &rarr; Product Manager</span></h3>
+              <span class="job-meta">Nov 2019 – Dec 2022</span>
+            </div>
+            <p class="job-desc">YC-backed HSA and FSA platform. Grew from 40 to 140 people, Series B to Series C.</p>
+            <ul class="bullets">
+              <li>First and only data hire. Built the warehouse, product analytics and executive metrics; promoted to PM in 2021 as the work became the roadmap.</li>
+              <li>Built the partner APIs, money movement and migration pipelines that moved <strong>$50M+</strong> in HSA assets across financial institutions with zero data loss.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <div class="job-head">
+              <h3 class="job-company"><a href="https://www.oracle.com" target="_blank" rel="noopener">Oracle</a> &middot; <span class="job-role">Data Scientist, Applied Research</span></h3>
+              <span class="job-meta">Sep 2017 – Sep 2019</span>
+            </div>
+            <ul class="bullets">
+              <li>Built the eval harness the data science org used before shipping model changes: background jobs ran each model across demographic, geographic and product-line slices.</li>
+              <li>Rebuilt model validation on a representative U.S. population sample, correcting a skew that distorted measured performance.</li>
+            </ul>
+          </div>
+          <p class="job-desc resume-earlier"><strong>Earlier.</strong> Number two at Olivers Apparel, a DTC menswear startup: textile R&amp;D and fabric cost modeling.</p>
         </section>
 
         <section class="resume-section skills">
@@ -429,6 +470,7 @@
           <p class="resume-row" data-sheet="payments mixer" hidden><strong>Data:</strong>&nbsp;SQL, Python, experimentation, pipelines</p>
           <p class="resume-row" data-sheet="payments mixer" hidden><strong>AI:</strong>&nbsp;RAG, tool use, agents, evals</p>
           <p class="resume-row" data-sheet="clipboard" hidden>SQL · Python · Experimentation · Metric design · Payments · Data pipelines &amp; APIs · AI agents, RAG &amp; evals · OOUX</p>
+          <p class="resume-row" data-sheet="trayo" hidden>AI-native product (MCP, tool use, agents, RAG, evals) · workflow design: deterministic vs. agentic steps · ranking and signal quality: eval sets, model validation · UX for operators and end users · Claude Code · SQL · Python · OOUX</p>
           <p class="resume-row" data-sheet="gpx" hidden>Agent-ready product (MCP, tool use, agents, evals) · workflow design: deterministic vs. agentic steps · onboarding, identity &amp; document verification · payments, ledgers &amp; money movement · data pipelines &amp; APIs · SQL · Python · object modeling (OOUX)</p>
           <p class="resume-row" data-sheet="proptech payments mixer"><strong>Writing:</strong>&nbsp;Published poet (<a href="https://opol.space">opol.space</a>, 2026)</p>
         </section>
@@ -471,7 +513,7 @@
   <script>
     (function () {
       const DEFAULT = 'proptech';
-      // Each version prints one of the five sheets (data-sheet) and lists its
+      // Each version prints one of the six sheets (data-sheet) and lists its
       // AppFolio lines in order; a line no list names stays hidden.
       const VERSIONS = {
         'proptech': {
@@ -515,11 +557,17 @@
           sheet: 'gpx',
           bulletOrder: [],
           pdf: 'Ben-Siverly-Resume-GPX.pdf'
+        },
+        'trayo': {
+          title: 'Founding Product Manager · AI-Native Workflows, Agents & Data Products',
+          sheet: 'trayo',
+          bulletOrder: [],
+          pdf: 'Ben-Siverly-Resume-Trayo.pdf'
         }
       };
 
       // The download line under the sheet names the version it offers.
-      const LABELS = { 'proptech': 'Proptech', 'payments': 'Payments', 'ai-native': 'AI-Native', 'general': 'General', 'clipboard': 'Clipboard', 'mixer': 'Mixer', 'gpx': 'GPX' };
+      const LABELS = { 'proptech': 'Proptech', 'payments': 'Payments', 'ai-native': 'AI-Native', 'general': 'General', 'clipboard': 'Clipboard', 'mixer': 'Mixer', 'gpx': 'GPX', 'trayo': 'Trayo' };
 
       const sheetEl = document.querySelector('.resume-sheet');
       const titleEl = document.getElementById('roleTitle');
