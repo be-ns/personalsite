@@ -53,8 +53,8 @@ test('the privacy line says what is true now that the edition is remembered', ()
   assert.match(html, /Nothing you enter is saved/);
 });
 
-test('the opener shows the Workshop marigold, and the work surface no fields', () => {
-  assert.match(fn('renderIntro'), /<use href="#art-marigold"/);
+test('the opener shows the tool\'s own picture, and the work surface no fields', () => {
+  assert.match(fn('renderIntro'), /images\/winter-2026\/matrix\.jpg/);
   for (const name of ['renderScoring', 'renderResults', 'renderPrint']) {
     assert.doesNotMatch(fn(name), /field-spot|field-leaf|class="[^"]*\b(rim|fade|seal)\b/, `${name} keeps the surface calm`);
   }

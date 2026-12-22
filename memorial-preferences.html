@@ -14,28 +14,39 @@
   <meta property="og:image" content="https://bensiverly.com/images/og-memorial-preferences.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A free worksheet by Ben Siverly: Memorial Preferences Worksheet. One page to print and fill out by hand. Engraving of a lit candle in a stoneware holder, a marigold laid beside it.">
+  <meta property="og:image:alt" content="A free worksheet by Ben Siverly: Memorial Preferences Worksheet. One page to print and fill in by hand. Picture of a pencil drawing a glowing line on ruled paper.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Memorial Preferences Worksheet · Ben Siverly">
   <meta name="twitter:description" content="A one-page printable worksheet for recording memorial wishes by hand.">
   <meta name="twitter:image" content="https://bensiverly.com/images/og-memorial-preferences.png">
-  <meta name="twitter:image:alt" content="A free worksheet by Ben Siverly: Memorial Preferences Worksheet. One page to print and fill out by hand. Engraving of a lit candle in a stoneware holder, a marigold laid beside it.">
+  <meta name="twitter:image:alt" content="A free worksheet by Ben Siverly: Memorial Preferences Worksheet. One page to print and fill in by hand. Picture of a pencil drawing a glowing line on ruled paper.">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://bensiverly.com/memorial-preferences.html">
-
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png?v=2">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0047AB">
-  <style>
-    .skip-link { position: absolute; left: 8px; top: -56px; z-index: 1000; padding: 0.6rem 1rem; background: #0047AB; color: #fff; border-radius: 0 0 6px 6px; font: 600 0.95rem/1 system-ui, sans-serif; text-decoration: none; }
-    .skip-link:focus { top: 0; }
-  </style>
+  <!-- chrome:head -->
+  <meta name="theme-color" content="#0D0908">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Apply a saved edition before first paint. Night is the default on every device.
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('edition');
+        if (saved === 'day' || saved === 'night') document.documentElement.dataset.edition = saved;
+      } catch (err) { /* storage blocked: stay on Night */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <!-- /chrome:head -->
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -63,493 +74,314 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
   <style>
-    /* ==========================================================================
-       Memorial Preferences Worksheet Styles
-       ========================================================================== */
+    /* Memorial Preferences Worksheet: a form made of paper, and the short page
+       around it. The opener, the button and the paper (.proof) are in site.css. */
 
-    .mpw-app main {
-      max-width: 860px;
-      padding-top: calc(var(--space-lg) + var(--header-height));
+    /* The paper fills its frame, so the picture runs edge to edge at any height
+       and the crop keeps the pencil's point and the line it draws. */
+    .opener { --opener-needs: 35rem; }
+    .opener-art .pic { --fade-to: 30%; }
+    .opener-art img { width: 100%; object-position: 50% 62%; }
+    /* Above the words the crop cuts the paper at its top edge too, so it goes dark at both. */
+    @media (max-width: 839px) { .opener-art .pic { --fade-dir: to bottom; --fade-to: 34%; --fade-foot: 30%; } }
+    /* On the smallest phones a shorter band keeps the button on the first screen. */
+    @media (max-width: 359px) and (max-height: 699px) { .opener-art .pic { max-height: 4.75rem; } }
+
+    /* ---------- Three steps ---------- */
+    .mpw-steps { list-style: none; border-top: 1px solid var(--ink-quiet); }
+    .mpw-steps li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-3); padding-block: var(--space-4); border-bottom: var(--rule-hairline) solid var(--rule); }
+    .mpw-steps .n { font: 340 2rem / 1 var(--font-display); letter-spacing: -0.04em; color: var(--spot-large); }
+    .mpw-steps p { margin-top: var(--space-1); max-width: 30em; color: var(--ink-quiet); }
+
+    /* ---------- The worksheet, in the sizes it prints at ---------- */
+    .mpw-sheet { --hang: 0.26in; font: 400 10pt / 1.2 var(--font-label); letter-spacing: 0; text-wrap: balance; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* The title has headroom: a printer cuts off what rises past the margin. */
+    .mpw-sheet-title { padding-top: 0.03in; font: 380 22pt / 1 var(--font-display); letter-spacing: -0.025em; word-spacing: 0.05em; }
+    .mpw-sheet-intro { margin-top: 0.03in; font: 400 10.5pt / 1.2 var(--font-text); color: var(--ink-quiet); }
+    .mpw-id-row { display: flex; gap: 0.3in; padding-block: 0.04in; }
+    .mpw-id-row .mpw-field { flex: 1; }
+    .mpw-id-row .mpw-field:first-child { flex: 2; }
+    .mpw-field { display: flex; align-items: flex-end; gap: 0.08in; height: 0.28in; }
+    .mpw-field-label { flex: none; padding-bottom: 0.03in; }
+    .mpw-field-label, .mpw-check { word-spacing: 0.06em; }
+    .mpw-line { display: block; height: 0.28in; border-bottom: 0.75pt solid var(--outline); }
+    .mpw-field .mpw-line { flex: 1; }
+    .mpw-section { position: relative; margin-top: 0.08in; break-inside: avoid; }
+    .mpw-section h3 { padding-left: var(--hang); font: 420 12pt / 1 var(--font-display); letter-spacing: -0.01em; }
+    /* Quiet, in ink: the three steps beside the sheet keep the large red numerals. */
+    .mpw-section h3 .n { position: absolute; left: 0; top: 0.005in; font-size: 14pt; font-weight: 380; letter-spacing: 0; }
+    .mpw-hint { padding: 0.014in 0 0 var(--hang); font: 400 9.5pt / 1.05 var(--font-text); color: var(--ink-quiet); }
+    .mpw-checks { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 0.5in; padding: 0.015in 0 0.015in var(--hang); }
+    .mpw-check { display: flex; align-items: center; gap: 0.08in; height: 0.2in; }
+    .mpw-box { flex: none; width: 0.14in; height: 0.14in; border: 0.9pt solid var(--ink); }
+    .mpw-sheet-foot { margin-top: 0.08in; font: 400 9.5pt / 1.2 var(--font-text); }
+    .mpw-foot-small { font-size: 9pt; color: var(--ink-quiet); }
+
+    /* On screen it lies on a whole Letter page, half-inch margins and all. */
+    .mpw-preview-label { width: 8.5in; max-width: 100%; margin: var(--space-7) auto var(--space-3); }
+    @media screen {
+      .mpw-sheet { width: 8.5in; max-width: 100%; min-height: 11in; margin-inline: auto; padding: 0.5in; }
     }
 
-    .mpw-hero {
-      margin-bottom: var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--color-border);
+    /* ---------- When the time comes ---------- */
+    .mpw-next { display: grid; gap: var(--space-4); margin-block: var(--space-9); }
+    .mpw-next p { max-width: var(--layout-measure); text-wrap: pretty; }
+    .mpw-next p + p { margin-top: 0.75em; }
+
+    /* A screen narrower than the paper: the same form, at reading size. */
+    @media screen and (max-width: 959px) {
+      .mpw-preview-label { width: auto; }
+      .mpw-sheet { --hang: 1.75rem; width: auto; max-width: none; min-height: 0; padding: var(--space-6) var(--space-6) var(--space-7); font-size: 0.9375rem; line-height: 1.35; }
+      .mpw-sheet-title { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+      .mpw-sheet-intro { margin-top: var(--space-2); font-size: 1.0625rem; line-height: 1.4; }
+      .mpw-id-row { padding-top: var(--space-3); }
+      .mpw-section { margin-top: var(--space-5); }
+      .mpw-section h3 { font-size: 1.375rem; line-height: 1.1; }
+      .mpw-section h3 .n { top: 0; font-size: 1em; }
+      .mpw-hint { padding-top: 0.125rem; font-size: 1rem; line-height: 1.35; }
+      .mpw-checks { gap: 0 var(--space-5); padding-block: var(--space-1); }
+      .mpw-check { height: 1.75rem; }
+      .mpw-sheet-foot { margin-top: var(--space-5); font-size: 1rem; line-height: 1.4; }
+      .mpw-foot-small { margin-top: var(--space-1); font-size: 0.9375rem; }
+    }
+    @media screen and (max-width: 599px) {
+      .mpw-sheet { margin-inline: calc(-1 * var(--layout-gutter)); padding-inline: var(--layout-gutter); }
+      .mpw-id-row, .mpw-checks, .mpw-section .mpw-field { display: block; height: auto; }
+      .mpw-section .mpw-field { margin-top: var(--space-2); }
     }
 
-    .mpw-hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      margin-bottom: var(--space-xs);
-    }
-
-    .mpw-hero p {
-      color: var(--color-muted);
-      font-size: 1rem;
-      margin: 0;
-      max-width: 64ch;
-    }
-
-    /* How-to steps (for the helper, hidden in print) */
-    .mpw-steps {
-      display: grid;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-      padding: 0;
-      list-style: none;
-      counter-reset: mpw-step;
-    }
-
+    /* One column line runs down the page: from here up the steps read as an
+       index, then the paper has room at full size and the steps stay beside it. */
     @media (min-width: 720px) {
-      .mpw-steps {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
+      .mpw-steps li > div { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: baseline; gap: var(--space-4); }
+      .mpw-steps p { margin-top: 0; }
+      .mpw-next { grid-template-columns: calc(19.5rem + var(--space-3)) minmax(0, 1fr); align-items: baseline; }
+    }
+    @media (min-width: 1280px) {
+      .mpw-spread, .mpw-next { display: grid; grid-template-columns: minmax(0, 1fr) 8.5in; column-gap: clamp(3rem, 5vw, 5.5rem); }
+      .mpw-steps { grid-row: 2; align-self: start; position: sticky; top: 4.5rem; }
+      .mpw-steps li > div { display: block; }
+      .mpw-steps p { margin-top: var(--space-1); }
+      .mpw-preview-label { grid-column: 2; margin-top: 0; }
+      .mpw-sheet { grid-area: 2 / 2; }
     }
 
-    .mpw-step {
-      counter-increment: mpw-step;
-      padding: var(--space-sm);
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
-      background: var(--color-bg-warm);
-      font-size: 0.95rem;
-      line-height: 1.55;
-    }
+    /* Print needs the script; without it the button stays out of the way. */
+    :root:not(.js) #btn-print { display: none; }
 
-    .mpw-step::before {
-      content: counter(mpw-step);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      margin-bottom: var(--space-xs);
-      border-radius: 50%;
-      background: var(--color-accent);
-      font-family: var(--font-heading);
-      font-weight: 700;
-    }
-
-    .mpw-step strong {
-      display: block;
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .mpw-step p {
-      margin: 0;
-      color: var(--color-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Print button */
-    .mpw-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-
-    .mpw-print-btn {
-      font-family: var(--font-body);
-      font-size: 1.15rem;
-      font-weight: 600;
-      padding: 0.85rem 1.75rem;
-      border: 2px solid var(--color-text);
-      border-radius: 10px;
-      background: var(--color-accent);
-      color: var(--color-text);
-      cursor: pointer;
-      box-shadow: 4px 4px 0 var(--color-text);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .mpw-print-btn:hover,
-    .mpw-print-btn:focus {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 var(--color-text);
-    }
-
-    .mpw-print-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--color-text);
-    }
-
-    .mpw-actions-note {
-      color: var(--color-muted);
-      font-size: 0.9rem;
-      margin: 0;
-    }
-
-    /* Preview frame around the sheet on screen */
-    .mpw-preview {
-      border: 1px solid var(--color-border);
-      border-radius: 12px;
-      background: var(--color-bg-alt);
-      padding: clamp(0.5rem, 3vw, 2rem);
-      margin-bottom: var(--space-lg);
-      overflow-x: auto;
-    }
-
-    .mpw-preview-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-sm);
-    }
-
-    /* ==========================================================================
-       The worksheet itself - sized in inches/points so the screen preview
-       matches the printed page. Fits one Letter or A4 page at 0.5in margins.
-       ========================================================================== */
-
-    .mpw-sheet {
-      box-sizing: border-box;
-      width: 7.27in;          /* A4 usable width, the narrower of the two */
-      min-width: 7.27in;
-      margin: 0 auto;
-      padding: 0.25in;
-      background: #fff;
-      color: #1a1a1a;
-      border: 1px solid #ddd;
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-
-    .mpw-sheet * {
-      box-sizing: border-box;
-    }
-
-    .mpw-sheet-title {
-      font-family: var(--font-heading);
-      font-size: 16pt;
-      font-weight: 700;
-      text-align: center;
-      line-height: 1.2;
-      margin: 0 0 0.04in;
-    }
-
-    .mpw-sheet-intro {
-      font-size: 9.5pt;
-      font-style: italic;
-      text-align: center;
-      color: #444;
-      line-height: 1.3;
-      margin: 0 0 0.1in;
-    }
-
-    .mpw-id-row {
-      display: flex;
-      gap: 0.3in;
-      margin-bottom: 0.02in;
-    }
-
-    .mpw-id-row .mpw-field:first-child {
-      flex: 2;
-    }
-
-    .mpw-id-row .mpw-field:last-child {
-      flex: 1;
-    }
-
-    .mpw-section {
-      margin-top: 0.06in;
-      page-break-inside: avoid;
-    }
-
-    .mpw-section h3 {
-      font-family: var(--font-heading);
-      font-size: 11pt;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.15;
-    }
-
-    .mpw-hint {
-      font-size: 8.5pt;
-      font-style: italic;
-      color: #555;
-      line-height: 1.25;
-      margin: 0;
-    }
-
-    .mpw-line {
-      display: block;
-      height: 0.28in;
-      border-bottom: 1px solid #888;
-    }
-
-    .mpw-field {
-      display: flex;
-      align-items: flex-end;
-      gap: 0.08in;
-      height: 0.28in;
-    }
-
-    .mpw-field-label {
-      font-size: 10pt;
-      white-space: nowrap;
-      padding-bottom: 0.02in;
-    }
-
-    .mpw-field .mpw-line {
-      flex: 1;
-      height: 100%;
-    }
-
-    .mpw-checks {
-      margin: 0.03in 0 0.02in;
-      line-height: 0.21in;
-    }
-
-    .mpw-check {
-      display: inline-block;
-      font-size: 10pt;
-      margin-right: 0.26in;
-      white-space: nowrap;
-    }
-
-    .mpw-box {
-      display: inline-block;
-      width: 0.14in;
-      height: 0.14in;
-      margin-right: 0.06in;
-      border: 1.5px solid #1a1a1a;
-      border-radius: 2px;
-      vertical-align: -0.02in;
-    }
-
-    .mpw-sheet-foot {
-      margin-top: 0.1in;
-      padding-top: 0.06in;
-      border-top: 1px solid #888;
-      text-align: center;
-    }
-
-    .mpw-sheet-foot p {
-      margin: 0;
-      font-size: 9pt;
-      line-height: 1.3;
-    }
-
-    .mpw-sheet-foot .mpw-foot-small {
-      font-size: 8pt;
-      color: #555;
-      margin-top: 0.02in;
-    }
-
-    /* After-the-sheet pointers to the companion tools */
-    .mpw-next {
-      padding: var(--space-md);
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
-      background: var(--color-bg-warm);
-      margin-bottom: var(--space-lg);
-    }
-
-    .mpw-next h2 {
-      font-size: 1.2rem;
-      margin-bottom: var(--space-xs);
-    }
-
-    .mpw-next p {
-      color: var(--color-muted);
-      font-size: 0.95rem;
-      margin-bottom: var(--space-xs);
-    }
-
-    .mpw-next p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* ==========================================================================
-       Print: only the worksheet, on one page
-       ========================================================================== */
-
-    @page {
-      size: letter portrait;
-      margin: 0.5in;
-    }
-
+    /* Print: the worksheet alone, on one page. */
+    @page { size: letter portrait; margin: 0.5in; }
     @media print {
-      .site-header,
-      .skip-link,
-      .mpw-hero,
-      .mpw-steps,
-      .mpw-actions,
-      .mpw-preview-label,
-      .mpw-next,
-      footer {
-        display: none !important;
-      }
-
-      .mpw-app main {
-        max-width: none;
-        padding: 0;
-        margin: 0;
-      }
-
-      .mpw-preview {
-        border: none;
-        border-radius: 0;
-        background: none;
-        padding: 0;
-        margin: 0;
-        overflow: visible;
-      }
-
-      .mpw-sheet {
-        width: auto;
-        min-width: 0;
-        border: none;
-        padding: 0;
-        margin: 0;
-      }
-
-      .mpw-box,
-      .mpw-line,
-      .mpw-sheet-foot {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .opener, .mpw-steps, .mpw-preview-label, .mpw-next { display: none; }
+      .bench .wrap { width: auto; }
+      .mpw-spread { display: block; }
+      /* Safari prints a CSS pixel a fifteenth larger than its size; see resume.html. */
+      @supports (-webkit-initial-letter: 1) { .mpw-sheet { zoom: 0.9375; } }
     }
   </style>
 </head>
-<body class="mpw-app">
-
-  <header class="site-header">
-    <a href="index.html" class="site-brand" aria-label="Return to home">BS.</a>
-    <a class="page-link" href="index.html">Back to home</a>
-  </header>
-
+<body>
+  <!-- chrome:top {"dept":"tools"} -->
   <a class="skip-link" href="#main">Skip to content</a>
-<main id="main">
-    <section class="mpw-hero" aria-labelledby="mpw-heading">
-      <h1 id="mpw-heading">Memorial Preferences Worksheet</h1>
-      <p>A one-page form to print and fill out by hand: the music, prayers, readings, and people someone would want at their memorial or celebration of life. Made for planning ahead, and for the people we love who would rather hold a pen than a device.</p>
-    </section>
-
-    <ol class="mpw-steps">
-      <li class="mpw-step">
-        <strong>Print it</strong>
-        <p>One page, one copy per person. Use the button below (no account, nothing to install).</p>
-      </li>
-      <li class="mpw-step">
-        <strong>Hand it over, or mail it</strong>
-        <p>The questions are answered with a pen, at whatever pace feels right. No computer needed on their end.</p>
-      </li>
-      <li class="mpw-step">
-        <strong>Keep it somewhere safe</strong>
-        <p>When the time comes, type the answers into the planning tools on this site to print a finished order of service.</p>
-      </li>
-    </ol>
-
-    <div class="mpw-actions">
-      <button type="button" class="mpw-print-btn" id="btn-print">Print the worksheet</button>
-      <p class="mpw-actions-note">Prints on a single page, Letter or A4. Only the worksheet prints, none of this webpage around it.</p>
+  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 22 22"><path d="M3 7h16M3 11h16M3 15h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 22 22"><path d="M6 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="index.html"><span class="visually-hidden">Ben Siverly</span><b aria-hidden="true">Ben Siverly</b><span class="t-folio">Winter 2026<span class="folio-issue">, issue 02</span></span></a>
+      <nav class="masthead-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#tools" aria-current="true">Tools</a></li>
+          <li><a href="writings.html">Writing</a></li>
+          <li><a href="index.html#back-issues">Back issues</a></li>
+          <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li>
+          <li><a href="#email">Email</a></li>
+        </ul>
+      </nav>
+      <div class="masthead-actions">
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+        <button class="btn menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+      </div>
     </div>
-
-    <div class="mpw-preview">
-      <p class="mpw-preview-label">Preview · this is the page that prints</p>
-
-      <div class="mpw-sheet" aria-label="Printable worksheet">
-        <h2 class="mpw-sheet-title">My Wishes for My Memorial Service</h2>
-        <p class="mpw-sheet-intro">Take your time. There are no wrong answers, and it is fine to leave anything blank.</p>
-
-        <div class="mpw-id-row">
-          <div class="mpw-field"><span class="mpw-field-label">My name</span><span class="mpw-line"></span></div>
-          <div class="mpw-field"><span class="mpw-field-label">Date</span><span class="mpw-line"></span></div>
-        </div>
-
-        <div class="mpw-section">
-          <h3>1. The kind of gathering I would like</h3>
-          <div class="mpw-checks">
-            <span class="mpw-check"><span class="mpw-box"></span>A traditional religious service</span>
-            <span class="mpw-check"><span class="mpw-box"></span>A celebration of life</span>
-            <span class="mpw-check"><span class="mpw-box"></span>Something small and simple</span>
-            <span class="mpw-check"><span class="mpw-box"></span>I trust my family to decide</span>
-          </div>
-          <div class="mpw-field"><span class="mpw-field-label">Held at (a church, outdoors, a favorite place):</span><span class="mpw-line"></span></div>
-          <div class="mpw-field"><span class="mpw-field-label">Led by (a pastor or priest, a friend, a family member):</span><span class="mpw-line"></span></div>
-        </div>
-
-        <div class="mpw-section">
-          <h3>2. Music</h3>
-          <p class="mpw-hint">Hymns or songs you love, and who you&rsquo;d like to sing or play them, if you have someone in mind.</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-section">
-          <h3>3. Prayers</h3>
-          <p class="mpw-hint">Prayers you would like said aloud (the Lord&rsquo;s Prayer, a table grace, a blessing you love).</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-section">
-          <h3>4. Scripture or sacred readings</h3>
-          <p class="mpw-hint">Passages that have meant something to you, from anywhere in the Bible, not only the familiar Psalms.</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-section">
-          <h3>5. Other readings</h3>
-          <p class="mpw-hint">A poem, a letter, a passage from a favorite book. Anything you would like read aloud.</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-section">
-          <h3>6. People I would like to take part</h3>
-          <p class="mpw-hint">Who might speak, share a memory, read, or serve as a pallbearer. Being asked is a kindness.</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-section">
-          <h3>7. Special touches</h3>
-          <p class="mpw-hint">Flowers or a donation in your name? A favorite photograph? Anything that feels like you.</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-section">
-          <h3>8. In my own words</h3>
-          <p class="mpw-hint">Anything else you want the people planning this to know.</p>
-          <span class="mpw-line"></span>
-          <span class="mpw-line"></span>
-        </div>
-
-        <div class="mpw-sheet-foot">
-          <p>When you have finished, keep this page somewhere safe, and tell someone you trust where to find it.</p>
-          <p class="mpw-foot-small">For the family: when the time comes, type these answers into the free planning tools at bensiverly.com to print an order of service.</p>
+  </header>
+  <dialog class="menu-sheet" id="menu" aria-label="Menu">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="t-folio">Winter 2026, issue 02</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="sheet-list">
+        <li><a href="housing-as-an-api-call.html"><span class="name">Cover story</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#tools" aria-current="true"><span class="name">Tools</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="writings.html"><span class="name">Writing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#back-issues"><span class="name">Back issues</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener"><span class="name">LinkedIn</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#email"><span class="name">Email</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <div class="sheet-edition">
+        <span class="t-folio" aria-hidden="true">Edition</span>
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
         </div>
       </div>
     </div>
+  </dialog>
+  <!-- /chrome:top -->
 
-    <section class="mpw-next" aria-labelledby="mpw-next-heading">
-      <h2 id="mpw-next-heading">When the time comes</h2>
-      <p>The answers on this sheet drop straight into two free tools on this site, both of which print clean, dignified pages:</p>
-      <p>The <a href="service-of-life.html">Service of Life Builder</a> turns the music, prayers, and readings into a printed order of service. The <a href="memorial-pamphlet.html">Memorial Pamphlet Creator</a> lays out a simple bi-fold pamphlet to hand out at the gathering.</p>
-    </section>
+  <main id="main" class="bench">
+    <div class="wrap">
+      <div class="rh toolbar t-folio">
+        <span class="rh-title"><a href="index.html#tools">Tools</a><span aria-hidden="true"> / </span><span class="tool-label">Memorial Preferences Worksheet</span></span>
+      </div>
+
+      <section class="opener" aria-labelledby="mpw-heading">
+        <div class="opener-copy">
+          <h1 class="opener-title" id="mpw-heading">Memorial Preferences Worksheet</h1>
+          <p class="t-deck">A one-page form to print and fill out by hand: the music, prayers, readings, and people someone would want at their memorial or celebration of life. Made for planning ahead, and for the people we love who would rather hold a pen than a device.</p>
+          <button type="button" class="btn btn--spot" id="btn-print">Print the worksheet</button>
+          <p class="t-note">Prints on a single page, Letter or A4. Only the worksheet prints, none of this webpage around it.</p>
+        </div>
+        <div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/pencil-480.avif 480w, images/winter-2026/pencil-960.avif 960w" sizes="(min-width: 840px) 40vw, 100vw"><img src="images/winter-2026/pencil.jpg" width="960" height="960" alt=""></picture></div>
+      </section>
+
+      <div class="mpw-spread">
+        <ol class="mpw-steps">
+          <li>
+            <span class="n" aria-hidden="true">1</span>
+            <div><strong class="t-title">Print it</strong>
+            <p class="t-small">One page, one copy per person. Use the button above (no account, nothing to install).</p></div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">2</span>
+            <div><strong class="t-title">Hand it over, or mail it</strong>
+            <p class="t-small">The questions are answered with a pen, at whatever pace feels right. No computer needed on their end.</p></div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">3</span>
+            <div><strong class="t-title">Keep it somewhere safe</strong>
+            <p class="t-small">When the time comes, type the answers into the planning tools on this site to print a finished order of service.</p></div>
+          </li>
+        </ol>
+
+        <p class="mpw-preview-label t-folio">Preview · this is the page that prints</p>
+
+        <section class="proof mpw-sheet" data-edition="day" aria-label="Printable worksheet">
+          <h2 class="mpw-sheet-title">My Wishes for My Memorial Service</h2>
+          <p class="mpw-sheet-intro">Take your time. There are no wrong answers, and it is fine to leave anything blank.</p>
+
+          <div class="mpw-id-row">
+            <div class="mpw-field"><span class="mpw-field-label">My name</span><span class="mpw-line"></span></div>
+            <div class="mpw-field"><span class="mpw-field-label">Date</span><span class="mpw-line"></span></div>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">1.</span> The kind of gathering I would like</h3>
+            <div class="mpw-checks">
+              <span class="mpw-check"><span class="mpw-box"></span>A traditional religious service</span>
+              <span class="mpw-check"><span class="mpw-box"></span>A celebration of life</span>
+              <span class="mpw-check"><span class="mpw-box"></span>Something small and simple</span>
+              <span class="mpw-check"><span class="mpw-box"></span>I trust my family to decide</span>
+            </div>
+            <div class="mpw-field"><span class="mpw-field-label">Held at (a church, outdoors, a favorite place):</span><span class="mpw-line"></span></div>
+            <div class="mpw-field"><span class="mpw-field-label">Led by (a pastor or priest, a friend, a family member):</span><span class="mpw-line"></span></div>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">2.</span> Music</h3>
+            <p class="mpw-hint">Hymns or songs you love, and who you&rsquo;d like to sing or play them, if you have someone in mind.</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">3.</span> Prayers</h3>
+            <p class="mpw-hint">Prayers you would like said aloud (the Lord&rsquo;s Prayer, a table grace, a blessing you love).</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">4.</span> Scripture or sacred readings</h3>
+            <p class="mpw-hint">Passages that have meant something to you, from anywhere in the Bible, not only the familiar Psalms.</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">5.</span> Other readings</h3>
+            <p class="mpw-hint">A poem, a letter, a passage from a favorite book. Anything you would like read aloud.</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">6.</span> People I would like to take part</h3>
+            <p class="mpw-hint">Who might speak, share a memory, read, or serve as a pallbearer. Being asked is a kindness.</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">7.</span> Special touches</h3>
+            <p class="mpw-hint">Flowers or a donation in your name? A favorite photograph? Anything that feels like you.</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-section">
+            <h3><span class="n">8.</span> In my own words</h3>
+            <p class="mpw-hint">Anything else you want the people planning this to know.</p>
+            <span class="mpw-line"></span>
+            <span class="mpw-line"></span>
+          </div>
+
+          <div class="mpw-sheet-foot">
+            <p>When you have finished, keep this page somewhere safe, and tell someone you trust where to find it.</p>
+            <p class="mpw-foot-small">For the family: when the time comes, type these answers into the free planning tools at bensiverly.com to print an order of service.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="mpw-next" aria-labelledby="mpw-next-heading">
+        <h2 class="t-headline" id="mpw-next-heading">When the time comes</h2>
+        <div>
+          <p>The answers on this sheet drop straight into two free tools on this site, both of which print clean, dignified pages:</p>
+          <p>The <a href="service-of-life.html">Service of Life Builder</a> turns the music, prayers, and readings into a printed order of service. The <a href="memorial-pamphlet.html">Memorial Pamphlet Creator</a> lays out a simple bi-fold pamphlet to hand out at the gathering.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p class="copyright">&copy; 2026 Ben Siverly</p>
+  <!-- chrome:colophon -->
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <h2>Ben Siverly</h2>
+        <p class="t-small t-quiet">Winter 2026, issue 02. Set in Newsreader and Instrument Sans.</p>
+      </div>
+      <div class="write" id="email">
+        <span class="t-folio">Write to me</span>
+        <button class="btn btn--outlined btn--sm" type="button" data-email="YmVuamFtaW5zaXZlcmx5QGdtYWlsLmNvbQ==" data-copy-email><span data-copy-label>Copy my email</span></button>
+        <a class="nojs-only btn btn--outlined btn--sm" href="https://www.linkedin.com/in/be-ns/" rel="noopener">Message me on LinkedIn</a>
+        <span class="copy-status t-note" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div><span class="t-folio">Elsewhere</span><ul class="t-small"><li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/be-ns" rel="noopener">GitHub</a></li><li><a href="resume.html">Résumé</a></li><li><a href="llms.txt">For agents: llms.txt</a></li></ul></div>
+      <div><span class="t-folio">In every issue</span><ul class="t-small"><li><a href="index.html#tools" aria-current="true">Tools</a></li><li><a href="writings.html">Writing</a></li><li><a href="index.html#back-issues">Back issues</a></li><li><a href="kit.html">How this issue is made</a></li></ul></div>
+    </div>
   </footer>
+  <!-- /chrome:colophon -->
 
   <script>
     (function() {
@@ -625,5 +457,140 @@
       }
     })();
   </script>
+  <!-- chrome:script -->
+  <script>
+    // Chrome: the Night and Day words, the menu sheet, the phone disclosures,
+    // the copy-email button and the masthead wordmark. Stamped by build-pages.js.
+    (function () {
+      const root = document.documentElement;
+
+      // Edition.
+      const choices = document.querySelectorAll('[data-edition-choice]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const apply = (edition) => {
+        root.dataset.edition = edition;
+        choices.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.editionChoice === edition)));
+        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        if (themeColor && ground) themeColor.setAttribute('content', ground);
+      };
+      apply(root.dataset.edition === 'day' ? 'day' : 'night');
+      choices.forEach((b) => b.addEventListener('click', () => {
+        apply(b.dataset.editionChoice);
+        try { localStorage.setItem('edition', b.dataset.editionChoice); } catch (err) { /* storage blocked */ }
+      }));
+
+      // Menu sheet: a native modal dialog. Escape, the close button and a tap on
+      // the scrim close it, and focus goes back to Menu. A link closes it too;
+      // when the link is to a section of this page, focus moves to that section
+      // once the sheet has closed, so the next Tab carries on from there.
+      const sheet = document.getElementById('menu');
+      const opener = document.querySelector('[data-menu-open]');
+      if (sheet && opener && typeof sheet.showModal === 'function') {
+        let target = null;
+        // After a tap no ring on Menu or its X (site.css); Safari would draw one.
+        addEventListener('pointerdown', () => root.setAttribute('data-tap', ''), true);
+        addEventListener('keydown', () => root.removeAttribute('data-tap'), true);
+        opener.addEventListener('click', () => { sheet.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+        sheet.addEventListener('close', () => {
+          opener.setAttribute('aria-expanded', 'false');
+          const to = target;
+          target = null;
+          if (to) {
+            // Focusable for this one visit, without a ring around the section.
+            if (!to.hasAttribute('tabindex')) {
+              to.setAttribute('tabindex', '-1');
+              to.setAttribute('data-sheet-target', '');
+              to.addEventListener('blur', () => { to.removeAttribute('tabindex'); to.removeAttribute('data-sheet-target'); }, { once: true });
+            }
+            to.focus({ preventScroll: true });
+            return;
+          }
+          if (document.activeElement === document.body || sheet.contains(document.activeElement)) opener.focus({ preventScroll: true });
+        });
+        // A tap on the sheet's own padding lands on the dialog too, so test the point.
+        sheet.addEventListener('click', (e) => {
+          const r = sheet.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          const link = e.target.closest('a');
+          if (link && !e.defaultPrevented && (link.getAttribute('href') || '').startsWith('#')) target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          if ((e.target === sheet && outside) || link || e.target.closest('[data-menu-close]')) sheet.close();
+        });
+      }
+
+      // Phones: each [data-fold] block closes into a list row. Its title gets a
+      // disclosure button; from 600px up the button is taken out again.
+      const phone = window.matchMedia('(max-width: 599px)');
+      const folds = [...document.querySelectorAll('[data-fold]')];
+      const setOpen = (block, open) => {
+        block.querySelector('.fold-btn').setAttribute('aria-expanded', String(open));
+        block.classList.toggle('is-closed', !open);
+        block.querySelector('[data-fold-body]').hidden = !open;
+      };
+      const fold = () => folds.forEach((block, i) => {
+        const title = block.querySelector('.fold-head h3');
+        const body = block.querySelector('[data-fold-body]');
+        if (!title || !body) return;
+        let button = title.querySelector('.fold-btn');
+        if (phone.matches && !button) {
+          if (!body.id) body.id = `fold-${i + 1}`;
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'fold-btn';
+          button.setAttribute('aria-controls', body.id);
+          button.append(...title.childNodes);
+          button.insertAdjacentHTML('beforeend', '<svg class="fold-chev" aria-hidden="true"><use href="#i-chev"/></svg>');
+          button.addEventListener('click', () => setOpen(block, button.getAttribute('aria-expanded') !== 'true'));
+          title.append(button);
+          setOpen(block, false);
+        } else if (!phone.matches && button) {
+          button.querySelector('.fold-chev').remove();
+          title.append(...button.childNodes);
+          button.remove();
+          block.classList.remove('is-closed');
+          body.hidden = false;
+        }
+      });
+      fold();
+      phone.addEventListener('change', fold);
+
+      // Copy email: the address sits base64-encoded in data-email, and the
+      // status line beside the button reports.
+      document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+        const label = copyButton.querySelector('[data-copy-label]');
+        const original = label.textContent;
+        const status = copyButton.parentElement.querySelector('.copy-status');
+        const say = (message) => { if (status) status.textContent = message; };
+        let reset = 0;
+        const copied = (email) => {
+          clearTimeout(reset);
+          label.textContent = 'Copied';
+          reset = setTimeout(() => { label.textContent = original; }, 2000);
+          say(`${email} is ready to paste.`);
+        };
+        copyButton.addEventListener('click', () => {
+          let email = '';
+          try { email = atob(copyButton.dataset.email || ''); } catch (err) { email = ''; }
+          if (!email) { say('Couldn\u2019t find the email address.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => copied(email), () => say(`Copy didn\u2019t work. The address is ${email}.`));
+            return;
+          }
+          say(`The address is ${email}.`);
+        });
+      });
+
+      // On a page with a cover, the masthead wordmark waits until the nameplate
+      // scrolls up to the masthead's issue line, 38px down, before one prints
+      // over the other.
+      const masthead = document.querySelector('.masthead');
+      const nameplate = document.querySelector('.nameplate');
+      if (masthead && nameplate && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
+        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      }
+    })();
+  </script>
+  <!-- /chrome:script -->
 </body>
 </html>

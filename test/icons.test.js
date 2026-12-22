@@ -8,7 +8,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, htmlPages, readPage } = require('./helpers');
+const { ROOT, htmlPages, readPage, MOVED } = require('./helpers');
 const { ICONS, ICO, VERSION } = require('../generate-icons');
 
 const tokens = fs.readFileSync(path.join(ROOT, 'tokens.css'), 'utf8');
@@ -19,13 +19,13 @@ function pngSize(file) {
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 }
 
-test('favicon.svg is the mark: paths, no live font, Char on Toxic Orange', () => {
+test('favicon.svg is the mark: paths, no live font, Enamel on Red paper', () => {
   const svg = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
   assert.match(svg, /viewBox="0 0 100 100"/, 'a square');
   assert.doesNotMatch(svg, /<text|font-family|@font-face|<image/, 'drawn as paths, so it never waits on a font');
   assert.match(svg, /<g id="mark"/, 'the mark is one group generate-icons.js can scale');
   const colours = [...new Set([...svg.matchAll(/(?:fill|stroke)="(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1].toUpperCase()))].sort();
-  assert.deepEqual(colours, [palette('char'), palette('toxic-orange')].sort(), 'Char on Toxic Orange, nothing else');
+  assert.deepEqual(colours, [palette('enamel'), palette('red-paper')].sort(), 'Enamel on Red paper, nothing else');
   assert.doesNotMatch(svg, /#0047AB|#FFD200|Georgia/i, 'none of the old mark');
 });
 
@@ -34,11 +34,11 @@ test('every PNG icon exists at the size it claims', () => {
   for (const icon of ICONS) assert.deepEqual(pngSize(path.join(ROOT, icon.file)), [icon.size, icon.size], icon.file);
 });
 
-test('the manifest names the site in the new palette and lists real icons', () => {
+test('the manifest names the site in the palette and lists real icons', () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.webmanifest'), 'utf8'));
   assert.equal(m.name, 'Ben Siverly');
-  assert.equal(m.theme_color.toUpperCase(), palette('gondola'), 'theme colour is Gondola, the Night page');
-  assert.equal(m.background_color.toUpperCase(), palette('gondola'), 'the splash is the Night page too');
+  assert.equal(m.theme_color.toUpperCase(), palette('coal'), 'the theme color is Coal, the Night page');
+  assert.equal(m.background_color.toUpperCase(), palette('coal'), 'the splash is the Night page too');
   assert.doesNotMatch(m.description, /—/, 'no em dashes (my-voice.md)');
   for (const icon of m.icons) {
     assert.ok(icon.src.endsWith(`?v=${VERSION}`), `${icon.src} carries the icon version, so a cached old mark is dropped`);
@@ -52,10 +52,19 @@ test('the manifest names the site in the new palette and lists real icons', () =
   assert.ok(m.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'), 'a maskable icon of its own');
 });
 
-test('every page links the icons and the manifest (the frozen case study aside)', () => {
+// A back issue wears the icon it ran with.
+const BACK_ISSUES = { 'autumn-2026.html': 'assets/autumn-2026/' };
+
+test('every page links the icons and the manifest (the frozen case study and the redirects aside)', () => {
   for (const page of htmlPages()) {
-    if (page === 'cmp-case-study.html') continue;
+    if (page === 'cmp-case-study.html' || page in MOVED) continue;
     const html = readPage(page);
+    const back = BACK_ISSUES[page];
+    if (back) {
+      for (const file of ['favicon.svg', 'icon-32.png', 'apple-touch-icon.png']) assert.ok(html.includes(`href="${back}${file}"`) && fs.existsSync(path.join(ROOT, back, file)), `${page} links its own ${file}`);
+      assert.ok(!html.includes(`?v=${VERSION}`), `${page} does not take the current icon`);
+      continue;
+    }
     const root = /href="\/favicon\.svg/.test(html) ? '/' : '';
     for (const link of [
       `<link rel="icon" type="image/svg+xml" href="${root}favicon.svg?v=${VERSION}">`,
@@ -63,7 +72,7 @@ test('every page links the icons and the manifest (the frozen case study aside)'
       `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=${VERSION}">`,
       `<link rel="manifest" href="${root}site.webmanifest">`,
     ]) assert.ok(html.includes(link), `${page}: ${link}`);
-    if (html.includes('<!-- chrome:head')) assert.ok(html.includes(`<meta name="theme-color" content="${palette('gondola')}">`), `${page}: theme-color is Gondola`);
+    if (html.includes('<!-- chrome:head')) assert.ok(html.includes(`<meta name="theme-color" content="${palette('coal')}">`), `${page}: theme-color is Coal`);
   }
 });
 

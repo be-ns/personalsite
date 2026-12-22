@@ -1,5 +1,5 @@
 {
-  "$comment": "The Writing pages' words, captured from each page at 561e4c4, before the redesign set them as the 04 Writing supplement (redesign-plan.md, step 4). test/writing.test.js holds the pages to it: every paragraph, chapter marker and machine line of the essays and Serotiny, every line and stanza of the poems, and every entry of the index, in order. The only text the move may change is listed in \"allowedChanges\", each with the reason; change this file only together with the words, on purpose.",
+  "$comment": "The Writing pages' words, captured from each page at 561e4c4, before the redesign set them as the 04 Writing supplement (redesign-plan.md, step 4). test/writing.test.js holds the pages to it: every paragraph, chapter marker and machine line of the essays and Serotiny, every line and stanza of the poems, and every entry of the index, in order. The only text the move may change is listed in \"allowedChanges\", each with the reason; change this file only together with the words, on purpose. Where I'm from joined in December 2026, and its own capturedFrom says where its words came from.",
   "capturedFrom": "561e4c4",
   "allowedChanges": [
     {
@@ -9,10 +9,16 @@
       "why": "A title separator. my-voice.md: no em dashes."
     },
     {
-      "where": "serotiny.html and the writings.html entry: the date label",
+      "where": "writings.html: the date label on Serotiny",
       "from": "Draft — July 2026",
-      "to": "Draft · July 2026",
-      "why": "The separator in a date label, the same change."
+      "to": "Draft, July 2026",
+      "why": "The separator in a date label; the winter 2026 issue sets labels with commas."
+    },
+    {
+      "where": "serotiny.html: the date in the byline",
+      "from": "Draft — July 2026",
+      "to": "July 2026",
+      "why": "The kicker above the title already says it is a draft."
     },
     {
       "where": "serotiny.html: the feedback note",
@@ -25,6 +31,24 @@
       "from": "✉ Send feedback",
       "to": "Send feedback",
       "why": "The envelope was a decorative glyph (aria-hidden) that none of the vendored fonts carries (test/fonts.test.js)."
+    },
+    {
+      "where": "Every piece: the kicker above the title",
+      "map": {
+        "Prose": "Essay",
+        "Poetry": "Poem",
+        "Short Story · Draft": "Short story, in draft"
+      },
+      "why": "The winter 2026 issue: a kicker names the one piece, not its shelf, in sentence case."
+    },
+    {
+      "where": "writings.html: the names of the shelves",
+      "map": {
+        "Poetry": "Poems",
+        "Prose": "Essays",
+        "Short Stories": "Short stories"
+      },
+      "why": "The same issue: a shelf names what is on it, in sentence case."
     }
   ],
   "index": {
@@ -112,6 +136,12 @@
         "name": "Prose",
         "items": [
           {
+            "title": "Where I’m from",
+            "href": "where-im-from.html",
+            "date": "October 2026",
+            "excerpt": "Proud future ancestor of the Choctaw Nation of Oklahoma. I try to work like one: leave the people after me something they can read, trace and keep running without me."
+          },
+          {
             "title": "Nobody Claps",
             "href": "nobody-claps.html",
             "date": "June 2026",
@@ -145,6 +175,144 @@
     ]
   },
   "pieces": {
+    "where-im-from.html": {
+      "capturedFrom": "consulting-perspective.html at 98ff4ee, without its section \"A few at a time\" and its closing ask: both offered consulting, which Ben has stopped. The head tags are the piece's own, new with where-im-from.html. Its two links to the AppFolio and Oracle stories follow those stories to autumn-2026.html, the back issue that carries them.",
+      "title": "Where I’m from · Ben Siverly",
+      "canonical": "https://bensiverly.com/where-im-from.html",
+      "meta": {
+        "description": "Rural life, the Choctaw Nation of Oklahoma, and a job left over the data.",
+        "og:title": "Where I’m from · Ben Siverly",
+        "og:description": "Rural life, the Choctaw Nation of Oklahoma, and a job left over the data.",
+        "og:type": "article",
+        "og:url": "https://bensiverly.com/where-im-from.html",
+        "og:image": "https://bensiverly.com/images/og-where-im-from.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "article:published_time": "2026-10-29",
+        "article:author": "Ben Siverly",
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Where I’m from · Ben Siverly",
+        "twitter:description": "Rural life, the Choctaw Nation of Oklahoma, and a job left over the data.",
+        "twitter:image": "https://bensiverly.com/images/og-where-im-from.png"
+      },
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Where I’m from",
+        "description": "Rural life, the Choctaw Nation of Oklahoma, and a job left over the data.",
+        "articleSection": "Prose",
+        "inLanguage": "en",
+        "datePublished": "2026-10-29",
+        "dateModified": "2026-10-29",
+        "url": "https://bensiverly.com/where-im-from.html",
+        "mainEntityOfPage": "https://bensiverly.com/where-im-from.html",
+        "image": "https://bensiverly.com/images/og-where-im-from.png",
+        "isPartOf": {
+          "@type": "CollectionPage",
+          "name": "Writings",
+          "url": "https://bensiverly.com/writings.html"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Ben Siverly",
+          "url": "https://bensiverly.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Ben Siverly",
+          "url": "https://bensiverly.com/"
+        }
+      },
+      "h1": "Where I’m from",
+      "eyebrow": "Prose",
+      "deck": "And what it changes about the work.",
+      "date": "October 2026",
+      "blocks": [
+        {
+          "h": "The Central Valley"
+        },
+        {
+          "p": "In rural places like the Central Valley, a lot of people live a long drive from whatever a product assumes is close by: the bank, the club, the office that takes certified funds. I keep them in mind. They keep turning up in the work: renters driving 15–30 minutes for certified funds, and players good enough for college soccer who grow up too far from the big clubs for a recruiter to see them."
+        },
+        {
+          "h": "The Choctaw Nation of Oklahoma"
+        },
+        {
+          "p": "Proud future ancestor of the Choctaw Nation of Oklahoma. I try to work like one: leave the people after me something they can read, trace and keep running without me. Written specs, numbers with their sources, systems the next person can follow."
+        },
+        {
+          "h": "I left a job over the data"
+        },
+        {
+          "p": "At Oracle the company was pulling together location data, browsing behavior and real-world signals to predict what people would buy. I had growing concerns about where that data came from and how it was being used, and they eventually led me to leave. If the data you have isn’t data you should use, I’ll say so."
+        },
+        {
+          "h": "A recovering data scientist"
+        },
+        {
+          "p": "I still count everything, then I poke at the count. At AppFolio, 44 of every 100 started rental applications were submitted. Every applicant was anonymous, so the number couldn’t say who stopped, or where."
+        },
+        {
+          "h": "I build my own things"
+        },
+        {
+          "p": "An apparel company, back when. Brava, with my brother. Six free tools on this site that someone’s AI agent can run. I’d rather show you a working thing than a deck."
+        },
+        {
+          "h": "The unglamorous middle"
+        },
+        {
+          "p": "The customer calls, the half-clean data, the code that has to actually run. That’s where I’m useful, long before the demo."
+        },
+        {
+          "h": "Selected work"
+        },
+        {
+          "dl": [
+            {
+              "dt": "AppFolio, applications",
+              "dd": "Rebuilt the rental application end to end. Submissions went from 44% to 70%. The story",
+              "href": "autumn-2026.html#work"
+            },
+            {
+              "dt": "AppFolio, payments",
+              "dd": "Checkout for application fees, with a recovery path for failed payments. 99.1% of application payments completed. Résumé",
+              "href": "resume.html"
+            },
+            {
+              "dt": "Lively",
+              "dd": "Built the money-movement platform, and moved $50M+ in HSA assets between financial institutions with zero data loss. Résumé",
+              "href": "resume.html"
+            },
+            {
+              "dt": "Oracle",
+              "dd": "Built a system to run hundreds of evaluations against model updates, so a change was judged on real statistical significance, not gut feelings. The story",
+              "href": "autumn-2026.html#oracle"
+            },
+            {
+              "dt": "Brava",
+              "dd": "With my brother: the AI production pipeline, and a COPPA and privacy review for minors’ data. bravamade.com",
+              "href": "https://bravamade.com"
+            },
+            {
+              "dt": "AbiertoClaw",
+              "dd": "Finds the best free AI model each day with a real tool-call test. On GitHub",
+              "href": "https://github.com/be-ns/AbiertoClaw"
+            },
+            {
+              "dt": "Native Plant Finder",
+              "dd": "A free tool that someone’s AI agent can run, by link or over WebMCP. Open it",
+              "href": "native-plant-finder.html"
+            },
+            {
+              "dt": "This site",
+              "dd": "Plain HTML, CSS and JavaScript, with no framework. The source",
+              "href": "https://github.com/be-ns/personalsite"
+            }
+          ]
+        }
+      ]
+    },
     "nobody-claps.html": {
       "title": "Nobody Claps — Ben Siverly",
       "description": "A short essay on fatherhood: raising children without passing on fear, reading a father's labs while holding a newborn, and the unglamorous work nobody claps for.",

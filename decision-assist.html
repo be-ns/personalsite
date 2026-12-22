@@ -14,29 +14,39 @@
   <meta property="og:image" content="https://bensiverly.com/images/og-decision-assist.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A free tool by Ben Siverly: Decision Assist. Score your choices against what matters most. Engraving of a balance weighing a marigold against two weights.">
+  <meta property="og:image:alt" content="A free tool by Ben Siverly: Decision Assist. Score your choices against what matters most. Picture of a balance where three small glowing weights outweigh a glass ball.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Decision Assist · Ben Siverly">
   <meta name="twitter:description" content="A weighted-criteria decision tool. Compare options by scoring them against what matters most to you.">
   <meta name="twitter:image" content="https://bensiverly.com/images/og-decision-assist.png">
-  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Decision Assist. Score your choices against what matters most. Engraving of a balance weighing a marigold against two weights.">
+  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Decision Assist. Score your choices against what matters most. Picture of a balance where three small glowing weights outweigh a glass ball.">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://bensiverly.com/decision-assist.html">
-
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png?v=2">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0047AB">
-  <style>
-    .skip-link { position: absolute; left: 8px; top: -56px; z-index: 1000; padding: 0.6rem 1rem; background: #0047AB; color: #fff; border-radius: 0 0 6px 6px; font: 600 0.95rem/1 system-ui, sans-serif; text-decoration: none; }
-    .skip-link:focus { top: 0; }
-    ::selection { background-color: #FFE227; color: #1A1A1A; }
-  </style>
+  <!-- chrome:head -->
+  <meta name="theme-color" content="#0D0908">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Apply a saved edition before first paint. Night is the default on every device.
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('edition');
+        if (saved === 'day' || saved === 'night') document.documentElement.dataset.edition = saved;
+      } catch (err) { /* storage blocked: stay on Night */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <!-- /chrome:head -->
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -65,1196 +75,288 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <style>
-    /* ==========================================================================
-       CSS Variables
-       ========================================================================== */
-    :root {
-      --color-bg: #FFFFFF;
-      --color-bg-alt: #F8F8F6;
-      --color-bg-warm: #FAF9F7;
-      --color-text: #1A1A1A;
-      --color-accent: #FFE227;
-      --color-accent-hover: #FFD800;
-      --color-muted: #666666;
-      --color-border: #E5E5E5;
-      --color-cobalt: #0047AB;
-      --color-success: #059669;
-      --color-warning: #D97706;
-
-      --font-heading: 'Zilla Slab', Georgia, serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --space-xl: 4rem;
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 16px;
-
-      --transition-fast: 150ms ease;
-      --transition-base: 250ms ease;
-    }
-
-    /* ==========================================================================
-       Base Styles
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-      overflow-x: clip;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--color-text);
-      background-color: var(--color-bg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      /* The scoring slide moves a step 28px past the edge; without this,
-         phones widen the page to fit it and stay zoomed out. Both html and
-         body are needed on iOS Safari. */
-      overflow-x: clip;
-    }
-
-    /* ==========================================================================
-       Header
-       ========================================================================== */
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .site-brand {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--color-text);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-    }
-
-    .site-brand:hover {
-      color: var(--color-muted);
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .tool-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-    }
-
-    .reset-link {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-muted);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.25rem 0.5rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition-fast), background-color var(--transition-fast);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .reset-link.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .reset-link:hover {
-      color: var(--color-text);
-      background-color: var(--color-bg-alt);
-    }
-
-    /* ==========================================================================
-       Main Container
-       ========================================================================== */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      max-width: 640px;
-      width: 100%;
-      margin: 0 auto;
-      padding: var(--space-lg) var(--space-md);
-    }
-
-    /* ==========================================================================
-       Tool Container
-       ========================================================================== */
-    .tool {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Progress Indicator */
-    .progress {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      margin-bottom: var(--space-md);
-    }
-
-    .progress-step {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--color-border);
-      transition: background-color var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .progress-step.is-active {
-      background-color: var(--color-text);
-      transform: scale(1.25);
-    }
-
-    .progress-step.is-complete {
-      background-color: var(--color-text);
-    }
-
-    .progress-step.is-clickable {
-      cursor: pointer;
-    }
-
-    .progress-step.is-clickable:hover {
-      background-color: var(--color-muted);
-    }
-
-    .progress-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin-left: var(--space-xs);
-    }
-
-    /* ==========================================================================
-       Step Content
-       ========================================================================== */
-    .step-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      opacity: 1;
-      transform: translateX(0);
-      transition: opacity var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .step-content.is-transitioning {
-      opacity: 0;
-    }
-
-    /* Directional transitions between scoring factors: the old factor slides
-       out one way and the new one slides in from the other, so advancing
-       reads as forward motion rather than a reset. */
-    .step-content.is-exit-fwd {
-      opacity: 0;
-      transform: translateX(-28px);
-    }
-
-    .step-content.is-exit-back {
-      opacity: 0;
-      transform: translateX(28px);
-    }
-
-    .step-content.is-enter-fwd {
-      opacity: 0;
-      transform: translateX(28px);
-      transition: none;
-    }
-
-    .step-content.is-enter-back {
-      opacity: 0;
-      transform: translateX(-28px);
-      transition: none;
-    }
-
-    .step-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.75rem, 5vw, 2.25rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .step-subtitle {
-      font-size: 0.9375rem;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-md) 0;
-    }
-
-    /* ==========================================================================
-       Intro / Start screen
-       ========================================================================== */
-    .intro-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-sm) 0;
-    }
-
-    .intro-lead {
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: var(--color-text);
-      margin: 0 0 var(--space-lg) 0;
-      max-width: 32rem;
-    }
-
-    .intro-steps {
-      list-style: none;
-      margin: 0 0 var(--space-lg) 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      max-width: 32rem;
-    }
-
-    .intro-steps li {
-      display: flex;
-      gap: var(--space-sm);
-      align-items: baseline;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: var(--color-text);
-    }
-
-    .intro-step-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      min-width: 1.5rem;
-      height: 1.5rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .intro-privacy {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      line-height: 1.5;
-      color: var(--color-muted);
-      border-top: 1px solid var(--color-border);
-      padding-top: var(--space-md);
-      margin: 0 0 var(--space-lg) 0;
-      max-width: 32rem;
-    }
-
-    .intro-cta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin: 0 0 var(--space-lg) 0;
-    }
-
-    .intro-cta .nav-btn {
-      padding: 1rem 2rem;
-      font-size: 0.875rem;
-    }
-
-    .intro-cta-note {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-muted);
-    }
-
-    .intro-example {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      max-width: 32rem;
-      margin: 0 0 var(--space-lg) 0;
-    }
-
-    .intro-example-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    .intro-example .winner-card {
-      padding: var(--space-sm);
-    }
-
-    .intro-example .winner-name {
-      font-size: 1.25rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .intro-example-caption {
-      font-size: 0.8125rem;
-      line-height: 1.5;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    /* ==========================================================================
-       Form Elements
-       ========================================================================== */
-    .form-group {
-      margin-bottom: var(--space-md);
-    }
-
-    .form-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--color-muted);
-      margin-bottom: var(--space-xs);
-    }
-
-    .form-input {
-      width: 100%;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      padding: 0.75rem 1rem;
-      border: 2px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--color-text);
-      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
-    }
-
-    .form-input:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 2px;
-    }
-
-    .form-input::placeholder {
-      color: var(--color-muted);
-      opacity: 0.7;
-    }
-
-    .form-textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    /* ==========================================================================
-       Options List
-       ========================================================================== */
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      margin-bottom: var(--space-md);
-    }
-
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-
-    .option-input {
-      flex: 1;
-    }
-
-    .option-number {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-      width: 24px;
-      text-align: center;
-    }
-
-    .option-delete {
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: none;
-      color: var(--color-muted);
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition-fast), background-color var(--transition-fast);
-    }
-
-    .option-delete:hover {
-      color: var(--color-text);
-      background-color: var(--color-bg-alt);
-    }
-
-    .option-delete:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .add-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.625rem 1rem;
-      border: 2px dashed var(--color-border);
-      background-color: transparent;
-      color: var(--color-muted);
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-    }
-
-    .add-btn:hover {
-      border-color: var(--color-text);
-      color: var(--color-text);
-    }
-
-    .add-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* ==========================================================================
-       Consideration Chips
-       ========================================================================== */
-    .category-group {
-      margin-bottom: var(--space-md);
-    }
-
-    .category-title {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .chips-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      padding: 0.5rem 0.875rem;
-      border: 1px solid var(--color-border);
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      cursor: pointer;
-      border-radius: 100px;
-      transition: all var(--transition-fast);
-    }
-
-    .chip:hover {
-      border-color: var(--color-text);
-    }
-
-    .chip.is-selected {
-      background-color: var(--color-text);
-      border-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .chip.is-custom {
-      background-color: var(--color-bg-alt);
-    }
-
-    .chip.is-custom.is-selected {
-      background-color: var(--color-text);
-    }
-
-    .chip-delete {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      margin-left: 0.25rem;
-      margin-right: -0.25rem;
-      border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .consideration-count {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-      margin-top: var(--space-sm);
-    }
-
-    .consideration-count.is-warning {
-      color: var(--color-warning);
-    }
-
-    /* ==========================================================================
-       Weight Slider
-       ========================================================================== */
-    .weight-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .weight-item {
-      padding: var(--space-sm);
-      background-color: var(--color-bg-alt);
-      border-radius: var(--radius-md);
-    }
-
-    .weight-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: var(--space-xs);
-    }
-
-    .weight-label {
-      font-weight: 500;
-      font-size: 0.9375rem;
-    }
-
-    .weight-value {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
-
-    .weight-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: var(--color-border);
-      border-radius: 3px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .weight-slider:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 4px;
-    }
-
-    .weight-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      background: var(--color-text);
-      border-radius: 50%;
-      cursor: grab;
-      border: 3px solid var(--color-bg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-      transition: transform var(--transition-fast);
-    }
-
-    .weight-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-    }
-
-    .weight-slider::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
-      background: var(--color-text);
-      border-radius: 50%;
-      cursor: grab;
-      border: 3px solid var(--color-bg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .weight-ticks {
-      display: flex;
-      justify-content: space-between;
-      margin-top: var(--space-xs);
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--color-muted);
-    }
-
-    /* ==========================================================================
-       Scoring Matrix
-       ========================================================================== */
-    .scoring-header {
-      text-align: center;
-      margin-bottom: var(--space-md);
-    }
-
-    .scoring-consideration {
-      font-family: var(--font-heading);
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      font-weight: 700;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .scoring-progress {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
-
-    .scoring-options {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .scoring-option {
-      padding: var(--space-sm);
-      background-color: var(--color-bg-alt);
-      border-radius: var(--radius-md);
-    }
-
-    .scoring-option-label {
-      font-weight: 500;
-      margin-bottom: var(--space-xs);
-    }
-
-    .score-buttons {
-      display: flex;
-      gap: 0.375rem;
-    }
-
-    .score-btn {
-      flex: 1;
-      padding: 0.625rem;
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      font-weight: 500;
-      border: 2px solid var(--color-border);
-      background-color: var(--color-bg);
-      color: var(--color-muted);
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-    }
-
-    .score-btn:hover {
-      border-color: var(--color-text);
-      color: var(--color-text);
-    }
-
-    .score-btn.is-selected {
-      background-color: var(--color-text);
-      border-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .score-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 0.375rem;
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      color: var(--color-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* ==========================================================================
-       Results
-       ========================================================================== */
-    .results {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .results-header {
-      text-align: center;
-    }
-
-    .results-title {
-      font-family: var(--font-heading);
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .results-decision {
-      font-size: 1rem;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    /* Winner Card */
-    .winner-card {
-      background-color: var(--color-accent);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-      text-align: center;
-    }
-
-    .winner-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text);
-      opacity: 0.7;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .winner-name {
-      font-family: var(--font-heading);
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .winner-score {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      color: var(--color-text);
-      opacity: 0.8;
-    }
-
-    /* Ranked List */
-    .ranked-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .ranked-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding: var(--space-sm);
-      background-color: var(--color-bg-alt);
-      border-radius: var(--radius-sm);
-    }
-
-    .ranked-item.is-winner {
-      background-color: rgba(255, 226, 39, 0.2);
-    }
-
-    .ranked-position {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      font-weight: 600;
-      width: 24px;
-      text-align: center;
-    }
-
-    .ranked-name {
-      flex: 1;
-      font-weight: 500;
-    }
-
-    .ranked-score {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      color: var(--color-muted);
-    }
-
-    .ranked-bar-container {
-      width: 80px;
-      height: 6px;
-      background-color: var(--color-border);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .ranked-bar {
-      height: 100%;
-      background-color: var(--color-text);
-      border-radius: 3px;
-      transition: width var(--transition-base);
-    }
-
-    /* Chart Container */
-    .chart-section {
-      margin-top: var(--space-sm);
-    }
-
-    .chart-title {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-sm) 0;
-      text-align: center;
-    }
-
-    .bar-chart {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .bar-label {
-      font-size: 0.8125rem;
-      font-weight: 500;
-    }
-
-    .bar-segments {
-      display: flex;
-      height: 24px;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background-color: var(--color-border);
-    }
-
-    .bar-segment {
-      height: 100%;
-      transition: width var(--transition-base);
-    }
-
-    .bar-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-sm);
-      justify-content: center;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-size: 0.6875rem;
-      color: var(--color-muted);
-    }
-
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-    }
-
-    /* Chart Colors */
-    .chart-color-1 { background-color: #1A1A1A; }
-    .chart-color-2 { background-color: #3D5A47; }
-    .chart-color-3 { background-color: #0047AB; }
-    .chart-color-4 { background-color: #D97706; }
-    .chart-color-5 { background-color: #7C3AED; }
-    .chart-color-6 { background-color: #059669; }
-    .chart-color-7 { background-color: #DC2626; }
-    .chart-color-8 { background-color: #0891B2; }
-    .chart-color-9 { background-color: #CA8A04; }
-    .chart-color-10 { background-color: #64748B; }
-
-    /* ==========================================================================
-       Navigation
-       ========================================================================== */
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: var(--space-md);
-      margin-top: auto;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.875rem 1.25rem;
-      border: 2px solid var(--color-text);
-      background-color: transparent;
-      color: var(--color-text);
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-    }
-
-    .nav-btn:hover,
-    .nav-btn:focus {
-      background-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .nav-btn:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 2px;
-    }
-
-    .nav-btn--back {
-      border-color: var(--color-border);
-      color: var(--color-muted);
-      padding: 0.875rem 1rem;
-    }
-
-    .nav-btn--back:hover,
-    .nav-btn--back:focus {
-      border-color: var(--color-text);
-      background-color: transparent;
-      color: var(--color-text);
-    }
-
-    .nav-btn--back.is-hidden {
-      visibility: hidden;
-    }
-
-    .nav-btn--next {
-      background-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .nav-btn--next:hover,
-    .nav-btn--next:focus {
-      background-color: var(--color-accent);
-      border-color: var(--color-accent);
-      color: var(--color-text);
-    }
-
-    .nav-btn--next:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      background-color: var(--color-border);
-      border-color: var(--color-border);
-      color: var(--color-muted);
-    }
-
-    .nav-btn--next:disabled:hover {
-      background-color: var(--color-border);
-      border-color: var(--color-border);
-      color: var(--color-muted);
-    }
-
-    .nav-progress {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--color-muted);
-      text-align: center;
-    }
-
-    .nav-progress strong {
-      color: var(--color-text);
-      font-weight: 500;
-    }
-
-    /* Results Actions */
-    .results-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      padding-top: var(--space-md);
-      margin-top: auto;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .results-actions .nav-btn {
-      flex: 1;
-      justify-content: center;
-      min-width: 120px;
-    }
-
-    /* ==========================================================================
-       Footer
-       ========================================================================== */
-    .site-footer {
-      padding: var(--space-sm) var(--space-md);
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
-
-    .privacy-note {
-      margin: 0;
-    }
-
-    /* ==========================================================================
-       Responsive
-       ========================================================================== */
-    @media (max-width: 480px) {
-      .site-header {
-        padding: var(--space-xs) var(--space-sm);
-      }
-
-      main {
-        padding: var(--space-md) var(--space-sm);
-      }
-
-      .step-title {
-        font-size: 1.5rem;
-      }
-
-      .nav-btn {
-        padding: 0.75rem 1rem;
-        font-size: 0.75rem;
-      }
-
-      .nav-btn--back {
-        padding: 0.75rem 0.875rem;
-      }
-
-      .score-buttons {
-        flex-wrap: wrap;
-      }
-
-      .score-btn {
-        flex: 0 0 calc(20% - 0.3rem);
-      }
-
-      .ranked-bar-container {
-        width: 60px;
-      }
-
-      .results-actions {
-        flex-direction: column;
-      }
-
-      .results-actions .nav-btn {
-        width: 100%;
-      }
-    }
-
-    /* ==========================================================================
-       Reduced Motion
-       ========================================================================== */
-    @media (prefers-reduced-motion: reduce) {
-      .step-content,
-      .progress-step,
-      .weight-slider::-webkit-slider-thumb {
-        transition: none;
-      }
-    }
-
-    /* ==========================================================================
-       Print Styles
-       ========================================================================== */
+    /* Decision Assist: the screens the script writes into #tool. The tool bar,
+       opener, fields, chips, slider, steps, nav and proof are in site.css;
+       these rules are this tool's own. */
+    .tool > .intro, .tool > .ask, .tool > .results { transition: opacity var(--motion-duration-short) var(--motion-easing-standard); }
+    .tool > .is-transitioning { opacity: 0; }
+    .tool h1:focus, .tool h1:focus-visible { outline: none; }
+
+    .intro-example .plate-title { margin-bottom: var(--space-2); }
+    /* The shortest phones: a smaller title keeps Begin on the first screen. */
+    @media (max-width: 430px) and (max-height: 599px) { .opener-title { font-size: 2.25rem; } }
+    /* The picture's foot sinks into the black, so a phone's crop never cuts
+       through the bright reflection there. */
+    .opener-art .pic { --fade-to: 16%; }
+
+    /* ---------- Ranked rows: the example and the sheet ----------
+       A row stands on a hairline and its score is drawn along it. The bar is
+       a border, so it prints with Background graphics off. */
+    .ranked { list-style: none; }
+    .ranked-item { position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--space-2); padding-block: 1.125rem 0.625rem; border-bottom: var(--rule-hairline) solid var(--rule); }
+    .ranked-position, .ranked-score { font: 340 1.375rem / 1 var(--font-display); font-feature-settings: 'lnum' 1; letter-spacing: -0.02em; }
+    .ranked-position { color: var(--ink-quiet); }
+    .ranked-name { overflow-wrap: anywhere; font: var(--type-body-sm-weight) 1rem / 1.3 var(--type-body-sm-family); }
+    .ranked-bar { position: absolute; left: 0; bottom: -2px; width: var(--w); border-top: 3px solid var(--outline); }
+    .ranked-score { padding-left: var(--space-3); }
+    .is-winner .ranked-position { color: var(--spot-large); }
+    .is-winner .ranked-bar { border-color: var(--spot-large); }
+
+    /* ---------- The questions: what is asked on the left, the answer on the right ---------- */
+    .progress { padding-top: var(--space-5); }
+    .step:disabled { cursor: default; }
+    .step:disabled::after { display: none; }
+    .ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-7); padding-block: var(--space-6) var(--space-7); }
+    .ask-title { font: 320 clamp(2.5rem, 11vw, 4.5rem) / 0.94 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+    .ask-count { margin-bottom: var(--space-3); }
+    .ask-hint { max-width: 22em; margin-top: var(--space-4); }
+    .ask-hint span { white-space: nowrap; }
+    @media (min-width: 840px) {
+      .ask { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; padding-block: var(--space-7); }
+      .ask-side { position: sticky; top: 5.5rem; }
+      .ask-title { font-size: clamp(3rem, 6vw, 5.5rem); }
+    }
+    /* Six short names fit under their bars at every width. */
+    @media (max-width: 1023px) {
+      .step { justify-content: flex-start; }
+      .step-name { position: static; width: auto; height: auto; clip-path: none; }
+    }
+    @media (max-width: 379px) { .steps { grid-template-columns: repeat(6, auto); column-gap: var(--space-1); } }
+
+    /* Options: the way to remove one sits in its field. */
+    .field .option-input { padding-right: 3.75rem; text-overflow: ellipsis; }
+    .option-delete { position: absolute; right: 0.25rem; top: 50%; translate: 0 -50%; }
+    .option-delete:disabled { visibility: hidden; }
+    .option-add { justify-self: start; }
+    .option-add svg { width: 1rem; height: 1rem; }
+    .option-add:disabled { visibility: hidden; }
+
+    /* Factors: a category to a row, its name beside its chips. */
+    .factor-group { display: grid; gap: var(--space-3) var(--space-4); padding-block: var(--space-4); border-top: var(--rule-hairline) solid var(--rule); }
+    .factor-group:first-child { border-top-color: var(--ink-quiet); }
+    .category-title { justify-self: start; align-self: start; text-transform: lowercase; font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line) var(--font-label); }
+    .category-title::first-letter { text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); }
+    .chips:empty { display: none; }
+    .factor-custom { display: grid; gap: var(--space-3); }
+    .factor-custom .field { max-width: none; }
+    .chip.is-custom { padding-block: 0.375rem; background: var(--leaf-fill); color: var(--on-leaf-fill); box-shadow: none; line-height: 1.25; text-align: left; overflow-wrap: anywhere; }
+    .chip svg { flex: none; width: 1rem; height: 1rem; margin-right: -0.25rem; }
+    /* Ten is the most a decision takes: the rest go quiet until one is let go. */
+    .chip:disabled { cursor: not-allowed; color: color-mix(in srgb, var(--ink) calc(var(--state-disabled-content) * 100%), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) calc(var(--state-disabled-container) * 100%), transparent); }
+    .chip:disabled::after { display: none; }
+    .consideration-count { font: var(--type-label-weight) var(--type-label-size) / 1.3 var(--font-label); }
+    .consideration-count.is-hint { color: var(--leaf); }
+    @media (min-width: 600px) {
+      .factor-group { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: var(--space-2); }
+      .category-title { padding-top: 0.6rem; }
+    }
+    /* On phones the count follows the chips, next to the button it answers for. */
+    @media (max-width: 839px) { .ask-side:has(.consideration-count) { display: contents; } .consideration-count { order: 1; } }
+    @media (min-width: 840px) { .consideration-count { margin-top: var(--space-5); } }
+
+    /* Weights and scores: a row for each. The name and what it is set to
+       stand over the slider, or beside it where there is room. */
+    .rates { container-type: inline-size; }
+    .rate { padding-block: var(--space-4) var(--space-2); border-top: var(--rule-hairline) solid var(--rule); }
+    .rate:first-child { border-top-color: var(--ink-quiet); }
+    .rate-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-inline: -0.75rem; }
+    .rate-name { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--type-title-weight) var(--type-title-size) / var(--type-title-line) var(--type-title-family); letter-spacing: var(--type-title-tracking); }
+    .rate-value { flex: none; font: var(--type-label-weight) var(--type-label-size) / 1.3 var(--font-label); }
+    .rate-score { font: 300 2rem / 1 var(--font-display); font-feature-settings: 'lnum' 1; letter-spacing: -0.03em; }
+    /* Over the slider, room for the longest weight at all times: a wider word must not wrap the name and move the slider under the finger. */
+    @container (max-width: 33.99rem) { .rate-value:not(.rate-score) { min-width: 8.75rem; text-align: right; } }
+    /* The first slider says which end is which for the ones under it. */
+    .rate .slider-scale { padding-bottom: var(--space-2); }
+    .rate:not(:first-child) .slider-scale { display: none; }
+    @container (min-width: 34rem) {
+      .rate { grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: var(--space-6); align-items: center; padding-block: var(--space-3) var(--space-1); }
+      .rate > * { grid-column: 2; }
+      .rate-head { display: contents; }
+      .rate-name, .rate-value { grid-column: 1; margin-left: -0.75rem; }
+      .rate-value { grid-row: 2; align-self: start; padding-top: 0.6rem; }
+      .rate-score { padding-top: 0.2rem; }
+    }
+    .rate button.slider-tick { min-width: 3rem; border: 0; padding-inline: 0; background: none; }
+    /* Until an option is scored its slider is a bare line: a handle waiting at
+       the middle would read as a 3. */
+    .rate input.is-unset { --p: 0; --slider-handle-gap: 0px; --handle: transparent; }
+
+    /* ---------- Results: the answer, then the sheet that prints ---------- */
+    .results-head { display: grid; gap: var(--space-2); padding-top: var(--space-6); }
+    .results-head .t-deck { overflow-wrap: anywhere; }
+    .winner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-7); padding-block: var(--space-6) var(--space-8); }
+    .winner > div { container-type: inline-size; }
+    .winner-label { margin-bottom: 1.25rem; }
+    /* As large as its longest word lets it be (--word, that word's letters). */
+    .winner-name { font: 320 min(17vw, 8rem, 100cqi / (var(--word) * 0.46)) / 0.9 var(--font-display); letter-spacing: -0.04em; color: var(--spot-large); text-wrap: balance; overflow-wrap: anywhere; }
+    .winner-name span { display: block; }
+    .winner-name span + span { margin-top: 0.18em; }
+    .winner-score { display: flex; align-items: baseline; gap: var(--space-3); }
+    .winner-score b { font: 300 min(17vw, 8rem) / 0.9 var(--font-display); font-feature-settings: 'lnum' 1; letter-spacing: -0.04em; }
+    @media (min-width: 840px) {
+      .winner { grid-template-columns: minmax(0, 1fr) auto; }
+      .winner-score { flex-direction: column-reverse; justify-content: flex-end; gap: 1.25rem; }
+      .winner-score span::first-letter { text-transform: uppercase; }
+      .winner-score b { font-size: clamp(5rem, 9.5vw, 8rem); }
+    }
+    .is-long { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1; }
+
+    .sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); max-width: 8.5in; margin: 0 auto var(--space-6); }
+    .sheet-title { margin-top: var(--space-2); font: 400 clamp(1.75rem, 4vw, 2.5rem) / 1.05 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+    .sheet .ranked { border-top: 1px solid var(--ink); }
+    .sheet .ranked-item { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+    .sheet .ranked-position, .sheet .ranked-score { font-size: 1.75rem; }
+    .sheet .ranked-name { font-size: 1.125rem; }
+    .sheet .is-winner .ranked-name { font: 400 clamp(1.5rem, 3vw, 2rem) / 1.1 var(--font-display); letter-spacing: -0.02em; }
+    .ranked-item > :nth-child(2) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); }
+    .breakdown { position: relative; }
+    .breakdown-title { margin-bottom: var(--space-2); font: 600 var(--type-folio-size) / 1.2 var(--font-label); color: var(--ink-quiet); }
+    .breakdown table { width: 100%; border-collapse: collapse; font: 400 0.875rem / 1.3 var(--font-label); font-feature-settings: 'tnum' 1; }
+    .breakdown th, .breakdown td { padding: 0.5rem 0 0.5rem var(--space-3); border-bottom: var(--rule-hairline) solid var(--rule); text-align: right; vertical-align: baseline; font-weight: 400; }
+    .breakdown th:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+    .breakdown thead th { vertical-align: bottom; border-bottom-color: var(--ink); font-size: 0.75rem; color: var(--ink-quiet); }
+    .breakdown b { font-weight: 600; }
+    .breakdown .sum { color: var(--ink-quiet); white-space: nowrap; }
+    .breakdown thead .ranked-position { display: block; padding-top: var(--space-1); font-size: 1.125rem; }
+    .breakdown .option-name { display: block; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+    .breakdown tfoot th, .breakdown tfoot td { border-bottom: 0; }
+    .breakdown tbody tr:last-child > * { border-bottom-color: var(--ink); }
+    .breakdown tfoot tr:last-child > * { padding-top: 0; }
+    .breakdown .is-wide :is(th, td):not(:first-child) { padding-left: var(--space-2); }
+    .breakdown .is-wide tfoot .sum { display: block; }
+    @media (min-width: 640px) {
+      .breakdown table { table-layout: fixed; }
+      .breakdown th:first-child { width: 26%; }
+      .breakdown thead th:nth-child(2) { width: 9%; }
+    }
+    /* Phones: the sheet runs to the screen's edges, the columns go by the
+       numbers of the rows above, and each sum stands over its answer. Past
+       three options the sums go under the factor and its weight. */
+    @media screen and (max-width: 639px) {
+      .proof.sheet { margin-inline: calc(-1 * var(--layout-gutter)); padding: var(--space-5) var(--space-4) var(--space-6); }
+      .breakdown .option-name, .breakdown .is-wide thead th:nth-child(-n + 2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .breakdown .sum { display: block; font-size: 0.75rem; }
+      .breakdown .is-wide, .breakdown .is-wide > * { display: block; }
+      .breakdown .is-wide tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); row-gap: var(--space-1); padding-block: var(--space-2); border-bottom: var(--rule-hairline) solid var(--rule); }
+      .breakdown .is-wide tr > * { padding-block: 0; border-bottom: 0; }
+      .breakdown .is-wide th:first-child { grid-column: 1 / -3; }
+      .breakdown .is-wide td:nth-child(2) { grid-column: -3 / -1; color: var(--ink-quiet); }
+      .breakdown .is-wide td:nth-child(2):not(:empty)::before { content: 'Weight '; }
+      .breakdown .is-wide thead tr, .breakdown .is-wide tbody tr:last-child { border-bottom-color: var(--ink); }
+      .breakdown .is-wide tfoot tr { border-bottom: 0; }
+    }
+    @media (max-width: 399px) { .results-nav { gap: var(--space-2); } .results-nav .btn:not(.btn--text) { padding-inline: 1rem; } }
+    @media (max-width: 349px) { .results-nav { flex-wrap: wrap; } .results-nav .btn--text { order: 1; flex-basis: 100%; } .breakdown :is(th, td):not(:first-child) { padding-left: var(--space-2); } }
+
+    /* Print: the sheet alone, Day on paper. The table stays on one page, and
+       its totals come once, at its end. */
+    @page { size: letter portrait; margin: 0.5in; }
     @media print {
-      body {
-        background: white;
-        font-size: 10pt;
-      }
-
-      .site-header,
-      .site-footer,
-      .nav,
-      .results-actions,
-      .reset-link,
-      button {
-        display: none !important;
-      }
-
-      main {
-        max-width: 6.5in;
-        padding: 0;
-        margin: 0 auto;
-      }
-
-      .results {
-        gap: 0.15in;
-      }
-
-      .winner-card {
-        background: #FFFBEB !important;
-        border: 1pt solid #D4A00A;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .ranked-item {
-        border: 0.5pt solid var(--color-border);
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .bar-segments {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      @page {
-        margin: 0.5in;
-        size: letter portrait;
-      }
+      .bench .wrap { width: auto; }
+      .progress, .results-head, .winner { display: none; }
+      .sheet { display: block; max-width: none; margin: 0; }
+      .sheet > * + * { margin-top: 0.32in; }
+      .sheet-title { font-size: 26pt; }
+      .sheet .ranked-name { font-size: 13pt; }
+      .sheet .is-winner .ranked-name { font-size: 20pt; }
+      .breakdown table { font-size: 10pt; }
+      .breakdown thead th { font-size: 8pt; }
+      .ranked-item, .breakdown, .breakdown tr { break-inside: avoid; }
+      .breakdown tfoot { display: table-row-group; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="site-brand" aria-label="Return to home">BS.</a>
-    <div class="header-meta">
-      <span class="tool-label">Decision Assist</span>
-      <button class="reset-link" id="header-reset" type="button">Start over</button>
+  <!-- chrome:top {"dept":"tools"} -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 22 22"><path d="M3 7h16M3 11h16M3 15h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 22 22"><path d="M6 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="index.html"><span class="visually-hidden">Ben Siverly</span><b aria-hidden="true">Ben Siverly</b><span class="t-folio">Winter 2026<span class="folio-issue">, issue 02</span></span></a>
+      <nav class="masthead-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#tools" aria-current="true">Tools</a></li>
+          <li><a href="writings.html">Writing</a></li>
+          <li><a href="index.html#back-issues">Back issues</a></li>
+          <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li>
+          <li><a href="#email">Email</a></li>
+        </ul>
+      </nav>
+      <div class="masthead-actions">
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+        <button class="btn menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+      </div>
     </div>
   </header>
+  <dialog class="menu-sheet" id="menu" aria-label="Menu">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="t-folio">Winter 2026, issue 02</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="sheet-list">
+        <li><a href="housing-as-an-api-call.html"><span class="name">Cover story</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#tools" aria-current="true"><span class="name">Tools</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="writings.html"><span class="name">Writing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#back-issues"><span class="name">Back issues</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener"><span class="name">LinkedIn</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#email"><span class="name">Email</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <div class="sheet-edition">
+        <span class="t-folio" aria-hidden="true">Edition</span>
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <!-- /chrome:top -->
 
-  <a class="skip-link" href="#main">Skip to content</a>
-<main id="main">
-    <div class="tool" id="tool">
-      <!-- Content rendered by JavaScript -->
+  <main id="main" class="bench">
+    <div class="wrap">
+      <div class="rh toolbar t-folio">
+        <span class="rh-title"><a href="index.html#tools">Tools</a><span aria-hidden="true"> / </span><span class="tool-label">Decision Assist</span></span>
+        <button class="btn btn--text toolbar-reset" id="header-reset" type="button">Start over</button>
+      </div>
+      <div class="tool" id="tool">
+        <noscript><p class="t-deck">This tool runs in your browser and needs JavaScript.</p></noscript>
+      </div>
+      <p class="tool-note t-note">Nothing is saved. All data stays in your browser.</p>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <p class="privacy-note">Nothing is saved. All data stays in your browser.</p>
+  <!-- chrome:colophon -->
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <h2>Ben Siverly</h2>
+        <p class="t-small t-quiet">Winter 2026, issue 02. Set in Newsreader and Instrument Sans.</p>
+      </div>
+      <div class="write" id="email">
+        <span class="t-folio">Write to me</span>
+        <button class="btn btn--outlined btn--sm" type="button" data-email="YmVuamFtaW5zaXZlcmx5QGdtYWlsLmNvbQ==" data-copy-email><span data-copy-label>Copy my email</span></button>
+        <a class="nojs-only btn btn--outlined btn--sm" href="https://www.linkedin.com/in/be-ns/" rel="noopener">Message me on LinkedIn</a>
+        <span class="copy-status t-note" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div><span class="t-folio">Elsewhere</span><ul class="t-small"><li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/be-ns" rel="noopener">GitHub</a></li><li><a href="resume.html">Résumé</a></li><li><a href="llms.txt">For agents: llms.txt</a></li></ul></div>
+      <div><span class="t-folio">In every issue</span><ul class="t-small"><li><a href="index.html#tools" aria-current="true">Tools</a></li><li><a href="writings.html">Writing</a></li><li><a href="index.html#back-issues">Back issues</a></li><li><a href="kit.html">How this issue is made</a></li></ul></div>
+    </div>
   </footer>
+  <!-- /chrome:colophon -->
 
   <script>
     (function() {
@@ -1321,11 +423,6 @@
         4: 'Good',
         5: 'Strong'
       };
-
-      const CHART_COLORS = [
-        'chart-color-1', 'chart-color-2', 'chart-color-3', 'chart-color-4', 'chart-color-5',
-        'chart-color-6', 'chart-color-7', 'chart-color-8', 'chart-color-9', 'chart-color-10'
-      ];
 
       // State
       let state = {
@@ -1423,6 +520,16 @@
         return results;
       }
 
+      // True when the reader moved to a new screen, so focus follows them to
+      // it: Begin, the first field, or the heading. A link or an agent filling
+      // in the page leaves focus where it is.
+      let moveFocus = false;
+
+      const ARROW = '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>';
+      const BACK_ARROW = '<svg class="ico ico--back" aria-hidden="true"><use href="#i-arrow"/></svg>';
+      const CROSS = '<svg aria-hidden="true"><use href="#i-close"/></svg>';
+      const PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+
       // Render
       function render() {
         const hasProgress = state.decision.title.trim().length > 0 ||
@@ -1430,12 +537,10 @@
                          state.considerations.length > 0;
         headerReset.classList.toggle('is-visible', hasProgress);
 
-        if (state.step === 'intro') {
-          renderIntro();
-          return;
-        }
-
         switch (state.step) {
+          case 'intro':
+            renderIntro();
+            break;
           case 'define':
             renderDefine();
             break;
@@ -1455,126 +560,128 @@
             renderResults();
             break;
         }
+
+        // A new screen starts at its top, with focus where its work starts.
+        if (moveFocus) {
+          const main = document.getElementById('main');
+          if (main && main.getBoundingClientRect().top < 0) main.scrollIntoView();
+          const first = document.getElementById(state.step === 'intro' ? 'intro-begin' : 'decision-title') || tool.querySelector('h1');
+          if (first) {
+            if (first.tagName === 'H1') first.setAttribute('tabindex', '-1');
+            first.focus({ preventScroll: true });
+          }
+        }
+        moveFocus = false;
       }
 
+      // The six steps. The ones behind the reader are the way back to them.
       function renderProgress() {
         const currentIndex = getStepIndex(state.step);
-        let html = '<div class="progress">';
-
-        for (let i = 0; i < STEPS.length; i++) {
-          const isActive = i === currentIndex;
-          const isComplete = i < currentIndex;
-          const isClickable = i < currentIndex;
-
-          html += '<span class="progress-step' +
-                  (isActive ? ' is-active' : '') +
-                  (isComplete ? ' is-complete' : '') +
-                  (isClickable ? ' is-clickable' : '') +
-                  '" data-step="' + i + '"></span>';
-        }
-
         const stepLabels = ['Define', 'Options', 'Factors', 'Weight', 'Score', 'Results'];
-        html += '<span class="progress-label">' + stepLabels[currentIndex] + '</span>';
-        html += '</div>';
 
-        return html;
+        return '<div class="progress"><ol class="steps" style="--steps: 6" aria-label="Steps">' + stepLabels.map(function(label, i) {
+          return '<li><button type="button" class="step progress-step' + (i < currentIndex ? ' is-clickable' : '') + '" data-step="' + i + '"' +
+            (i < currentIndex ? ' data-done' : ' disabled') + (i === currentIndex ? ' aria-current="step"' : '') + '>' +
+            '<span class="step-name">' + label + '</span></button></li>';
+        }).join('') + '</ol></div>';
       }
 
       function attachProgressListeners() {
         const steps = document.querySelectorAll('.progress-step.is-clickable');
         steps.forEach(function(step) {
           step.addEventListener('click', function() {
+            if (transitioning) return;
             const targetIndex = parseInt(step.dataset.step, 10);
+            if (STEPS[targetIndex] === 'scoring') state.scoringIndex = 0;
             state.step = STEPS[targetIndex];
-            if (state.step === 'scoring') {
-              state.scoringIndex = 0;
-            }
+            moveFocus = true;
             render();
           });
         });
       }
 
+      // Back and Next, under every question.
+      function renderNav(nextLabel) {
+        return '<nav class="tool-nav" aria-label="Questions">' +
+          (state.step === 'define' ? '<span></span>' : '<button type="button" class="btn btn--outlined" id="nav-back">' + BACK_ARROW + 'Back</button>') +
+          '<button type="button" class="btn btn--spot" id="nav-next"' + (canProceed() ? '' : ' disabled') + '>' + (nextLabel || 'Next') + ' ' + ARROW + '</button>' +
+        '</nav>';
+      }
+
+      // One ranked row: its place, its name, its score and the score drawn
+      // against the top one. The tag marks the top, and every option tied for it.
+      function rankedRow(position, name, percentage, barWidth, tag) {
+        return '<li class="ranked-item' + (position === 1 || tag ? ' is-winner' : '') + '">' +
+          '<span class="ranked-position">' + position + '</span>' +
+          '<span><span class="ranked-name">' + nameHtml(name) + '</span>' + (tag || '') + '</span>' +
+          '<span class="ranked-score">' + percentage + '%</span>' +
+          '<span class="ranked-bar" style="--w: ' + barWidth + '%" aria-hidden="true"></span>' +
+        '</li>';
+      }
+
       function renderIntro() {
         const html = '' +
-          '<div class="step-content" id="step-content">' +
-            '<p class="intro-eyebrow">Decision Assist</p>' +
-            '<h1 class="step-title">Think a hard decision all the way through.</h1>' +
-            '<p class="intro-lead">Compare your options against what actually matters to you. See which one comes out ahead.</p>' +
-            '<div class="intro-cta">' +
-              '<button type="button" class="nav-btn nav-btn--next" id="intro-begin">Begin &rarr;</button>' +
-              '<span class="intro-cta-note">About 5 minutes &middot; Nothing is saved</span>' +
+          '<div class="intro opener" id="step-content">' +
+            '<div class="opener-copy">' +
+              '<p class="t-kicker">About 5 minutes</p>' +
+              '<h1 class="opener-title">Think a hard decision all the way through.</h1>' +
+              '<p class="t-deck">Compare your options against what actually matters to you. See which one comes out ahead.</p>' +
+              '<button type="button" class="btn btn--spot" id="intro-begin">Begin ' + ARROW + '</button>' +
             '</div>' +
-            '<div class="intro-example" aria-hidden="true">' +
-              '<p class="intro-example-label">Example result</p>' +
-              '<div class="winner-card">' +
-                '<p class="winner-label">Top choice</p>' +
-                '<p class="winner-name">Take the new job</p>' +
-                '<p class="winner-score">78% weighted score</p>' +
-              '</div>' +
-              '<div class="ranked-list">' +
-                '<div class="ranked-item is-winner">' +
-                  '<span class="ranked-position">1</span>' +
-                  '<span class="ranked-name">Take the new job</span>' +
-                  '<span class="ranked-score">78%</span>' +
-                  '<div class="ranked-bar-container"><div class="ranked-bar" style="width: 100%;"></div></div>' +
-                '</div>' +
-                '<div class="ranked-item">' +
-                  '<span class="ranked-position">2</span>' +
-                  '<span class="ranked-name">Stay and renegotiate</span>' +
-                  '<span class="ranked-score">64%</span>' +
-                  '<div class="ranked-bar-container"><div class="ranked-bar" style="width: 82%;"></div></div>' +
-                '</div>' +
-                '<div class="ranked-item">' +
-                  '<span class="ranked-position">3</span>' +
-                  '<span class="ranked-name">Go freelance</span>' +
-                  '<span class="ranked-score">51%</span>' +
-                  '<div class="ranked-bar-container"><div class="ranked-bar" style="width: 65%;"></div></div>' +
-                '</div>' +
-              '</div>' +
-              '<p class="intro-example-caption">Every option is scored against the factors you chose, weighted by how much each one matters to you. The ranking reflects your priorities, not a coin flip.</p>' +
+            '<div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/balance-480.avif 480w, images/winter-2026/balance-960.avif 960w" sizes="(min-width: 840px) 22rem, 100vw"><img src="images/winter-2026/balance.jpg" width="960" height="960" alt=""></picture></div>' +
+            '<div class="intro-how">' +
+              '<h2 class="t-kicker">How it works</h2>' +
+              '<ol class="intro-steps">' +
+                '<li><span class="n" aria-hidden="true">1</span><p>Name the decision you’re facing.</p></li>' +
+                '<li><span class="n" aria-hidden="true">2</span><p>List the options you’re weighing.</p></li>' +
+                '<li><span class="n" aria-hidden="true">3</span><p>Pick the factors that matter (and how much each one weighs).</p></li>' +
+                '<li><span class="n" aria-hidden="true">4</span><p>Score every option against each factor.</p></li>' +
+                '<li><span class="n" aria-hidden="true">5</span><p>See your options ranked, with the math shown.</p></li>' +
+              '</ol>' +
             '</div>' +
-            '<ol class="intro-steps">' +
-              '<li><span class="intro-step-num">1</span><span>Name the decision you’re facing.</span></li>' +
-              '<li><span class="intro-step-num">2</span><span>List the options you’re weighing.</span></li>' +
-              '<li><span class="intro-step-num">3</span><span>Pick the factors that matter (and how much each one weighs).</span></li>' +
-              '<li><span class="intro-step-num">4</span><span>Score every option against each factor.</span></li>' +
-              '<li><span class="intro-step-num">5</span><span>See your options ranked, with the math shown.</span></li>' +
-            '</ol>' +
-            '<p class="intro-privacy">Nothing is saved. Everything stays in your browser.</p>' +
+            '<figure class="intro-example">' +
+              '<div class="plate">' +
+                '<p class="plate-title"><span>Example result</span><span class="t-quiet">Weighted score</span></p>' +
+                '<ol class="ranked">' +
+                  rankedRow(1, 'Take the new job', 78, 100) +
+                  rankedRow(2, 'Stay and renegotiate', 64, 82) +
+                  rankedRow(3, 'Go freelance', 51, 65) +
+                '</ol>' +
+              '</div>' +
+              '<figcaption class="t-caption fig-cap"><b>Fig. 1</b> Every option is scored against the factors you chose, weighted by how much each one matters to you. The ranking reflects your priorities, not a coin flip.</figcaption>' +
+            '</figure>' +
           '</div>';
 
         tool.innerHTML = html;
 
-        const beginBtn = document.getElementById('intro-begin');
-        beginBtn.addEventListener('click', function() {
+        document.getElementById('intro-begin').addEventListener('click', function() {
           transitionTo('define');
         });
-        beginBtn.focus();
       }
 
       function renderDefine() {
         const html = renderProgress() +
-          '<div class="step-content" id="step-content">' +
-            '<h1 class="step-title">What are you deciding?</h1>' +
-            '<p class="step-subtitle">Name your decision clearly. The more specific, the better.</p>' +
-            '<div class="form-group">' +
-              '<label class="form-label" for="decision-title">Decision</label>' +
-              '<input type="text" class="form-input" id="decision-title" ' +
-                'placeholder="e.g., Take the new job or stay put" ' +
-                'value="' + escapeHtml(state.decision.title) + '">' +
+          '<div class="ask" id="step-content">' +
+            '<div class="ask-side">' +
+              '<h1 class="ask-title">What are you deciding?</h1>' +
+              '<p class="ask-hint t-deck">Name your decision clearly. The more specific, the better.</p>' +
             '</div>' +
-            '<div class="form-group">' +
-              '<label class="form-label" for="decision-context">Context (optional)</label>' +
-              '<textarea class="form-input form-textarea" id="decision-context" ' +
-                'placeholder="Any background that helps frame this decision...">' +
-                escapeHtml(state.decision.context) + '</textarea>' +
+            '<div class="fields">' +
+              '<div class="field"><div class="field-box">' +
+                '<label for="decision-title">Decision</label>' +
+                '<input type="text" id="decision-title" ' +
+                  'placeholder="e.g., Take the new job or stay put" ' +
+                  'value="' + escapeHtml(state.decision.title) + '">' +
+              '</div></div>' +
+              '<div class="field"><div class="field-box">' +
+                '<label for="decision-context">Context (optional)</label>' +
+                '<textarea id="decision-context" ' +
+                  'placeholder="Any background that helps frame this decision...">' +
+                  escapeHtml(state.decision.context) + '</textarea>' +
+              '</div></div>' +
             '</div>' +
           '</div>' +
-          '<nav class="nav">' +
-            '<span></span>' +
-            '<button type="button" class="nav-btn nav-btn--next" id="nav-next"' +
-              (canProceed() ? '' : ' disabled') + '>Next &rarr;</button>' +
-          '</nav>';
+          renderNav();
 
         tool.innerHTML = html;
         attachProgressListeners();
@@ -1600,50 +707,33 @@
             transitionTo('options');
           }
         });
-
-        titleInput.focus();
       }
 
       function renderOptions() {
-        let optionsHtml = '';
-        const validCount = state.options.filter(function(o) { return o.trim().length > 0; }).length;
-
-        for (let i = 0; i < state.options.length; i++) {
-          const canDelete = state.options.length > 2;
-          optionsHtml += '<div class="option-item">' +
-            '<span class="option-number">' + (i + 1) + '</span>' +
-            '<input type="text" class="form-input option-input" data-index="' + i + '" ' +
-              'aria-label="Option ' + (i + 1) + '" ' +
-              'placeholder="e.g., Accept the offer" value="' + escapeHtml(state.options[i]) + '">' +
-            '<button type="button" class="option-delete" data-index="' + i + '"' +
-              (canDelete ? '' : ' disabled') + ' aria-label="Remove option">' +
-              '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-                '<path d="M18 6L6 18M6 6l12 12"/>' +
-              '</svg>' +
-            '</button>' +
-          '</div>';
-        }
-
-        const canAddMore = state.options.length < 6;
+        const canDelete = state.options.length > 2;
+        const optionsHtml = state.options.map(function(option, i) {
+          return '<div class="field"><div class="field-box">' +
+            '<label for="option-' + i + '">Option ' + (i + 1) + '</label>' +
+            '<input type="text" class="option-input" id="option-' + i + '" data-index="' + i + '" ' +
+              'placeholder="e.g., Accept the offer" value="' + escapeHtml(option) + '">' +
+            '<button type="button" class="icon-btn option-delete" data-index="' + i + '"' +
+              (canDelete ? '' : ' disabled') + ' aria-label="Remove option ' + (i + 1) + '">' + CROSS + '</button>' +
+          '</div></div>';
+        }).join('');
 
         const html = renderProgress() +
-          '<div class="step-content" id="step-content">' +
-            '<h1 class="step-title">What are your options?</h1>' +
-            '<p class="step-subtitle">Add the choices you\'re weighing. You can have 2-6 options.</p>' +
-            '<div class="options-list" id="options-list">' + optionsHtml + '</div>' +
-            '<button type="button" class="add-btn" id="add-option"' +
-              (canAddMore ? '' : ' disabled') + '>' +
-              '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-                '<path d="M12 5v14M5 12h14"/>' +
-              '</svg>' +
-              'Add option' +
-            '</button>' +
+          '<div class="ask" id="step-content">' +
+            '<div class="ask-side">' +
+              '<h1 class="ask-title">What are your options?</h1>' +
+              '<p class="ask-hint t-deck">Add the choices you’re weighing. You can have <span>2-6 options.</span></p>' +
+            '</div>' +
+            '<div class="fields">' +
+              '<div class="fields" id="options-list">' + optionsHtml + '</div>' +
+              '<button type="button" class="btn btn--text option-add" id="add-option"' +
+                (state.options.length < 6 ? '' : ' disabled') + '>' + PLUS + 'Add option</button>' +
+            '</div>' +
           '</div>' +
-          '<nav class="nav">' +
-            '<button type="button" class="nav-btn nav-btn--back" id="nav-back">&larr; Back</button>' +
-            '<button type="button" class="nav-btn nav-btn--next" id="nav-next"' +
-              (canProceed() ? '' : ' disabled') + '>Next &rarr;</button>' +
-          '</nav>';
+          renderNav();
 
         tool.innerHTML = html;
         attachProgressListeners();
@@ -1657,6 +747,14 @@
         const nextBtn = document.getElementById('nav-next');
         const backBtn = document.getElementById('nav-back');
 
+        // After the list is drawn again: focus on one field, or on the last.
+        function focusOption(index) {
+          const inputs = document.querySelectorAll('.option-input');
+          if (inputs.length > 0) {
+            inputs[Math.min(index, inputs.length - 1)].focus();
+          }
+        }
+
         optionInputs.forEach(function(input) {
           input.addEventListener('input', function() {
             const index = parseInt(input.dataset.index, 10);
@@ -1666,7 +764,7 @@
         });
 
         deleteButtons.forEach(function(btn) {
-          btn.addEventListener('click', function() {
+          btn.addEventListener('click', function(e) {
             if (state.options.length > 2) {
               const index = parseInt(btn.dataset.index, 10);
               state.options.splice(index, 1);
@@ -1681,6 +779,9 @@
               });
               state.scores = shifted;
               render();
+              // From the keyboard, focus goes to the option that moved up. A
+              // tap leaves it alone, so a phone's keyboard stays down.
+              if (e.detail === 0) focusOption(index);
             }
           });
         });
@@ -1689,10 +790,7 @@
           if (state.options.length < 6) {
             state.options.push('');
             render();
-            const inputs = document.querySelectorAll('.option-input');
-            if (inputs.length > 0) {
-              inputs[inputs.length - 1].focus();
-            }
+            focusOption(state.options.length - 1);
           }
         });
 
@@ -1707,66 +805,60 @@
         });
       }
 
+      function isChosen(id) {
+        return state.considerations.some(function(c) { return c.id === id; });
+      }
+
+      function countText() {
+        const n = state.considerations.length;
+        if (n < 2) return 'Select at least 2 (' + n + ' selected)';
+        return n >= 10 ? 'Maximum reached (10 selected)' : n + ' of 2-10 selected';
+      }
+
+      function buildCustomChips() {
+        return state.considerations.filter(function(c) { return c.isCustom; }).map(function(c) {
+          return '<button type="button" class="chip is-custom" data-id="' + c.id + '"' +
+            ' aria-label="Remove ' + escapeHtml(c.label) + '">' + escapeHtml(c.label) + CROSS + '</button>';
+        }).join('');
+      }
+
       function renderConsiderations() {
-        const selectedIds = state.considerations.map(function(c) { return c.id; });
-        const customConsiderations = state.considerations.filter(function(c) { return c.isCustom; });
-
-        let categoriesHtml = '';
-        CATEGORIES.forEach(function(cat) {
-          let chipsHtml = '';
-          cat.suggestions.forEach(function(suggestion) {
-            const id = cat.id + '_' + suggestion.toLowerCase().replace(/[^a-z0-9]/g, '_');
-            const isSelected = selectedIds.indexOf(id) !== -1;
-            chipsHtml += '<button type="button" class="chip' + (isSelected ? ' is-selected' : '') +
-                        '" data-id="' + id + '" data-label="' + escapeHtml(suggestion) +
-                        '" data-category="' + cat.id + '">' + escapeHtml(suggestion) + '</button>';
-          });
-          categoriesHtml += '<div class="category-group">' +
-            '<h3 class="category-title">' + cat.label + '</h3>' +
-            '<div class="chips-container">' + chipsHtml + '</div>' +
+        const groupsHtml = CATEGORIES.map(function(cat) {
+          return '<div class="factor-group">' +
+            '<h2 class="category-title">' + cat.label + '</h2>' +
+            '<div class="chips">' + cat.suggestions.map(function(suggestion) {
+              const id = cat.id + '_' + suggestion.toLowerCase().replace(/[^a-z0-9]/g, '_');
+              return '<button type="button" class="chip" aria-pressed="' + isChosen(id) +
+                '" data-id="' + id + '" data-label="' + escapeHtml(suggestion) +
+                '" data-category="' + cat.id + '"' + (state.considerations.length >= 10 && !isChosen(id) ? ' disabled' : '') + '>' + escapeHtml(suggestion) + '</button>';
+            }).join('') + '</div>' +
           '</div>';
-        });
-
-        let customChipsHtml = '';
-        customConsiderations.forEach(function(c) {
-          customChipsHtml += '<button type="button" class="chip is-custom is-selected" data-id="' + c.id + '"' +
-            ' aria-label="Remove ' + escapeHtml(c.label) + '">' +
-            escapeHtml(c.label) +
-            '<span class="chip-delete" aria-hidden="true">&times;</span>' +
-          '</button>';
-        });
-
-        let countClass = '';
-        let countText = state.considerations.length + ' of 2-10 selected';
-        if (state.considerations.length < 2) {
-          countClass = ' is-warning';
-          countText = 'Select at least 2 (' + state.considerations.length + ' selected)';
-        } else if (state.considerations.length >= 10) {
-          countText = 'Maximum reached (10 selected)';
-        }
+        }).join('');
 
         const html = renderProgress() +
-          '<div class="step-content" id="step-content">' +
-            '<h1 class="step-title">What matters?</h1>' +
-            '<p class="step-subtitle">Select the factors that are important to this decision.</p>' +
-            categoriesHtml +
-            '<div class="category-group">' +
-              '<h3 class="category-title">Custom</h3>' +
-              '<div class="chips-container" id="custom-chips">' + customChipsHtml + '</div>' +
-              '<div style="margin-top: 0.5rem;">' +
-                '<input type="text" class="form-input" id="custom-input" ' +
-                  'aria-label="Add your own consideration" ' +
-                  'placeholder="Add your own consideration..." style="max-width: 300px;"' +
-                  (state.considerations.length >= 10 ? ' disabled' : '') + '>' +
+          '<div class="ask" id="step-content">' +
+            '<div class="ask-side">' +
+              '<div>' +
+                '<h1 class="ask-title">What matters?</h1>' +
+                '<p class="ask-hint t-deck">Select the factors that are important to this decision.</p>' +
+              '</div>' +
+              '<p class="consideration-count' + (canProceed() ? '' : ' is-hint') + '" id="factor-count" aria-live="polite">' + countText() + '</p>' +
+            '</div>' +
+            '<div>' +
+              groupsHtml +
+              '<div class="factor-group">' +
+                '<h2 class="category-title" id="custom-title" tabindex="-1">Custom</h2>' +
+                '<div class="factor-custom">' +
+                  '<div class="chips" id="custom-chips">' + buildCustomChips() + '</div>' +
+                  '<div class="field"><div class="field-box">' +
+                    '<label for="custom-input">Add your own consideration</label>' +
+                    '<input type="text" id="custom-input"' + (state.considerations.length >= 10 ? ' disabled' : '') + '>' +
+                  '</div></div>' +
+                '</div>' +
               '</div>' +
             '</div>' +
-            '<p class="consideration-count' + countClass + '">' + countText + '</p>' +
           '</div>' +
-          '<nav class="nav">' +
-            '<button type="button" class="nav-btn nav-btn--back" id="nav-back">&larr; Back</button>' +
-            '<button type="button" class="nav-btn nav-btn--next" id="nav-next"' +
-              (canProceed() ? '' : ' disabled') + '>Next &rarr;</button>' +
-          '</nav>';
+          renderNav();
 
         tool.innerHTML = html;
         attachProgressListeners();
@@ -1775,53 +867,55 @@
 
       function attachConsiderationsListeners() {
         const chips = document.querySelectorAll('.chip:not(.is-custom)');
-        const customChips = document.querySelectorAll('.chip.is-custom');
+        const customChips = document.getElementById('custom-chips');
         const customInput = document.getElementById('custom-input');
+        const count = document.getElementById('factor-count');
         const nextBtn = document.getElementById('nav-next');
         const backBtn = document.getElementById('nav-back');
+
+        // A pick changes the chips, the count and Next where they stand, so
+        // focus, the scroll and a half-typed factor all stay put.
+        function update() {
+          chips.forEach(function(chip) {
+            chip.setAttribute('aria-pressed', String(isChosen(chip.dataset.id)));
+            chip.disabled = state.considerations.length >= 10 && !isChosen(chip.dataset.id);
+          });
+          customChips.innerHTML = buildCustomChips();
+          customInput.disabled = state.considerations.length >= 10;
+          count.textContent = countText();
+          count.classList.toggle('is-hint', !canProceed());
+          nextBtn.disabled = !canProceed();
+        }
+
+        function remove(id) {
+          state.considerations = state.considerations.filter(function(c) { return c.id !== id; });
+          delete state.weights[id];
+        }
+
+        function add(consideration) {
+          if (state.considerations.length >= 10) return;
+          state.considerations.push(consideration);
+          state.weights[consideration.id] = 3;
+        }
 
         chips.forEach(function(chip) {
           chip.addEventListener('click', function() {
             const id = chip.dataset.id;
-            const label = chip.dataset.label;
-            const category = chip.dataset.category;
-            let index = -1;
-
-            for (let i = 0; i < state.considerations.length; i++) {
-              if (state.considerations[i].id === id) {
-                index = i;
-                break;
-              }
+            if (isChosen(id)) {
+              remove(id);
+            } else {
+              add({ id: id, label: chip.dataset.label, category: chip.dataset.category, isCustom: false });
             }
-
-            if (index !== -1) {
-              state.considerations.splice(index, 1);
-              delete state.weights[id];
-            } else if (state.considerations.length < 10) {
-              state.considerations.push({
-                id: id,
-                label: label,
-                category: category,
-                isCustom: false
-              });
-              state.weights[id] = 3;
-            }
-            render();
+            update();
           });
         });
 
-        customChips.forEach(function(chip) {
-          chip.addEventListener('click', function() {
-            const id = chip.dataset.id;
-            for (let i = 0; i < state.considerations.length; i++) {
-              if (state.considerations[i].id === id) {
-                state.considerations.splice(i, 1);
-                delete state.weights[id];
-                break;
-              }
-            }
-            render();
-          });
+        customChips.addEventListener('click', function(e) {
+          const chip = e.target.closest('.chip.is-custom');
+          if (!chip) return;
+          remove(chip.dataset.id);
+          update();
+          document.getElementById('custom-title').focus({ preventScroll: true });
         });
 
         customInput.addEventListener('keypress', function(e) {
@@ -1829,15 +923,10 @@
             e.preventDefault();
             const value = customInput.value.trim();
             if (value.length > 0 && state.considerations.length < 10) {
-              const id = generateId();
-              state.considerations.push({
-                id: id,
-                label: value,
-                category: 'custom',
-                isCustom: true
-              });
-              state.weights[id] = 3;
-              render();
+              add({ id: generateId(), label: value, category: 'custom', isCustom: true });
+              customInput.value = '';
+              update();
+              if (customInput.disabled) document.getElementById('custom-title').focus({ preventScroll: true });
             }
           }
         });
@@ -1853,35 +942,86 @@
         });
       }
 
+      // The stops under a slider, 1 to 5, to tap. The slider itself is the
+      // control for the keyboard and a screen reader. `attrs` gives each
+      // stop's own attributes.
+      function buildStops(value, attrs) {
+        return '<div class="slider-ticks" style="--n: 4" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function(v) {
+          return '<button type="button" tabindex="-1" style="--i: ' + (v - 1) + '" aria-pressed="' + (v === value) + '" ' + attrs(v) + '>' + v + '</button>';
+        }).join('') + '</div>';
+      }
+
+      // Set a row's slider, track and stops to a value, or to none. With none
+      // the slider rests on the middle in half steps, so the first arrow key
+      // lands on 3 or 4.
+      function showRating(slider, value, words) {
+        const isUnset = value === undefined;
+        slider.step = isUnset ? '0.5' : '1';
+        slider.value = isUnset ? 3 : value;
+        slider.classList.toggle('is-unset', isUnset);
+        slider.style.setProperty('--p', String(isUnset ? 0 : (value - 1) / 4));
+        slider.setAttribute('aria-valuetext', words);
+        slider.closest('.rate').querySelectorAll('.slider-tick').forEach(function(tick) {
+          const chosen = Number(tick.textContent) === value;
+          tick.classList.toggle('is-active', chosen);
+          tick.setAttribute('aria-pressed', String(chosen));
+        });
+      }
+
+      // Wire a row's slider to its value. A tap is read from where it lands:
+      // an iPhone's slider ignores one, and one on the middle of an unscored
+      // slider moves nothing, so it sends no input event. A press that turns
+      // into a scroll is put back.
+      function attachSlider(slider, get, set) {
+        let before;
+        let startX = 0;
+
+        slider.addEventListener('pointerdown', function(e) {
+          before = get();
+          startX = e.clientX;
+          slider.step = '1';
+        });
+        slider.addEventListener('input', function() {
+          set(Math.round(Number(slider.value)));
+        });
+        slider.addEventListener('pointerup', function(e) {
+          const dragged = Math.abs(e.clientX - startX) > 8;
+          if (e.button !== 0 || (dragged && before !== undefined)) return;
+          const box = slider.getBoundingClientRect();
+          set(Math.min(5, Math.max(1, Math.round(1 + 4 * (e.clientX - box.left) / box.width))));
+        });
+        slider.addEventListener('pointercancel', function() {
+          set(before);
+        });
+      }
+
       function renderWeighting() {
-        let weightsHtml = '';
-        state.considerations.forEach(function(c) {
+        const rowsHtml = state.considerations.map(function(c) {
           const weight = state.weights[c.id] || 3;
-          weightsHtml += '<div class="weight-item">' +
-            '<div class="weight-header">' +
-              '<span class="weight-label">' + escapeHtml(c.label) + '</span>' +
-              '<span class="weight-value" id="weight-value-' + c.id + '">' + WEIGHT_LABELS[weight] + '</span>' +
+          return '<div class="rate slider">' +
+            '<div class="rate-head">' +
+              '<span class="rate-name">' + nameHtml(c.label) + '</span>' +
+              '<span class="rate-value" id="weight-value-' + c.id + '">' + WEIGHT_LABELS[weight] + '</span>' +
             '</div>' +
             '<input type="range" class="weight-slider" data-id="' + c.id + '" ' +
               'aria-label="Weight for ' + escapeHtml(c.label) + '" ' +
               'aria-valuetext="' + WEIGHT_LABELS[weight] + '" ' +
-              'min="1" max="5" step="1" value="' + weight + '">' +
-            '<div class="weight-ticks">' +
-              '<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>' +
-            '</div>' +
+              'min="1" max="5" step="1" value="' + weight + '" style="--p: ' + (weight - 1) / 4 + '">' +
+            buildStops(weight, function(v) {
+              return 'class="slider-tick' + (v === weight ? ' is-active' : '') + '" data-weight="' + v + '"';
+            }) +
           '</div>';
-        });
+        }).join('');
 
         const html = renderProgress() +
-          '<div class="step-content" id="step-content">' +
-            '<h1 class="step-title">How important is each?</h1>' +
-            '<p class="step-subtitle">Drag to set the weight for each consideration.</p>' +
-            '<div class="weight-list">' + weightsHtml + '</div>' +
+          '<div class="ask" id="step-content">' +
+            '<div class="ask-side">' +
+              '<h1 class="ask-title">How important is each?</h1>' +
+              '<p class="ask-hint t-deck">Drag to set the weight for each consideration.</p>' +
+            '</div>' +
+            '<div class="rates">' + rowsHtml + '</div>' +
           '</div>' +
-          '<nav class="nav">' +
-            '<button type="button" class="nav-btn nav-btn--back" id="nav-back">&larr; Back</button>' +
-            '<button type="button" class="nav-btn nav-btn--next" id="nav-next">Next &rarr;</button>' +
-          '</nav>';
+          renderNav();
 
         tool.innerHTML = html;
         attachProgressListeners();
@@ -1894,15 +1034,24 @@
         const backBtn = document.getElementById('nav-back');
 
         sliders.forEach(function(slider) {
-          slider.addEventListener('input', function() {
-            const id = slider.dataset.id;
-            const value = parseInt(slider.value, 10);
+          const id = slider.dataset.id;
+
+          function setWeight(value) {
             state.weights[id] = value;
-            slider.setAttribute('aria-valuetext', WEIGHT_LABELS[value]);
+            showRating(slider, value, WEIGHT_LABELS[value]);
             const valueDisplay = document.getElementById('weight-value-' + id);
             if (valueDisplay) {
               valueDisplay.textContent = WEIGHT_LABELS[value];
             }
+          }
+
+          attachSlider(slider, function() { return state.weights[id]; }, setWeight);
+
+          slider.closest('.rate').querySelectorAll('.slider-tick').forEach(function(tick) {
+            tick.addEventListener('click', function() {
+              setWeight(parseInt(tick.dataset.weight, 10));
+              slider.focus({ preventScroll: true });
+            });
           });
         });
 
@@ -1927,79 +1076,79 @@
           .map(function(o, i) { return { label: o.trim(), index: i }; })
           .filter(function(o) { return o.label.length > 0; });
 
-        let optionsHtml = '';
-        validOptions.forEach(function(opt) {
-          const scoreKey = opt.index + '-' + currentConsideration.id;
-          const currentScore = state.scores[scoreKey];
-
-          let buttonsHtml = '';
-          for (let s = 1; s <= 5; s++) {
-            const isSelected = currentScore === s;
-            buttonsHtml += '<button type="button" class="score-btn' + (isSelected ? ' is-selected' : '') +
-                          '" data-option="' + opt.index + '" data-score="' + s + '"' +
-                          ' aria-pressed="' + (isSelected ? 'true' : 'false') + '"' +
-                          ' aria-label="Score ' + s + ' of 5 for ' + escapeHtml(opt.label) + '">' + s + '</button>';
-          }
-
-          optionsHtml += '<div class="scoring-option">' +
-            '<div class="scoring-option-label">' + escapeHtml(opt.label) + '</div>' +
-            '<div class="score-buttons">' + buttonsHtml + '</div>' +
-            '<div class="score-labels"><span>Poor fit</span><span>Strong fit</span></div>' +
+        const rowsHtml = validOptions.map(function(opt) {
+          const score = state.scores[opt.index + '-' + currentConsideration.id];
+          const isUnset = score === undefined;
+          const name = escapeHtml(opt.label);
+          return '<div class="rate slider scoring-option">' +
+            '<div class="rate-head">' +
+              '<span class="rate-name">' + nameHtml(opt.label) + '</span>' +
+              '<span class="rate-value rate-score">' + (isUnset ? '&nbsp;' : score) + '</span>' +
+            '</div>' +
+            '<input type="range" class="score-slider' + (isUnset ? ' is-unset' : '') + '" data-option="' + opt.index + '" ' +
+              'aria-label="Score for ' + name + '" ' +
+              'aria-valuetext="' + scoreWords(score) + '" ' +
+              'min="1" max="5" step="' + (isUnset ? '0.5' : '1') + '" value="' + (score || 3) + '"' +
+              (isUnset ? '' : ' style="--p: ' + (score - 1) / 4 + '"') + '>' +
+            buildStops(score, function(v) {
+              return 'class="slider-tick score-btn' + (v === score ? ' is-active' : '') + '" data-option="' + opt.index + '" data-score="' + v + '"' +
+                ' aria-label="Score ' + v + ' of 5 for ' + name + '"';
+            }) +
+            '<div class="slider-scale"><span>Poor fit</span><span>Strong fit</span></div>' +
           '</div>';
-        });
+        }).join('');
 
         const html = renderProgress() +
-          '<div class="step-content" id="step-content">' +
-            '<div class="scoring-header">' +
-              '<h1 class="scoring-consideration">' + escapeHtml(currentConsideration.label) + '</h1>' +
-              '<p class="scoring-progress">' + (state.scoringIndex + 1) + ' of ' + state.considerations.length + ' factors</p>' +
+          '<div class="ask" id="step-content">' +
+            '<div class="ask-side">' +
+              '<p class="ask-count t-kicker">' + (state.scoringIndex + 1) + ' of ' + state.considerations.length + ' factors</p>' +
+              '<h1 class="ask-title' + lengthClass(currentConsideration.label) + '">' + nameHtml(currentConsideration.label) + '</h1>' +
+              '<p class="ask-hint t-deck">How well does each option address this?</p>' +
             '</div>' +
-            '<p class="step-subtitle" style="text-align: center;">How well does each option address this?</p>' +
-            '<div class="scoring-options">' + optionsHtml + '</div>' +
+            '<div class="rates">' + rowsHtml + '</div>' +
           '</div>' +
-          '<nav class="nav">' +
-            '<button type="button" class="nav-btn nav-btn--back" id="nav-back">&larr; Back</button>' +
-            '<span class="nav-progress">Factor <strong>' + (state.scoringIndex + 1) + '</strong> of ' + state.considerations.length + '</span>' +
-            '<button type="button" class="nav-btn nav-btn--next" id="nav-next"' +
-              (canProceed() ? '' : ' disabled') + '>' +
-              (state.scoringIndex < state.considerations.length - 1 ? 'Next &rarr;' : 'See results &rarr;') +
-            '</button>' +
-          '</nav>';
+          renderNav(state.scoringIndex < state.considerations.length - 1 ? 'Next' : 'See results');
 
         tool.innerHTML = html;
         attachProgressListeners();
         attachScoringListeners();
       }
 
+      function scoreWords(score) {
+        return score === undefined ? 'Not set yet' : score + ' of 5, ' + SCORE_LABELS[score];
+      }
+
       function attachScoringListeners() {
-        const scoreButtons = document.querySelectorAll('.score-btn');
+        const sliders = document.querySelectorAll('.score-slider');
         const nextBtn = document.getElementById('nav-next');
         const backBtn = document.getElementById('nav-back');
         const currentConsideration = state.considerations[state.scoringIndex];
 
-        scoreButtons.forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            const optionIndex = parseInt(btn.dataset.option, 10);
-            const score = parseInt(btn.dataset.score, 10);
-            const scoreKey = optionIndex + '-' + currentConsideration.id;
-            state.scores[scoreKey] = score;
+        sliders.forEach(function(slider) {
+          const row = slider.closest('.scoring-option');
+          const key = slider.dataset.option + '-' + currentConsideration.id;
 
-            // Update UI
-            const container = btn.closest('.scoring-option');
-            container.querySelectorAll('.score-btn').forEach(function(b) {
-              b.classList.toggle('is-selected', b === btn);
-              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-            });
-
+          function setScore(score) {
+            if (score === undefined) delete state.scores[key];
+            else state.scores[key] = score;
+            showRating(slider, score, scoreWords(score));
+            row.querySelector('.rate-score').textContent = score || '\u00A0';
             nextBtn.disabled = !canProceed();
+          }
+
+          attachSlider(slider, function() { return state.scores[key]; }, setScore);
+
+          row.querySelectorAll('.score-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              setScore(parseInt(btn.dataset.score, 10));
+              slider.focus({ preventScroll: true });
+            });
           });
         });
 
         backBtn.addEventListener('click', function() {
           if (state.scoringIndex > 0) {
-            transitionScoringFactor('back', function() {
-              state.scoringIndex--;
-            });
+            transitionTo('scoring', state.scoringIndex - 1);
           } else {
             transitionTo('weighting');
           }
@@ -2009,120 +1158,100 @@
           if (!canProceed()) return;
 
           if (state.scoringIndex < state.considerations.length - 1) {
-            transitionScoringFactor('forward', function() {
-              state.scoringIndex++;
-            });
+            transitionTo('scoring', state.scoringIndex + 1);
           } else {
             transitionTo('results');
           }
         });
       }
 
-      // Slide between scoring factors so advancing reads as motion, not a
-      // sudden reset. `mutate` updates state between the exit and enter halves.
-      let factorTransitionInFlight = false;
+      // A long name steps down in size, so it stays a headline, and none is
+      // set larger than its longest word can take.
+      function lengthClass(text) {
+        return text.length > 32 ? ' is-long' : '';
+      }
 
-      function transitionScoringFactor(direction, mutate) {
-        if (factorTransitionInFlight) return;
+      function longestWord(text) {
+        return Math.max.apply(null, text.split(/[\s\/-]+/).map(function(word) { return word.length; }));
+      }
 
-        const content = document.getElementById('step-content');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // A long name's first words, for the head of a narrow column.
+      function shortName(text) {
+        return text.length > 32 ? text.slice(0, 32).replace(/\s+\S*$/, '') + '…' : text;
+      }
 
-        if (!content || reduceMotion) {
-          mutate();
-          render();
-          return;
-        }
+      // The math, factor by factor: weight times score for every option, in
+      // ranked order, then the points added up.
+      function buildBreakdown(results) {
+        const factors = results[0].breakdown;
+        const totalWeight = factors.reduce(function(sum, b) { return sum + b.weight; }, 0);
 
-        const exitClass = direction === 'forward' ? 'is-exit-fwd' : 'is-exit-back';
-        const enterClass = direction === 'forward' ? 'is-enter-fwd' : 'is-enter-back';
-
-        factorTransitionInFlight = true;
-        content.classList.add(exitClass);
-        setTimeout(function() {
-          mutate();
-          render();
-          factorTransitionInFlight = false;
-          const fresh = document.getElementById('step-content');
-          if (!fresh) return;
-          fresh.classList.add(enterClass);
-          // Force a layout pass so the enter position applies before animating in
-          void fresh.offsetWidth;
-          requestAnimationFrame(function() {
-            fresh.classList.remove(enterClass);
-          });
-        }, 160);
+        return '<table' + (results.length > 3 ? ' class="is-wide"' : '') + ' style="--n: ' + results.length + '">' +
+          '<thead><tr><th scope="col">Factor</th><th scope="col">Weight</th>' + results.map(function(r, i) {
+            return '<th scope="col"' + (r.totalScore === results[0].totalScore ? ' class="is-winner"' : '') + '><span class="option-name">' + nameHtml(shortName(r.label)) + '</span> <span class="ranked-position">' + (i + 1) + '</span></th>';
+          }).join('') + '</tr></thead>' +
+          '<tbody>' + factors.map(function(f, i) {
+            return '<tr><th scope="row">' + nameHtml(f.consideration.label) + '</th><td>' + f.weight + '</td>' + results.map(function(r) {
+              const b = r.breakdown[i];
+              return '<td><span class="sum">' + b.weight + ' \u00D7 ' + b.score + ' =</span> <b>' + b.weighted + '</b></td>';
+            }).join('') + '</tr>';
+          }).join('') + '</tbody>' +
+          '<tfoot>' +
+            '<tr><th scope="row">Total</th><td>' + totalWeight + '</td>' + results.map(function(r) {
+              return '<td><b>' + r.totalScore + '</b> <span class="sum">of ' + totalWeight * 5 + '</span></td>';
+            }).join('') + '</tr>' +
+            '<tr><th scope="row">Weighted score</th><td></td>' + results.map(function(r) {
+              return '<td><b>' + r.percentage + '%</b></td>';
+            }).join('') + '</tr>' +
+          '</tfoot>' +
+        '</table>';
       }
 
       function renderResults() {
         const results = calculateResults();
         const winner = results[0];
         const maxScore = winner ? winner.totalScore : 1;
+        const decision = nameHtml(state.decision.title);
+        // Options that share the top score share the headline: order typed is no reason to pick one.
+        const top = results.filter(function(r) { return r.totalScore === maxScore; });
+        const topLabel = top.length > 1 ? 'Tied for first' : 'Top choice';
 
-        // Ranked list
-        let rankedHtml = '';
-        results.forEach(function(r, i) {
-          const barWidth = Math.round((r.totalScore / maxScore) * 100);
-          rankedHtml += '<div class="ranked-item' + (i === 0 ? ' is-winner' : '') + '">' +
-            '<span class="ranked-position">' + (i + 1) + '</span>' +
-            '<span class="ranked-name">' + escapeHtml(r.label) + '</span>' +
-            '<span class="ranked-score">' + r.percentage + '%</span>' +
-            '<div class="ranked-bar-container">' +
-              '<div class="ranked-bar" style="width: ' + barWidth + '%;"></div>' +
-            '</div>' +
-          '</div>';
-        });
-
-        // Stacked bar chart
-        let barChartHtml = '<div class="bar-chart">';
-        results.forEach(function(r) {
-          let segmentsHtml = '';
-          r.breakdown.forEach(function(b, i) {
-            const width = (b.weighted / r.totalScore) * 100;
-            segmentsHtml += '<div class="bar-segment ' + CHART_COLORS[i % CHART_COLORS.length] +
-                           '" style="width: ' + width + '%;" title="' + escapeHtml(b.consideration.label) +
-                           ': ' + b.weighted + '"></div>';
-          });
-          barChartHtml += '<div class="bar-row">' +
-            '<div class="bar-label">' + escapeHtml(r.label) + '</div>' +
-            '<div class="bar-segments">' + segmentsHtml + '</div>' +
-          '</div>';
-        });
-        barChartHtml += '</div>';
-
-        // Legend
-        let legendHtml = '<div class="bar-legend">';
-        state.considerations.forEach(function(c, i) {
-          legendHtml += '<div class="legend-item">' +
-            '<span class="legend-dot ' + CHART_COLORS[i % CHART_COLORS.length] + '"></span>' +
-            '<span>' + escapeHtml(c.label) + '</span>' +
-          '</div>';
-        });
-        legendHtml += '</div>';
+        const rankedHtml = results.map(function(r, i) {
+          return rankedRow(i + 1, r.label, r.percentage, Math.round((r.totalScore / maxScore) * 100),
+            r.totalScore === maxScore ? ' <span class="t-kicker">' + topLabel + '</span>' : '');
+        }).join('');
 
         const html = renderProgress() +
           '<div class="results" id="results">' +
-            '<div class="results-header">' +
-              '<h1 class="results-title">Your Results</h1>' +
-              '<p class="results-decision">' + escapeHtml(state.decision.title) + '</p>' +
-            '</div>' +
-            (winner ? '<div class="winner-card">' +
-              '<p class="winner-label">Top choice</p>' +
-              '<h2 class="winner-name">' + escapeHtml(winner.label) + '</h2>' +
-              '<p class="winner-score">' + winner.percentage + '% weighted score</p>' +
+            '<header class="results-head">' +
+              '<h1 class="t-kicker">Your results</h1>' +
+              (decision ? '<p class="t-deck">' + decision + '</p>' : '') +
+            '</header>' +
+            (winner ? '<div class="winner">' +
+              '<div>' +
+                '<p class="winner-label t-folio">' + topLabel + '</p>' +
+                '<h2 class="winner-name' + (top.length > 1 ? ' is-long' : lengthClass(winner.label)) + '" style="--word: ' + longestWord(winner.label) + '">' + top.map(function(r) { return '<span>' + nameHtml(r.label) + '</span>'; }).join(' ') + '</h2>' +
+              '</div>' +
+              '<p class="winner-score"><b>' + winner.percentage + '%</b> <span class="t-folio">weighted score</span></p>' +
             '</div>' : '') +
-            '<div class="ranked-list">' + rankedHtml + '</div>' +
-            '<div class="chart-section">' +
-              '<h3 class="chart-title">Score Breakdown by Factor</h3>' +
-              barChartHtml +
-              legendHtml +
+            // What prints is this sheet: Day paper inside any edition.
+            '<div class="proof sheet" data-edition="day">' +
+              '<div>' +
+                (decision ? '<p class="t-kicker">Your results</p>' : '') +
+                '<h2 class="sheet-title">' + (decision || 'Your results') + '</h2>' +
+              '</div>' +
+              '<ol class="ranked">' + rankedHtml + '</ol>' +
+              (winner ? '<div class="breakdown">' +
+                '<h3 class="breakdown-title" id="breakdown-title">Score breakdown by factor</h3>' +
+                buildBreakdown(results) +
+              '</div>' : '') +
             '</div>' +
           '</div>' +
-          '<div class="results-actions">' +
-            '<button type="button" class="nav-btn nav-btn--back" id="nav-edit">&larr; Edit scores</button>' +
-            '<button type="button" class="nav-btn" id="nav-print">Print</button>' +
-            '<button type="button" class="nav-btn nav-btn--next" id="nav-new">New decision</button>' +
-          '</div>';
+          '<nav class="tool-nav results-nav" aria-label="Results">' +
+            '<button type="button" class="btn btn--outlined" id="nav-edit">' + BACK_ARROW + 'Edit scores</button>' +
+            '<button type="button" class="btn btn--text" id="nav-new">New decision</button>' +
+            '<button type="button" class="btn btn--spot" id="nav-print">Print</button>' +
+          '</nav>';
 
         tool.innerHTML = html;
         attachProgressListeners();
@@ -2135,8 +1264,7 @@
         const newBtn = document.getElementById('nav-new');
 
         editBtn.addEventListener('click', function() {
-          state.scoringIndex = state.considerations.length - 1;
-          transitionTo('scoring');
+          transitionTo('scoring', state.considerations.length - 1);
         });
 
         printBtn.addEventListener('click', function() {
@@ -2150,18 +1278,31 @@
         });
       }
 
-      function transitionTo(step) {
+      // Fade the screen out and draw the next one: a step, or one factor of
+      // the scoring step. True while a screen is on its way out, so a double
+      // click or a held Enter can't move two factors at once.
+      let transitioning = false;
+
+      function transitionTo(step, factorIndex) {
+        if (transitioning) return;
         const content = document.getElementById('step-content') || document.getElementById('results');
+
+        function go() {
+          transitioning = false;
+          // Start over, or an agent's answer, drew another screen meanwhile.
+          if (content && !content.isConnected) return;
+          state.step = step;
+          if (factorIndex !== undefined) state.scoringIndex = factorIndex;
+          moveFocus = true;
+          render();
+        }
 
         if (content && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           content.classList.add('is-transitioning');
-          setTimeout(function() {
-            state.step = step;
-            render();
-          }, 150);
+          transitioning = true;
+          setTimeout(go, 150);
         } else {
-          state.step = step;
-          render();
+          go();
         }
       }
 
@@ -2175,13 +1316,20 @@
           scores: {},
           scoringIndex: 0
         };
+        moveFocus = true;
         render();
       }
 
+      // Safe as text and inside a double-quoted attribute.
       function escapeHtml(str) {
         const div = document.createElement('div');
         div.textContent = str;
-        return div.innerHTML;
+        return div.innerHTML.replace(/"/g, '&quot;');
+      }
+
+      // A name set as text: a line may end after a slash.
+      function nameHtml(str) {
+        return escapeHtml(str).replace(/\//g, '/<wbr>');
       }
 
       // Header reset button
@@ -2430,5 +1578,141 @@
       }
     })();
   </script>
+
+  <!-- chrome:script -->
+  <script>
+    // Chrome: the Night and Day words, the menu sheet, the phone disclosures,
+    // the copy-email button and the masthead wordmark. Stamped by build-pages.js.
+    (function () {
+      const root = document.documentElement;
+
+      // Edition.
+      const choices = document.querySelectorAll('[data-edition-choice]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const apply = (edition) => {
+        root.dataset.edition = edition;
+        choices.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.editionChoice === edition)));
+        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        if (themeColor && ground) themeColor.setAttribute('content', ground);
+      };
+      apply(root.dataset.edition === 'day' ? 'day' : 'night');
+      choices.forEach((b) => b.addEventListener('click', () => {
+        apply(b.dataset.editionChoice);
+        try { localStorage.setItem('edition', b.dataset.editionChoice); } catch (err) { /* storage blocked */ }
+      }));
+
+      // Menu sheet: a native modal dialog. Escape, the close button and a tap on
+      // the scrim close it, and focus goes back to Menu. A link closes it too;
+      // when the link is to a section of this page, focus moves to that section
+      // once the sheet has closed, so the next Tab carries on from there.
+      const sheet = document.getElementById('menu');
+      const opener = document.querySelector('[data-menu-open]');
+      if (sheet && opener && typeof sheet.showModal === 'function') {
+        let target = null;
+        // After a tap no ring on Menu or its X (site.css); Safari would draw one.
+        addEventListener('pointerdown', () => root.setAttribute('data-tap', ''), true);
+        addEventListener('keydown', () => root.removeAttribute('data-tap'), true);
+        opener.addEventListener('click', () => { sheet.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+        sheet.addEventListener('close', () => {
+          opener.setAttribute('aria-expanded', 'false');
+          const to = target;
+          target = null;
+          if (to) {
+            // Focusable for this one visit, without a ring around the section.
+            if (!to.hasAttribute('tabindex')) {
+              to.setAttribute('tabindex', '-1');
+              to.setAttribute('data-sheet-target', '');
+              to.addEventListener('blur', () => { to.removeAttribute('tabindex'); to.removeAttribute('data-sheet-target'); }, { once: true });
+            }
+            to.focus({ preventScroll: true });
+            return;
+          }
+          if (document.activeElement === document.body || sheet.contains(document.activeElement)) opener.focus({ preventScroll: true });
+        });
+        // A tap on the sheet's own padding lands on the dialog too, so test the point.
+        sheet.addEventListener('click', (e) => {
+          const r = sheet.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          const link = e.target.closest('a');
+          if (link && !e.defaultPrevented && (link.getAttribute('href') || '').startsWith('#')) target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          if ((e.target === sheet && outside) || link || e.target.closest('[data-menu-close]')) sheet.close();
+        });
+      }
+
+      // Phones: each [data-fold] block closes into a list row. Its title gets a
+      // disclosure button; from 600px up the button is taken out again.
+      const phone = window.matchMedia('(max-width: 599px)');
+      const folds = [...document.querySelectorAll('[data-fold]')];
+      const setOpen = (block, open) => {
+        block.querySelector('.fold-btn').setAttribute('aria-expanded', String(open));
+        block.classList.toggle('is-closed', !open);
+        block.querySelector('[data-fold-body]').hidden = !open;
+      };
+      const fold = () => folds.forEach((block, i) => {
+        const title = block.querySelector('.fold-head h3');
+        const body = block.querySelector('[data-fold-body]');
+        if (!title || !body) return;
+        let button = title.querySelector('.fold-btn');
+        if (phone.matches && !button) {
+          if (!body.id) body.id = `fold-${i + 1}`;
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'fold-btn';
+          button.setAttribute('aria-controls', body.id);
+          button.append(...title.childNodes);
+          button.insertAdjacentHTML('beforeend', '<svg class="fold-chev" aria-hidden="true"><use href="#i-chev"/></svg>');
+          button.addEventListener('click', () => setOpen(block, button.getAttribute('aria-expanded') !== 'true'));
+          title.append(button);
+          setOpen(block, false);
+        } else if (!phone.matches && button) {
+          button.querySelector('.fold-chev').remove();
+          title.append(...button.childNodes);
+          button.remove();
+          block.classList.remove('is-closed');
+          body.hidden = false;
+        }
+      });
+      fold();
+      phone.addEventListener('change', fold);
+
+      // Copy email: the address sits base64-encoded in data-email, and the
+      // status line beside the button reports.
+      document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+        const label = copyButton.querySelector('[data-copy-label]');
+        const original = label.textContent;
+        const status = copyButton.parentElement.querySelector('.copy-status');
+        const say = (message) => { if (status) status.textContent = message; };
+        let reset = 0;
+        const copied = (email) => {
+          clearTimeout(reset);
+          label.textContent = 'Copied';
+          reset = setTimeout(() => { label.textContent = original; }, 2000);
+          say(`${email} is ready to paste.`);
+        };
+        copyButton.addEventListener('click', () => {
+          let email = '';
+          try { email = atob(copyButton.dataset.email || ''); } catch (err) { email = ''; }
+          if (!email) { say('Couldn\u2019t find the email address.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => copied(email), () => say(`Copy didn\u2019t work. The address is ${email}.`));
+            return;
+          }
+          say(`The address is ${email}.`);
+        });
+      });
+
+      // On a page with a cover, the masthead wordmark waits until the nameplate
+      // scrolls up to the masthead's issue line, 38px down, before one prints
+      // over the other.
+      const masthead = document.querySelector('.masthead');
+      const nameplate = document.querySelector('.nameplate');
+      if (masthead && nameplate && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
+        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      }
+    })();
+  </script>
+  <!-- /chrome:script -->
 </body>
 </html>

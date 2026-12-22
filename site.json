@@ -1,20 +1,33 @@
 {
-  "$description": "Facts the shared chrome carries on every page. build-pages.js stamps them into the masthead, the menu sheet and the colophon; edit here, then run `npm run pages`. The season is the issue's own, set here and never read from the visitor's clock.",
+  "$description": "Facts the shared chrome carries on every page. build-pages.js stamps them into the masthead, the menu sheet and the colophon; edit here, then run `npm run pages`. The season is the issue's own, set here and never read from the visitor's clock. A department with a page of its own links there from every page that does not carry its section.",
   "name": "Ben Siverly",
   "issue": {
-    "number": "01",
-    "season": "Autumn 2026"
+    "number": "02",
+    "season": "Winter 2026",
+    "cover": {
+      "name": "Cover story",
+      "page": "housing-as-an-api-call.html"
+    }
   },
   "departments": [
-    { "id": "work", "num": "01", "name": "Work" },
-    { "id": "method", "num": "02", "name": "Method" },
-    { "id": "workshop", "num": "03", "name": "Workshop" },
-    { "id": "writing", "num": "04", "name": "Writing" }
+    {
+      "id": "tools",
+      "name": "Tools"
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "page": "writings.html"
+    },
+    {
+      "id": "back-issues",
+      "name": "Back issues"
+    }
   ],
   "resume": {
     "$description": "The public résumé: the page and the one PDF it offers by default.",
     "page": "resume.html",
-    "pdf": "Ben-Siverly-Resume-Proptech.pdf"
+    "pdf": "Ben-Siverly-Resume-Payments.pdf"
   },
   "contact": {
     "$description": "The address stays base64-encoded in the markup, as on the home page, and is decoded only when someone presses Copy.",
@@ -34,17 +47,11 @@
       "Longevity science and preventive health",
       "Liturgical practice and spiritual formation",
       "Raising kids who are kind and grounded",
-      { "text": "Writing poetry and prose", "href": "writings.html" }
+      {
+        "text": "Writing poetry and prose",
+        "href": "writings.html"
+      }
     ],
     "contact": "I’m always happy to talk about product, tools, or gardening."
-  },
-  "consulting": {
-    "$description": "05 Consulting, made from content/consulting/*.md by build-pages.js. It is a department of the issue (num), not a masthead link. On, every colophon carries a line to the front page (line), and the pages' front matter writes their block of sitemap.xml and their section of llms.txt, which summary opens.",
-    "enabled": true,
-    "page": "consulting.html",
-    "num": "05",
-    "name": "Consulting",
-    "line": "strategy and operations for small and mid-size companies and startups",
-    "summary": "Ben takes on a few strategy and operations clients at a time: small and mid-size companies and startups, when something new (an AI model, an agent, a question their data could answer) might change how they run. Product management is one way he does the work. Each page is also published as plain Markdown."
   }
 }

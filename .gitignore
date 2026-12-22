@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 .client-names
+
+# Linear renders of the issue pictures (art/winter-2026/render.sh)
+art/*/out/
+__pycache__/

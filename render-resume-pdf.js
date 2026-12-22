@@ -1,7 +1,7 @@
 // Prints resume.html to the four downloadable PDFs (npm run generate-resume-pdf).
 //
-//   ?version=proptech   Ben-Siverly-Resume-Proptech.pdf   the public one (site.json)
-//   ?version=payments   Ben-Siverly-Resume-Payments.pdf
+//   ?version=payments   Ben-Siverly-Resume-Payments.pdf   the public one (site.json)
+//   ?version=proptech   Ben-Siverly-Resume-Proptech.pdf
 //   ?version=ai-native  Ben-Siverly-Resume-AI-Native.pdf
 //   ?version=general    Ben-Siverly-Resume.pdf
 //
@@ -17,12 +17,14 @@
 //
 // Nothing is written unless every version passes. Each PDF must be:
 //   - exactly one Letter page (612 x 792 points)
-//   - set in the site's three faces, Fraunces, Newsreader and Instrument
-//     Sans, all embedded, with no other font (a fallback face means a
-//     character the subsets lack)
+//   - set in the site's three faces, Newsreader Display, Newsreader and
+//     Instrument Sans, all embedded, with no other font (a fallback face
+//     means a character the subsets lack)
+//   - whole: the name's letters stay below the top margin, which would cut
+//     them
 //   - Day ink on white: no ground fill under the sheet
-//   - the line markers in Burnt Orange and the end mark in Toxic Orange,
-//     the same with Background graphics off or on
+//   - the line markers and the end mark in Day's reds, the same with
+//     Background graphics off or on
 //   - tagged, so its text reads in the page's order; when pdftotext
 //     (poppler) is installed, the extracted text is checked word for word
 //     against the sheet.
@@ -41,9 +43,16 @@ const { execFileSync } = require('child_process');
 const ROOT = __dirname;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf' };
 
+// The ink a page prints in: the Day edition's --ink (theme.json), as Chrome reports a color.
+const DAY_INK = (() => {
+  const theme = JSON.parse(fs.readFileSync(path.join(ROOT, 'theme.json'), 'utf8'));
+  const hex = theme.palette[/^\{palette\.([a-z-]+)\}$/.exec(theme.editions.day.ink.$value)[1]].$value;
+  return `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+})();
+
 const VERSIONS = [
-  { q: 'proptech', out: 'Ben-Siverly-Resume-Proptech.pdf' },
   { q: 'payments', out: 'Ben-Siverly-Resume-Payments.pdf' },
+  { q: 'proptech', out: 'Ben-Siverly-Resume-Proptech.pdf' },
   { q: 'ai-native', out: 'Ben-Siverly-Resume-AI-Native.pdf' },
   { q: 'general', out: 'Ben-Siverly-Resume.pdf' },
 ];
@@ -51,8 +60,8 @@ const VERSIONS = [
 // The families the sheet is set in, as the page loads them and as the PDF
 // names their embedded subsets.
 const FACES = [
-  { family: 'Fraunces', pdf: /^Fraunces/ },
-  { family: 'Newsreader', pdf: /^Newsreader/ },
+  { family: 'Newsreader Display', pdf: /^NewsreaderDisplay/ },
+  { family: 'Newsreader', pdf: /^Newsreader(?!Display)/ },
   { family: 'Instrument Sans', pdf: /^InstrumentSans/ },
 ];
 
@@ -101,7 +110,7 @@ function fills(pdf) {
   return counts;
 }
 
-// 'rgb(182, 58, 20)' as '#B63A14'.
+// 'rgb(168, 35, 12)' as '#A8230C'.
 const hex = (css) => `#${(css.match(/\d+/g) || []).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
 
 const words = (s) => s.replace(/[\s ]+/g, ' ').trim().split(' ');
@@ -139,6 +148,19 @@ async function render(browser, base, v) {
         title: document.getElementById('roleTitle').textContent,
         grounds: [document.documentElement, document.body, sheet].map(bg),
         ink: getComputedStyle(sheet).color,
+        // The name opens the page, and a page cuts whatever rises above its
+        // top margin: how far its tallest letter sits below that edge.
+        headroom: (() => {
+          const name = sheet.querySelector('.resume-name');
+          const cs = getComputedStyle(name);
+          const ctx = document.createElement('canvas').getContext('2d');
+          ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const mark = name.appendChild(document.createElement('span'));
+          mark.style.cssText = 'display: inline-block; width: 0; height: 0';
+          const baseline = mark.getBoundingClientRect().bottom;
+          mark.remove();
+          return baseline - ctx.measureText(name.textContent).actualBoundingBoxAscent - sheet.getBoundingClientRect().top;
+        })(),
         // The marks drawn as backgrounds: the line markers and the end mark.
         marks: [getComputedStyle(sheet.querySelector('.bullets li'), '::before').backgroundColor, getComputedStyle(sheet.querySelector('.resume-end')).backgroundColor],
         // The sheet's words as a reader sees them, in order: what the PDF's text must say.
@@ -150,7 +172,9 @@ async function render(browser, base, v) {
     if (missing.length) throw new Error(`${v.out}: fonts did not load: ${missing.join(', ')}`);
     const painted = state.grounds.filter((g) => g !== 'rgba(0, 0, 0, 0)');
     if (painted.length) throw new Error(`${v.out}: the page paints a ground in print (${painted.join(', ')}); the PDF should be white paper`);
-    if (state.ink !== 'rgb(52, 48, 47)') throw new Error(`${v.out}: the sheet prints in ${state.ink}, not the Day ink, Gondola`);
+    if (state.ink !== DAY_INK) throw new Error(`${v.out}: the sheet prints in ${state.ink}, not the Day ink, ${DAY_INK}`);
+
+    if (!(state.headroom >= 0)) throw new Error(`${v.out}: the name rises ${(-state.headroom).toFixed(1)}px above the page's top margin, which cuts its letters`);
 
     // Background graphics off, as the print dialog opens; then on, to compare.
     const pdf = Buffer.from(await page.pdf({ preferCSSPageSize: true, printBackground: false, tagged: true }));
@@ -222,4 +246,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { inspect, fills, extractText, VERSIONS, FACES };
+module.exports = { inspect, fills, extractText, VERSIONS, FACES, DAY_INK };

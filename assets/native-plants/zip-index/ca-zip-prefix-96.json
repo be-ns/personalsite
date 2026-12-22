@@ -1,8 +1,8 @@
 {
   "prefix": "96",
   "state": "CA",
-  "defaultRegionKey": "ca_ecoregion_north-coast",
-  "defaultDisplayName": "North Coast",
+  "defaultRegionKey": "ca_ecoregion_sierra-foothills",
+  "defaultDisplayName": "Sierra Foothills",
   "zips": {
     "96001": {
       "city": "Redding",

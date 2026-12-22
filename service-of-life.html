@@ -14,28 +14,40 @@
   <meta property="og:image" content="https://bensiverly.com/images/og-service-of-life.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A free tool by Ben Siverly: Service of Life Builder. Build a liturgy for a memorial or celebration of life. Engraving of a lit candle in a stoneware holder, a marigold laid beside it.">
+  <meta property="og:image:alt" content="A free tool by Ben Siverly: Service of Life Builder. A liturgy for a memorial or a celebration of life. Picture of a lit candle.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Service of Life Builder · Ben Siverly">
   <meta name="twitter:description" content="Build a liturgy for a memorial or celebration of life.">
   <meta name="twitter:image" content="https://bensiverly.com/images/og-service-of-life.png">
-  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Service of Life Builder. Build a liturgy for a memorial or celebration of life. Engraving of a lit candle in a stoneware holder, a marigold laid beside it.">
+  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Service of Life Builder. A liturgy for a memorial or a celebration of life. Picture of a lit candle.">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://bensiverly.com/service-of-life.html">
 
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png?v=2">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0047AB">
-  <style>
-    .skip-link { position: absolute; left: 8px; top: -56px; z-index: 1000; padding: 0.6rem 1rem; background: #0047AB; color: #fff; border-radius: 0 0 6px 6px; font: 600 0.95rem/1 system-ui, sans-serif; text-decoration: none; }
-    .skip-link:focus { top: 0; }
-  </style>
+  <!-- chrome:head -->
+  <meta name="theme-color" content="#0D0908">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Apply a saved edition before first paint. Night is the default on every device.
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('edition');
+        if (saved === 'day' || saved === 'night') document.documentElement.dataset.edition = saved;
+      } catch (err) { /* storage blocked: stay on Night */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <!-- /chrome:head -->
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -64,1145 +76,405 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
   <style>
-    /* ==========================================================================
-       Service of Life Builder Styles
-       ========================================================================== */
-
-    .sol-app {
-      --sol-gap: var(--space-lg);
-    }
-
-    .sol-app main {
-      max-width: 1200px;
-      padding-top: calc(var(--space-lg) + var(--header-height));
-    }
-
-    .sol-hero {
-      margin-bottom: var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .sol-hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      margin-bottom: var(--space-xs);
-    }
-
-    .sol-hero p {
-      color: var(--color-muted);
-      font-size: 0.95rem;
-      margin: 0;
-    }
-
-    /* Layout */
-    .sol-layout {
-      display: grid;
-      gap: var(--sol-gap);
-    }
-
-    @media (min-width: 900px) {
-      .sol-layout {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-      }
-    }
-
-    /* Builder Panel */
-    .sol-builder {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .sol-builder-header {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding-bottom: var(--space-sm);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .sol-builder-title {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    /* Steps Navigation */
-    .sol-steps {
-      display: flex;
-      gap: 0;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .sol-step-btn {
-      flex: 1;
-      padding: 0.75rem 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: var(--color-bg);
-      border: none;
-      border-right: 1px solid var(--color-border);
-      color: var(--color-muted);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .sol-step-btn:last-child {
-      border-right: none;
-    }
-
-    .sol-step-btn:hover {
-      background: var(--color-bg-alt);
-      color: var(--color-text);
-    }
-
-    .sol-step-btn.is-active {
-      background: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .sol-step-btn:focus-visible {
-      outline: 2px solid var(--color-cobalt);
-      outline-offset: -2px;
-      z-index: 1;
-    }
-
-    /* Step Content */
-    .sol-step-content {
-      display: none;
-    }
-
-    .sol-step-content.is-active {
-      display: block;
-    }
-
-    /* Form Styles */
-    .sol-form-group {
-      display: grid;
-      gap: var(--space-xs);
-      margin-bottom: var(--space-md);
-    }
-
-    .sol-form-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .sol-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-    }
-
-    .sol-input,
-    .sol-select,
-    .sol-textarea {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      padding: 0.625rem 0.75rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background: var(--color-bg);
-      color: var(--color-text);
-      transition: border-color var(--transition-fast);
-    }
-
-    .sol-input:focus,
-    .sol-select:focus,
-    .sol-textarea:focus {
-      outline: none;
-      border-color: var(--color-text);
-    }
-
-    .sol-input:focus-visible,
-    .sol-select:focus-visible,
-    .sol-textarea:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 2px;
-    }
-
-    .sol-textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .sol-select {
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.75rem center;
-      padding-right: 2rem;
-    }
-
-    /* Sections List */
-    .sol-sections-list {
-      list-style: none;
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    .sol-section-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding: 0.75rem;
-      background: var(--color-bg-alt);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      cursor: grab;
-      transition: all var(--transition-fast);
-    }
-
-    .sol-section-item:hover {
-      border-color: var(--color-text);
-    }
-
-    .sol-section-item.is-dragging {
-      opacity: 0.5;
-    }
-
-    .sol-section-item.is-optional {
-      opacity: 0.6;
-      border-style: dashed;
-    }
-
-    .sol-section-item.is-optional.is-enabled {
-      opacity: 1;
-      border-style: solid;
-    }
-
-    .sol-section-drag {
-      color: var(--color-muted);
-      font-size: 1rem;
-      cursor: grab;
-    }
-
-    .sol-section-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .sol-section-name {
-      font-weight: 500;
-      font-size: 0.9375rem;
-    }
-
-    .sol-section-badge {
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin-left: 0.5rem;
-    }
-
-    .sol-section-actions {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .sol-section-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--color-muted);
-      cursor: pointer;
-      font-size: 0.875rem;
-      transition: all var(--transition-fast);
-    }
-
-    .sol-section-btn:hover {
-      background: var(--color-border);
-      color: var(--color-text);
-    }
-
-    .sol-section-btn:focus-visible {
-      outline: 2px solid var(--color-cobalt);
-      outline-offset: 1px;
-    }
-
-    /* Components Editor */
-    .sol-components {
-      display: grid;
-      gap: var(--space-sm);
-    }
-
-    .sol-component {
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background: var(--color-bg);
-      overflow: hidden;
-    }
-
-    .sol-component-header {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding: 0.625rem 0.75rem;
-      background: var(--color-bg-alt);
-      border-bottom: 1px solid var(--color-border);
-      cursor: pointer;
-    }
-
-    .sol-component-header:hover {
-      background: var(--color-border);
-    }
-
-    .sol-component-type {
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      background: var(--color-bg);
-      padding: 0.125rem 0.375rem;
-      border-radius: 2px;
-    }
-
-    .sol-component-title {
-      flex: 1;
-      font-weight: 500;
-      font-size: 0.875rem;
-    }
-
-    .sol-component-toggle {
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      transition: transform var(--transition-fast);
-    }
-
-    .sol-component.is-open .sol-component-toggle {
-      transform: rotate(180deg);
-    }
-
-    .sol-component-body {
-      display: none;
-      padding: var(--space-sm);
-    }
-
-    .sol-component.is-open .sol-component-body {
-      display: block;
-    }
-
-    .sol-component-actions {
-      display: flex;
-      gap: var(--space-xs);
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--color-border);
-      margin-top: var(--space-sm);
-    }
-
-    /* Add Component Button */
-    .sol-add-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px dashed var(--color-border);
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .sol-add-btn:hover {
-      border-color: var(--color-text);
-      color: var(--color-text);
-      background: var(--color-bg-alt);
-    }
-
-    /* Component Type Picker */
-    .sol-type-picker {
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-xs);
-      padding: var(--space-sm);
-      background: var(--color-bg-alt);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      margin-top: var(--space-xs);
-    }
-
-    .sol-type-picker.is-open {
-      display: grid;
-    }
-
-    .sol-type-btn {
-      padding: 0.5rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background: var(--color-bg);
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .sol-type-btn:hover {
-      border-color: var(--color-text);
-      background: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    /* Section Editor Panel */
-    .sol-section-editor {
-      display: none;
-    }
-
-    .sol-section-editor.is-active {
-      display: block;
-    }
-
-    .sol-section-editor-header {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-
-    .sol-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-muted);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem 0;
-    }
-
-    .sol-back-btn:hover {
-      color: var(--color-text);
-    }
-
-    .sol-section-editor-title {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
-    /* Actions Panel */
-    .sol-actions {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-sm);
-    }
-
-    .sol-action-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.375rem;
-      padding: var(--space-sm);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .sol-action-btn:hover {
-      border-color: var(--color-text);
-      background: var(--color-bg-alt);
-    }
-
-    .sol-action-btn--primary {
-      grid-column: span 2;
-      background: var(--color-text);
-      color: var(--color-bg);
-      border-color: var(--color-text);
-    }
-
-    .sol-action-btn--primary:hover {
-      background: var(--color-accent);
-      color: var(--color-text);
-      border-color: var(--color-accent);
-    }
-
-    .sol-action-icon {
-      font-size: 1.25rem;
-    }
-
-    /* Preview Panel */
-    .sol-preview {
-      position: sticky;
-      top: calc(var(--header-height) + var(--space-md));
-    }
-
-    .sol-preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      padding-bottom: var(--space-sm);
-      border-bottom: 1px solid var(--color-border);
-      margin-bottom: var(--space-md);
-    }
-
-    .sol-preview-title {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    .sol-preview-toggles {
-      display: flex;
-      gap: var(--space-xs);
-    }
-
-    .sol-toggle {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-muted);
-      cursor: pointer;
-    }
-
-    .sol-toggle input {
-      width: 14px;
-      height: 14px;
-      accent-color: var(--color-text);
-    }
-
-    /* Preview Content */
-    .sol-preview-content {
-      background: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-      max-height: calc(100vh - var(--header-height) - 200px);
-      overflow-y: auto;
-    }
-
-    .sol-preview-empty {
-      text-align: center;
-      color: var(--color-muted);
-      padding: var(--space-xl) var(--space-md);
-    }
-
-    .sol-preview-empty .sol-action-btn {
-      margin: var(--space-sm) auto 0;
-      max-width: 16rem;
-    }
-
-    .sol-sample-note {
-      font-size: 0.8125rem;
-      color: var(--color-muted);
-      margin: var(--space-xs) 0 0 0;
-      text-align: center;
-    }
-
-    /* Service Preview */
-    .sol-service {
-      font-size: 0.9375rem;
-    }
-
-    .sol-service-header {
-      text-align: center;
-      margin-bottom: var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: 2px solid var(--color-text);
-    }
-
-    .sol-service-type {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-muted);
-      margin-bottom: var(--space-xs);
-    }
-
-    .sol-service-name {
-      font-family: var(--font-heading);
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .sol-service-details {
-      font-size: 0.875rem;
-      color: var(--color-muted);
-    }
-
-    .sol-service-section {
-      margin-bottom: var(--space-lg);
-      page-break-inside: avoid;
-    }
-
-    .sol-service-section-title {
-      font-family: var(--font-heading);
-      font-size: 1.125rem;
-      font-weight: 600;
-      margin: 0 0 var(--space-sm) 0;
-      padding-bottom: var(--space-xs);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .sol-service-component {
-      margin-bottom: var(--space-md);
-    }
-
-    .sol-service-component:last-child {
-      margin-bottom: 0;
-    }
-
-    .sol-service-component-title {
-      font-weight: 600;
-      font-size: 0.9375rem;
-      margin: 0 0 0.25rem 0;
-    }
-
-    .sol-service-role {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      margin-left: 0.5rem;
-    }
-
-    .sol-service-rubric {
-      font-style: italic;
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      margin: 0 0 0.5rem 0;
-    }
-
-    .sol-service-body {
-      white-space: pre-wrap;
-      line-height: 1.7;
-    }
-
-    .sol-service-reading {
-      background: var(--color-bg-alt);
-      padding: 0.75rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .sol-service-reading-label {
-      font-weight: 600;
-    }
-
-    .sol-service-reading-citation {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      color: var(--color-muted);
-    }
-
-    .sol-service-reading-reader {
-      font-size: 0.875rem;
-      color: var(--color-muted);
-      margin-top: 0.25rem;
-    }
-
-    .sol-service-music {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-xs);
-      padding: 0.5rem 0;
-      border-left: 3px solid var(--color-accent);
-      padding-left: 0.75rem;
-    }
-
-    .sol-service-music-kind {
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-    }
-
-    .sol-service-music-title {
-      font-weight: 500;
-    }
-
-    .sol-service-silence {
-      text-align: center;
-      padding: var(--space-sm);
-      color: var(--color-muted);
-      font-style: italic;
-    }
-
-    .sol-service-tribute {
-      background: var(--color-bg-alt);
-      padding: 0.75rem;
-      border-radius: var(--radius-sm);
-      border-left: 3px solid var(--color-cobalt);
-    }
-
-    /* Hidden class for rubrics */
-    .sol-preview-content.hide-rubrics .sol-service-rubric {
-      display: none;
-    }
-
-    /* Mobile tabs for builder/preview */
-    .sol-mobile-tabs {
-      display: none;
-    }
-
-    @media (max-width: 899px) {
-      .sol-mobile-tabs {
-        display: flex;
-        gap: 0;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        margin-bottom: var(--space-md);
-      }
-
-      .sol-mobile-tab {
-        flex: 1;
-        padding: 0.75rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        background: var(--color-bg);
-        border: none;
-        color: var(--color-muted);
-        cursor: pointer;
-        transition: all var(--transition-fast);
-      }
-
-      .sol-mobile-tab:first-child {
-        border-right: 1px solid var(--color-border);
-      }
-
-      .sol-mobile-tab.is-active {
-        background: var(--color-text);
-        color: var(--color-bg);
-      }
-
-      .sol-builder {
-        display: none;
-      }
-
-      .sol-builder.is-active {
-        display: grid;
-      }
-
-      .sol-preview {
-        display: none;
-        position: static;
-      }
-
-      .sol-preview.is-active {
-        display: block;
-      }
-    }
-
-    /* Role styling in preview */
-    .sol-role-all {
-      font-weight: 600;
-    }
-
-    .sol-role-leader::before {
-      content: 'Leader: ';
-      font-weight: 600;
-      color: var(--color-muted);
-    }
-
-    .sol-role-reader::before {
-      content: 'Reader: ';
-      font-weight: 600;
-      color: var(--color-muted);
-    }
-
-    /* Privacy Note */
-    .sol-privacy {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--color-muted);
-      text-align: center;
-      margin-top: var(--space-md);
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--color-border);
-    }
-
-    /* JSON Import/Export Modal */
-    .sol-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 9998;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-md);
-    }
-
-    .sol-modal-overlay.is-open {
-      display: flex;
-    }
-
-    .sol-modal {
-      background: var(--color-bg);
-      border-radius: var(--radius-md);
-      max-width: 500px;
-      width: 100%;
-      max-height: 80vh;
-      overflow-y: auto;
-      padding: var(--space-lg);
-    }
-
-    .sol-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: var(--space-md);
-    }
-
-    .sol-modal-title {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .sol-modal-close {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border: none;
-      border-radius: 50%;
-      background: var(--color-bg-alt);
-      color: var(--color-text);
-      cursor: pointer;
-      font-size: 1.25rem;
-    }
-
-    .sol-modal-close:hover {
-      background: var(--color-border);
-    }
-
-    .sol-modal-body {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    /* Print Styles */
+    /* Service of Life: the form on the left, the order of service it makes on
+       paper on the right. The opener, fields, tabs, builder and proof are in
+       site.css; these rules are this tool's own. Red is kept for the filled
+       button, the open tab and the candle: links and labels stay quiet. */
+    .bench :is(a, .btn--text) { text-decoration-color: var(--outline); }
+    .phrase { white-space: nowrap; }
+
+    /* ---------- Opener: short, so the builder starts high ---------- */
+    .opener { padding-block: 0 var(--space-5); }
+    @media (min-width: 840px) {
+      .opener { grid-template-columns: minmax(0, 1fr) clamp(20rem, 29vw, 26rem); padding-block: var(--space-4) var(--space-5); }
+      .opener-art .pic { aspect-ratio: 3 / 2; }
+    }
+    /* The crop cuts the candle, so its foot goes dark. A band wide for its
+       height frames the flame and lets the candle go. */
+    .opener-art .pic { --fade-to: 30%; }
+    @media (max-width: 839px) and (min-height: 700px) { .opener-art .pic { max-height: 16rem; } }
+    @media (min-width: 600px) and (max-width: 839px), (max-width: 839px) and (max-height: 699px) { .opener-art img { object-position: 50% 30%; } }
+
+    /* ---------- The two sides ----------
+       Under 1024px a switch shows one side at a time; from there up both show,
+       and the paper scrolls under its own head. */
+    .views { margin-top: var(--space-3); }
+    .views button { min-height: 2.75rem; padding-inline: 1.25rem; font-size: var(--type-label-size); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 2.75rem; margin-bottom: var(--space-3); }
+    .panel-head .tool-h { margin: 0; }
+    @media (max-width: 359px) { .tabs { gap: var(--space-4); } }
+    .sol-step-content { display: none; padding-top: var(--space-5); }
+    .sol-step-content.is-active { display: block; }
+    .paper-scroll:focus-visible { outline-offset: -2px; }
+    /* Where the paper does not scroll by itself the sheet covers that ring, so the sheet carries it. */
+    @media (max-width: 1023px) { .paper-scroll:focus-visible .proof { outline: var(--focus-ring-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-ring-width)); } }
+    .proof { min-height: min(100vh - 10rem, 56rem); }
+    @media screen and (max-width: 1023px) {
+      .builder { padding-top: var(--space-4); }
+      .sol-builder .panel-head { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); }
+      .sol-builder:not(.is-active), .sol-preview:not(.is-active) { display: none; }
+      .proof { min-height: 26rem; }
+    }
+    /* On phones the sheet runs to the screen's edges, its text in line with the page's. */
+    @media screen and (max-width: 599px) { .proof { margin-inline: calc(-1 * var(--layout-gutter)); padding: var(--space-6) var(--layout-gutter) var(--space-7); } }
+    @media (min-width: 1024px) {
+      .views { display: none; }
+      .builder-paper { display: flex; flex-direction: column; overflow: visible; }
+      /* The scroller wears the paper's edge, so it is there however far you scroll. */
+      .paper-scroll { min-height: 0; overflow: auto; border: 1px solid var(--rule); scrollbar-width: thin; scrollbar-color: var(--outline) transparent; }
+      .paper-scroll .proof { box-shadow: none; outline: 0; }
+    }
+    /* A service longer than the window fades out at the foot, so no line is cut through. */
+    @media screen and (min-width: 1024px) and (forced-colors: none) {
+      .paper-scroll::after { content: ""; position: sticky; bottom: 0; display: block; height: 3.5rem; margin-top: -3.5rem; background: linear-gradient(transparent, var(--palette-frost) 85%); pointer-events: none; }
+    }
+
+    /* ---------- Basics ---------- */
+    .sample { margin-top: var(--space-4); }
+    .sample .btn { white-space: normal; text-align: left; line-height: 1.4; }
+    .btn--text .ico { color: inherit; }
+    .worksheet { max-width: 36em; margin-top: var(--space-4); }
+
+    /* ---------- Rows: the sections, and what is in each ---------- */
+    .sol-sections-list { list-style: none; margin-top: var(--space-4); border-top: var(--rule-hairline) solid var(--rule); }
+    .sol-section-item, .sol-component { border-bottom: var(--rule-hairline) solid var(--rule); }
+    #sections-list .sol-section-item { position: relative; display: flex; align-items: center; min-height: 3.75rem; cursor: grab; }
+    .sol-section-item.is-dragging { opacity: 0.4; }
+    .sol-section-item[data-drop]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); }
+    .sol-section-item[data-drop="before"]::after { inset: -1px 0 auto; }
+    .sol-section-drag { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -0.7rem; color: var(--ink-quiet); }
+    .sol-section-drag svg { width: 1.375rem; height: 1.375rem; }
+    .sol-section-info { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); padding-block: var(--space-2); }
+    .sol-section-name, .sol-component-header .sol-component-title { font: 400 1.25rem / 1.25 var(--font-display); letter-spacing: -0.01em; }
+    .sol-section-name, .sol-component-title, .editor-title { overflow-wrap: anywhere; }
+    .sol-section-badge, .sol-component-type { font: var(--type-folio-weight) var(--type-folio-size) / var(--type-folio-line) var(--font-label); color: var(--ink-quiet); white-space: nowrap; }
+    .is-optional:not(.is-enabled) .sol-section-name { color: var(--ink-quiet); }
+    .sol-section-actions { flex: none; display: flex; margin-right: -0.8rem; color: var(--ink-quiet); }
+    .sol-section-actions .icon-btn:not(:disabled):is(:hover, :focus-visible) { color: var(--ink); }
+    .sol-section-actions .icon-btn { color: inherit; }
+    .sol-section-actions [data-action="toggle"] { color: var(--outline); }
+    .turn-up { rotate: -90deg; }
+    .turn-down { rotate: 90deg; }
+    .row-btn { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 3.75rem; padding: var(--space-2) 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .row-btn > :first-child { flex: 1; min-width: 0; }
+    .row-btn:hover > :first-child { text-decoration-line: underline; text-decoration-color: var(--outline); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    .row-btn svg { flex: none; }
+
+    /* ---------- One section: its components ---------- */
+    .sol-section-editor { display: none; }
+    .sol-section-editor.is-active { display: block; }
+    .editor-title { margin-block: var(--space-3) var(--space-4); }
+    .editor-title:focus { outline: none; }
+    .sol-components { border-top: var(--rule-hairline) solid var(--rule); }
+    .sol-component-toggle { width: 1.375rem; height: 1.375rem; color: var(--ink-quiet); transition: rotate var(--motion-duration-medium) var(--motion-easing-standard); }
+    .is-open .sol-component-toggle { rotate: 180deg; }
+    .sol-component-body { display: none; padding-block: var(--space-2) var(--space-3); }
+    .is-open .sol-component-body { display: block; }
+    .field textarea[rows="2"] { min-height: 5rem; }
+    .sol-component-actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); }
+    .sol-component-actions [data-action="delete"] { margin-left: auto; }
+    .sol-component-actions .btn--text:disabled { background: none; text-decoration-color: transparent; }
+    .none-yet { padding-block: var(--space-4); border-bottom: var(--rule-hairline) solid var(--rule); }
+    #add-component-btn { margin-top: var(--space-5); }
+    .sol-type-picker { display: none; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+    .sol-type-picker, .sol-component { scroll-margin-block: var(--space-4); }
+    .sol-type-picker.is-open { display: flex; }
+    .sol-type-btn { min-height: 2.75rem; }
+    @media (min-width: 1024px) and (max-width: 1199px) { .fields--2 { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ---------- Export, and the import sheet ---------- */
+    .files { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--rule-hairline) solid var(--rule); }
+    .import { position: fixed; inset: auto 0 0; width: 100%; max-width: 36rem; max-height: 100dvh; margin: 0 auto; border: 0; background: var(--raised); color: var(--ink); }
+    .import::backdrop { background: var(--scrim); }
+    .import-sheet { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-4) var(--layout-gutter) var(--space-6); }
+    .import .sheet-head, .import .fields { width: 100%; }
+    .import .sheet-head .icon-btn { margin-right: -0.8rem; }
+    .import .tool-h { margin: 0; }
+    .import input[type="file"] { width: 100%; padding-top: 0.5rem; padding-bottom: 0.75rem; }
+    .import ::file-selector-button { min-height: 2.25rem; margin-right: var(--space-3); padding-inline: 0.85rem; border: 1px solid var(--outline); border-radius: var(--shape-xs); background: transparent; color: var(--ink); font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label); cursor: pointer; }
+    @media (min-width: 600px) { .import { inset: 0; margin: auto; } .import-sheet { padding: var(--space-5) var(--space-6) var(--space-6); } }
+
+    /* ---------- The order of service ----------
+       One set of sizes for the screen and the printer. Newsreader at this size
+       runs as wide as the sans it replaced, and the lines are as tall, so a
+       service never takes more pages than it did. Every part starts at one
+       left edge, with no box around it. */
+    .paper-empty { display: grid; justify-items: center; gap: var(--space-4); padding-top: clamp(1.5rem, 5vh, 4rem); text-align: center; }
+    @media (max-width: 599px) { .paper-empty { padding-top: 0; } }
+    .paper-line { max-width: 11em; font: 320 clamp(1.75rem, 2.6vw, 2.25rem) / 1.08 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+    .sol-service { max-width: 36rem; margin-inline: auto; font: 400 1.05rem / 1.3125rem var(--font-text); letter-spacing: 0; overflow-wrap: anywhere; }
+    .sol-service-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--ink); text-align: center; }
+    .sol-service-type { margin-bottom: 0.5rem; font: 500 0.8125rem / 1.05rem var(--font-label); color: var(--ink-quiet); }
+    .sol-service-name { margin-bottom: 0.5rem; font: 400 1.625rem / 1.725rem var(--font-display); letter-spacing: -0.015em; }
+    .sol-service-details { font-size: 0.98rem; line-height: 1.225rem; color: var(--ink-quiet); }
+    .sol-service-section { margin-bottom: 2.5rem; }
+    .sol-service-section-title { margin-bottom: 1rem; padding-bottom: 0.29375rem; border-bottom: 1px solid var(--rule); font: 420 1.25rem / 1.5rem var(--font-display); letter-spacing: -0.01em; }
+    .sol-service-component:not(:last-child) { margin-bottom: 1.5rem; }
+    .sol-service-component-title { margin-bottom: 0.25rem; font: 600 1em / 1.3125rem var(--font-text); }
+    .sol-service-role, .sol-service-music-kind { font: 500 0.75rem / 1rem var(--font-label); color: var(--ink-quiet); text-transform: capitalize; }
+    .sol-service-role { margin-left: 0.5rem; }
+    .sol-service-rubric { margin-bottom: 0.5rem; font-size: 0.98rem; font-style: italic; color: var(--ink-quiet); }
+    .hide-rubrics .sol-service-rubric { display: none; }
+    .sol-service-body { white-space: pre-wrap; line-height: 1.59375rem; }
+    .sol-role-all { font-weight: 600; letter-spacing: -0.01em; }
+    .sol-service-reading-label, .sol-service-tribute strong { font-weight: 600; }
+    .sol-service-reading-citation { font: 400 0.8125rem / 1.1375rem var(--font-label); color: var(--ink-quiet); }
+    .sol-service-reading-reader, .sol-service-performer { font-size: 0.98rem; line-height: 1.225rem; color: var(--ink-quiet); }
+    .sol-service-reading-reader { margin-top: 0.25rem; }
+    .sol-service-reading .sol-service-body { margin-top: 0.5rem; }
+    .sol-service-music { display: flex; align-items: baseline; gap: 0.5rem; }
+    .sol-service-music-title { font-weight: 500; }
+    .sol-service-music-details, .sol-service-none { color: var(--ink-quiet); }
+    .sol-service-tribute p { margin-top: 0.25rem; font-size: 0.98rem; line-height: 1.225rem; }
+    .sol-service-time { font: 400 0.75rem / 1.05rem var(--font-label); color: var(--ink-quiet); }
+    .sol-service-silence, .sol-service-none { font-style: italic; }
+    .sol-service-silence { padding: 1rem; color: var(--ink-quiet); text-align: center; }
+
+    /* Print: the order of service alone. A section keeps to one page. */
+    @page { size: letter; margin: 0.75in; }
     @media print {
-      .sol-app .site-header,
-      .sol-app footer,
-      .sol-builder,
-      .sol-mobile-tabs,
-      .sol-preview-header,
-      .sol-modal-overlay {
-        display: none !important;
-      }
-
-      .sol-app main {
-        max-width: none;
-        padding: 0.5in;
-        margin: 0;
-      }
-
-      .sol-hero {
-        display: none !important;
-      }
-
-      .sol-layout {
-        display: block;
-      }
-
-      .sol-preview {
-        display: block !important;
-        position: static;
-      }
-
-      .sol-preview-content {
-        border: none;
-        padding: 0;
-        max-height: none;
-        overflow: visible;
-      }
-
-      .sol-service-header {
-        border-bottom-width: 2pt;
-      }
-
-      .sol-service-section {
-        page-break-inside: avoid;
-      }
-
-      .sol-service-section-title {
-        page-break-after: avoid;
-      }
-
-      .sol-service-rubric {
-        display: none;
-      }
-
-      .sol-service-reading,
-      .sol-service-tribute {
-        border: 0.5pt solid #ccc;
-      }
-
-      .sol-service-music {
-        border-left-width: 2pt;
-        border-left-color: #000;
-      }
-
-      @page {
-        size: letter;
-        margin: 0.75in;
-      }
+      .bench { padding: 0.5in 0.5in 0; }
+      .bench .wrap { width: auto; }
+      .opener, .views, .sol-builder, .panel-head, .import { display: none; }
+      .builder, .builder-paper { display: block; padding: 0; }
+      .builder-paper { position: static; max-height: none; }
+      .paper-scroll { overflow: visible; border: 0; }
+      .proof { min-height: 0; }
+      .sol-service { max-width: none; }
+      .sol-service-section { break-inside: avoid; }
+      /* Space after the last line would print a blank sheet when a page is nearly full */
+      .sol-service-section:last-child { margin-bottom: 0; }
+      .sol-service-section-title { break-after: avoid; }
+      .sol-service-rubric { display: none; }
+      /* A note for the screen; an empty part prints as its title over a blank line */
+      .sol-service-none { visibility: hidden; }
+    }
+    @media (forced-colors: active) {
+      .sol-section-item[data-drop]::after { forced-color-adjust: none; background: Highlight; }
+      .import { outline: 1px solid CanvasText; outline-offset: -1px; }
     }
   </style>
 </head>
-<body class="sol-app">
-  <header class="site-header">
-    <a href="index.html" class="site-brand" aria-label="Return to home">BS.</a>
-    <a class="page-link" href="index.html">Back to home</a>
-  </header>
-
+<body>
+  <!-- chrome:top {"dept":"tools"} -->
   <a class="skip-link" href="#main">Skip to content</a>
-<main id="main">
-    <section class="sol-hero" aria-labelledby="sol-heading">
-      <h1 id="sol-heading">Service of Life Builder</h1>
-      <p>Build a memorial or funeral liturgy in the Anglican tradition (its order of prayers, readings, and commendation), then print a clean order of service. Adapt or skip any part to fit the family.</p>
-      <p>Planning ahead, or gathering wishes from someone who prefers paper? Print the <a href="memorial-preferences.html">Memorial Preferences Worksheet</a>. It is a one-page form to fill out by hand, then bring back here.</p>
-    </section>
-
-    <!-- Mobile Tabs -->
-    <div class="sol-mobile-tabs" role="tablist" aria-label="View">
-      <button class="sol-mobile-tab is-active" role="tab" id="mtab-build" aria-controls="mpanel-build" aria-selected="true" tabindex="0" data-tab="build">Build</button>
-      <button class="sol-mobile-tab" role="tab" id="mtab-preview" aria-controls="mpanel-preview" aria-selected="false" tabindex="-1" data-tab="preview">Preview</button>
-    </div>
-
-    <div class="sol-layout">
-      <!-- Builder Panel -->
-      <div class="sol-builder is-active" id="mpanel-build" role="tabpanel" aria-label="Service builder">
-        <div class="sol-builder-header">
-          <h2 class="sol-builder-title">Build Your Service</h2>
+  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 22 22"><path d="M3 7h16M3 11h16M3 15h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 22 22"><path d="M6 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="index.html"><span class="visually-hidden">Ben Siverly</span><b aria-hidden="true">Ben Siverly</b><span class="t-folio">Winter 2026<span class="folio-issue">, issue 02</span></span></a>
+      <nav class="masthead-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#tools" aria-current="true">Tools</a></li>
+          <li><a href="writings.html">Writing</a></li>
+          <li><a href="index.html#back-issues">Back issues</a></li>
+          <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li>
+          <li><a href="#email">Email</a></li>
+        </ul>
+      </nav>
+      <div class="masthead-actions">
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
         </div>
-
-        <!-- Steps Navigation -->
-        <nav class="sol-steps" role="tablist" aria-label="Builder steps">
-          <button class="sol-step-btn is-active" role="tab" id="tab-basics" aria-controls="step-basics" aria-selected="true" tabindex="0" data-step="basics">Basics</button>
-          <button class="sol-step-btn" role="tab" id="tab-structure" aria-controls="step-structure" aria-selected="false" tabindex="-1" data-step="structure">Structure</button>
-          <button class="sol-step-btn" role="tab" id="tab-content" aria-controls="step-content" aria-selected="false" tabindex="-1" data-step="content">Content</button>
-          <button class="sol-step-btn" role="tab" id="tab-export" aria-controls="step-export" aria-selected="false" tabindex="-1" data-step="export">Export</button>
-        </nav>
-
-        <!-- Step 1: Basics -->
-        <div class="sol-step-content is-active" id="step-basics" role="tabpanel" aria-labelledby="tab-basics">
-          <div class="sol-form-group">
-            <label class="sol-label" for="service-type">Service Type</label>
-            <select class="sol-select" id="service-type">
-              <option value="memorial">Memorial Service (no committal)</option>
-              <option value="funeral">Funeral Service (with optional committal)</option>
-              <option value="graveside">Graveside / Committal Only</option>
-              <option value="vigil">Vigil / Wake</option>
-            </select>
-          </div>
-
-          <div class="sol-form-group">
-            <label class="sol-label" for="tradition">Tradition Profile</label>
-            <select class="sol-select" id="tradition">
-              <option value="anglican_default">Anglican (default)</option>
-              <option value="anglican_with_lutheran_headings">Anglican with Lutheran Headings</option>
-              <option value="anglican_with_catholic_station_mode">Anglican with Catholic Stations</option>
-            </select>
-          </div>
-
-          <div class="sol-form-group">
-            <label class="sol-label" for="deceased-name">Name of Deceased</label>
-            <input type="text" class="sol-input" id="deceased-name" placeholder="e.g., John William Smith">
-          </div>
-
-          <div class="sol-form-group">
-            <label class="sol-label" for="service-date">Date & Time</label>
-            <input type="text" class="sol-input" id="service-date" placeholder="e.g., Saturday, January 25, 2026 at 2:00 PM">
-          </div>
-
-          <div class="sol-form-group">
-            <label class="sol-label" for="service-location">Location</label>
-            <input type="text" class="sol-input" id="service-location" placeholder="e.g., St. Mary's Church">
-          </div>
-
-          <div class="sol-form-group">
-            <label class="sol-label" for="officiant">Officiant</label>
-            <input type="text" class="sol-input" id="officiant" placeholder="e.g., The Rev. Jane Doe">
-          </div>
-
-          <div class="sol-form-group">
-            <button class="sol-add-btn" id="load-sample-basics" type="button">
-              <span>&#x2606;</span> Load a sample service to see how it works
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2: Structure -->
-        <div class="sol-step-content" id="step-structure" role="tabpanel" aria-labelledby="tab-structure">
-          <p style="color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-md);">
-            Drag sections to reorder. Click the edit button to add content to each section.
-          </p>
-          <ul class="sol-sections-list" id="sections-list" role="list">
-            <!-- Sections populated by JS -->
-          </ul>
-        </div>
-
-        <!-- Step 3: Content (Section Editor) -->
-        <div class="sol-step-content" id="step-content" role="tabpanel" aria-labelledby="tab-content">
-          <div id="section-selector">
-            <p style="color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-md);">
-              Select a section to edit its content.
-            </p>
-            <ul class="sol-sections-list" id="sections-edit-list" role="list">
-              <!-- Sections populated by JS -->
-            </ul>
-          </div>
-          <div class="sol-section-editor" id="section-editor">
-            <div class="sol-section-editor-header">
-              <button class="sol-back-btn" id="back-to-sections">
-                <span>&larr;</span> Back
-              </button>
-              <h3 class="sol-section-editor-title" id="editor-section-title">Section</h3>
-            </div>
-            <div class="sol-components" id="components-list">
-              <!-- Components populated by JS -->
-            </div>
-            <button class="sol-add-btn" id="add-component-btn">
-              <span>+</span> Add Component
-            </button>
-            <div class="sol-type-picker" id="type-picker">
-              <button class="sol-type-btn" data-type="text_block">Text Block</button>
-              <button class="sol-type-btn" data-type="reading_ref">Reading</button>
-              <button class="sol-type-btn" data-type="music_item">Music</button>
-              <button class="sol-type-btn" data-type="tribute_slot">Tribute</button>
-              <button class="sol-type-btn" data-type="silence">Silence</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 4: Export -->
-        <div class="sol-step-content" id="step-export" role="tabpanel" aria-labelledby="tab-export">
-          <div class="sol-actions">
-            <button class="sol-action-btn sol-action-btn--primary" id="print-btn">
-              <span class="sol-action-icon">&#x1F5A8;</span>
-              Print / Save PDF
-            </button>
-            <button class="sol-action-btn" id="export-btn">
-              <span class="sol-action-icon">&#x2193;</span>
-              Export JSON
-            </button>
-            <button class="sol-action-btn" id="import-btn">
-              <span class="sol-action-icon">&#x2191;</span>
-              Import JSON
-            </button>
-            <button class="sol-action-btn" id="reset-btn">
-              <span class="sol-action-icon">&#x21BA;</span>
-              Start Over
-            </button>
-          </div>
-          <p class="sol-privacy">All data stays on this device unless you export it.</p>
-        </div>
+        <button class="btn menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
       </div>
-
-      <!-- Preview Panel -->
-      <div class="sol-preview" id="mpanel-preview" role="tabpanel" aria-label="Service preview">
-        <div class="sol-preview-header">
-          <h2 class="sol-preview-title">Preview</h2>
-          <div class="sol-preview-toggles">
-            <label class="sol-toggle">
-              <input type="checkbox" id="toggle-rubrics"> Rubrics
-            </label>
-          </div>
-        </div>
-        <div class="sol-preview-content" id="preview-content">
-          <div class="sol-preview-empty">
-            <p>Enter the name of the deceased to begin.</p>
-            <button class="sol-action-btn sol-action-btn--primary" id="load-sample-btn" type="button">Or load a sample service</button>
-            <p class="sol-sample-note">A complete example you can edit or clear.</p>
-          </div>
+    </div>
+  </header>
+  <dialog class="menu-sheet" id="menu" aria-label="Menu">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="t-folio">Winter 2026, issue 02</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="sheet-list">
+        <li><a href="housing-as-an-api-call.html"><span class="name">Cover story</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#tools" aria-current="true"><span class="name">Tools</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="writings.html"><span class="name">Writing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#back-issues"><span class="name">Back issues</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener"><span class="name">LinkedIn</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#email"><span class="name">Email</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <div class="sheet-edition">
+        <span class="t-folio" aria-hidden="true">Edition</span>
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
         </div>
       </div>
     </div>
+  </dialog>
+  <!-- /chrome:top -->
+
+  <main id="main" class="bench">
+    <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="sol-grip" viewBox="0 0 22 22"><path d="M5 9h12M5 13h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <!-- The tick box of site.css, for a section that can be left out -->
+        <symbol id="sol-off" viewBox="0 0 22 22"><path d="M1.5 1.5h19v19h-19z" fill="none" stroke="currentColor"/></symbol>
+        <symbol id="sol-on" viewBox="0 0 22 22"><path d="M1 1h20v20H1z" fill="var(--leaf-fill)"/><path d="M6.5 11.25l3.25 3.25 6-7.25" fill="none" stroke="var(--on-leaf-fill)" stroke-width="2"/></symbol>
+      </defs>
+    </svg>
+    <div class="wrap">
+      <div class="rh toolbar t-folio">
+        <span class="rh-title"><a href="index.html#tools">Tools</a><span aria-hidden="true"> / </span><span class="tool-label">Service of Life Builder</span></span>
+        <button class="btn btn--text toolbar-reset" id="reset-btn" type="button">Start over</button>
+      </div>
+
+      <section class="opener" aria-labelledby="sol-heading">
+        <div class="opener-copy">
+          <h1 class="opener-title" id="sol-heading"><span class="phrase">Service of Life</span> Builder</h1>
+          <p class="t-deck">Build a memorial or funeral liturgy in the Anglican tradition (its order of prayers, readings, and commendation), then print a clean order of service. Adapt or skip any part to fit the family.</p>
+        </div>
+        <div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/candle-480.avif 480w, images/winter-2026/candle-960.avif 960w" sizes="(min-width: 840px) 26rem, 100vw"><img src="images/winter-2026/candle.jpg" width="960" height="960" alt=""></picture></div>
+      </section>
+
+      <!-- Phones and tablets: one side at a time -->
+      <div class="segmented views" role="tablist" aria-label="View">
+        <button class="sol-mobile-tab is-active" type="button" role="tab" id="mtab-build" aria-controls="mpanel-build" aria-selected="true" tabindex="0" data-tab="build">Build</button>
+        <button class="sol-mobile-tab" type="button" role="tab" id="mtab-preview" aria-controls="mpanel-preview" aria-selected="false" tabindex="-1" data-tab="preview">Preview</button>
+      </div>
+
+      <div class="builder">
+        <!-- The form -->
+        <div class="sol-builder is-active" id="mpanel-build" role="tabpanel" aria-label="Service builder">
+          <div class="panel-head"><h2 class="tool-h">Build your service</h2></div>
+          <div class="tabs" role="tablist" aria-label="Builder steps">
+            <button class="tab sol-step-btn is-active" type="button" role="tab" id="tab-basics" aria-controls="step-basics" aria-selected="true" tabindex="0" data-step="basics">Basics</button>
+            <button class="tab sol-step-btn" type="button" role="tab" id="tab-structure" aria-controls="step-structure" aria-selected="false" tabindex="-1" data-step="structure">Structure</button>
+            <button class="tab sol-step-btn" type="button" role="tab" id="tab-content" aria-controls="step-content" aria-selected="false" tabindex="-1" data-step="content">Content</button>
+            <button class="tab sol-step-btn" type="button" role="tab" id="tab-export" aria-controls="step-export" aria-selected="false" tabindex="-1" data-step="export">Export</button>
+          </div>
+
+          <!-- Step 1: Basics -->
+          <div class="sol-step-content is-active" id="step-basics" role="tabpanel" aria-labelledby="tab-basics">
+            <div class="fields">
+              <div class="field"><div class="field-box">
+                <label for="service-type">Service type</label>
+                <select id="service-type">
+                  <option value="memorial">Memorial Service (no committal)</option>
+                  <option value="funeral">Funeral Service (optional committal)</option>
+                  <option value="graveside">Graveside / Committal Only</option>
+                  <option value="vigil">Vigil / Wake</option>
+                </select>
+              </div></div>
+              <div class="field"><div class="field-box">
+                <label for="tradition">Tradition profile</label>
+                <select id="tradition">
+                  <option value="anglican_default">Anglican (default)</option>
+                  <option value="anglican_with_lutheran_headings">Anglican with Lutheran Headings</option>
+                  <option value="anglican_with_catholic_station_mode">Anglican with Catholic Stations</option>
+                </select>
+              </div></div>
+              <div class="field"><div class="field-box"><label for="deceased-name">Name of deceased</label><input type="text" id="deceased-name" placeholder="e.g., John William Smith"></div></div>
+              <div class="field"><div class="field-box"><label for="service-date">Date &amp; time</label><input type="text" id="service-date" placeholder="e.g., Saturday, June 20, 2026 at 2:00 PM"></div></div>
+              <div class="field"><div class="field-box"><label for="service-location">Location</label><input type="text" id="service-location" placeholder="e.g., St. Mary's Church"></div></div>
+              <div class="field"><div class="field-box"><label for="officiant">Officiant</label><input type="text" id="officiant" placeholder="e.g., The Rev. Jane Doe"></div></div>
+            </div>
+            <p class="sample"><button class="btn btn--text" id="load-sample-basics" type="button">Load a sample service to see how it works <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></p>
+            <p class="t-note worksheet">Planning ahead, or gathering wishes from someone who prefers paper? Print the <a href="memorial-preferences.html">Memorial Preferences Worksheet</a>. It is a one-page form to fill out by hand, then bring back here.</p>
+          </div>
+
+          <!-- Step 2: Structure -->
+          <div class="sol-step-content" id="step-structure" role="tabpanel" aria-labelledby="tab-structure">
+            <p class="t-note">Drag sections to reorder. Add what goes in each one under Content.</p>
+            <ul class="sol-sections-list" id="sections-list" role="list"></ul>
+          </div>
+
+          <!-- Step 3: Content, a list of sections or the one being edited -->
+          <div class="sol-step-content" id="step-content" role="tabpanel" aria-labelledby="tab-content">
+            <div id="section-selector">
+              <p class="t-note">Select a section to edit its content.</p>
+              <ul class="sol-sections-list" id="sections-edit-list" role="list"></ul>
+            </div>
+            <div class="sol-section-editor" id="section-editor">
+              <button class="btn btn--text" id="back-to-sections" type="button"><svg class="ico ico--back" aria-hidden="true"><use href="#i-arrow"/></svg> Back</button>
+              <h3 class="tool-h editor-title" id="editor-section-title" tabindex="-1">Section</h3>
+              <div class="sol-components" id="components-list"></div>
+              <button class="btn btn--outlined" id="add-component-btn" type="button" aria-expanded="false" aria-controls="type-picker">Add component</button>
+              <div class="sol-type-picker" id="type-picker">
+                <button class="chip sol-type-btn" type="button" data-type="text_block">Text block</button>
+                <button class="chip sol-type-btn" type="button" data-type="reading_ref">Reading</button>
+                <button class="chip sol-type-btn" type="button" data-type="music_item">Music</button>
+                <button class="chip sol-type-btn" type="button" data-type="tribute_slot">Tribute</button>
+                <button class="chip sol-type-btn" type="button" data-type="silence">Silence</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Export -->
+          <div class="sol-step-content" id="step-export" role="tabpanel" aria-labelledby="tab-export">
+            <button class="btn btn--spot" id="print-btn" type="button">Print / Save PDF</button>
+            <div class="files">
+              <button class="btn btn--outlined" id="export-btn" type="button">Export JSON</button>
+              <button class="btn btn--outlined" id="import-btn" type="button">Import JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- The paper -->
+        <div class="builder-paper sol-preview" id="mpanel-preview" role="tabpanel" aria-label="Service preview">
+          <div class="panel-head">
+            <h2 class="tool-h">Preview</h2>
+            <label class="check"><input type="checkbox" id="toggle-rubrics"> Rubrics</label>
+          </div>
+          <div class="paper-scroll" id="paper-scroll" role="region" aria-label="Order of service" tabindex="0">
+            <div class="proof" id="preview-content" data-edition="day">
+              <div class="paper-empty">
+                <p class="paper-line">Enter the name of the deceased to begin.</p>
+                <button class="btn btn--outlined" id="load-sample-btn" type="button">Or load a sample service</button>
+                <p class="t-note">A complete example you can edit or clear.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="tool-note t-note">All data stays on this device unless you export it.</p>
+    </div>
+
+    <dialog class="import" id="import-modal" aria-labelledby="import-modal-title">
+      <div class="import-sheet">
+        <div class="sheet-head">
+          <h2 class="tool-h" id="import-modal-title">Import service</h2>
+          <button class="icon-btn sol-modal-close" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <p class="t-note">Paste previously exported JSON or select a file to import.</p>
+        <div class="fields">
+          <div class="field"><div class="field-box"><label for="import-textarea">JSON data</label><textarea id="import-textarea" rows="8" placeholder="Paste JSON here..."></textarea></div></div>
+          <div class="field"><div class="field-box"><label for="import-file">Or select file</label><input type="file" id="import-file" accept=".json"></div></div>
+        </div>
+        <button class="btn btn--spot" id="import-confirm" type="button">Import</button>
+      </div>
+    </dialog>
   </main>
 
-  <footer>
-    <p class="copyright">&copy; 2026 Ben Siverly</p>
-  </footer>
-
-  <!-- Import Modal -->
-  <div class="sol-modal-overlay" id="import-modal">
-    <div class="sol-modal" role="dialog" aria-labelledby="import-modal-title">
-      <div class="sol-modal-header">
-        <h3 class="sol-modal-title" id="import-modal-title">Import Service</h3>
-        <button class="sol-modal-close" aria-label="Close">&times;</button>
+  <!-- chrome:colophon -->
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <h2>Ben Siverly</h2>
+        <p class="t-small t-quiet">Winter 2026, issue 02. Set in Newsreader and Instrument Sans.</p>
       </div>
-      <div class="sol-modal-body">
-        <p style="color: var(--color-muted); font-size: 0.875rem;">
-          Paste previously exported JSON or select a file to import.
-        </p>
-        <div class="sol-form-group">
-          <label class="sol-label" for="import-textarea">JSON Data</label>
-          <textarea class="sol-textarea" id="import-textarea" rows="8" placeholder="Paste JSON here..."></textarea>
-        </div>
-        <div class="sol-form-group">
-          <label class="sol-label" for="import-file">Or select file</label>
-          <input type="file" id="import-file" accept=".json">
-        </div>
-        <button class="sol-action-btn sol-action-btn--primary" id="import-confirm" style="width: 100%;">
-          Import
-        </button>
+      <div class="write" id="email">
+        <span class="t-folio">Write to me</span>
+        <button class="btn btn--outlined btn--sm" type="button" data-email="YmVuamFtaW5zaXZlcmx5QGdtYWlsLmNvbQ==" data-copy-email><span data-copy-label>Copy my email</span></button>
+        <a class="nojs-only btn btn--outlined btn--sm" href="https://www.linkedin.com/in/be-ns/" rel="noopener">Message me on LinkedIn</a>
+        <span class="copy-status t-note" aria-live="polite" aria-atomic="true"></span>
       </div>
+      <div><span class="t-folio">Elsewhere</span><ul class="t-small"><li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/be-ns" rel="noopener">GitHub</a></li><li><a href="resume.html">Résumé</a></li><li><a href="llms.txt">For agents: llms.txt</a></li></ul></div>
+      <div><span class="t-folio">In every issue</span><ul class="t-small"><li><a href="index.html#tools" aria-current="true">Tools</a></li><li><a href="writings.html">Writing</a></li><li><a href="index.html#back-issues">Back issues</a></li><li><a href="kit.html">How this issue is made</a></li></ul></div>
     </div>
-  </div>
+  </footer>
+  <!-- /chrome:colophon -->
 
   <script>
     (function() {
@@ -1495,6 +767,7 @@
 
         // Preview
         previewContent: document.getElementById('preview-content'),
+        paperScroll: document.getElementById('paper-scroll'),
         toggleRubrics: document.getElementById('toggle-rubrics'),
 
         // Modal
@@ -1608,16 +881,19 @@
 
         // Back to sections
         elements.backToSections.addEventListener('click', () => {
-          editingSectionId = null;
-          elements.sectionSelector.style.display = 'block';
-          elements.sectionEditor.classList.remove('is-active');
+          const row = '[data-section="' + editingSectionId + '"]';
+          closeSectionEditor();
           // Item counts change while editing
           renderSectionsEditList();
+          const from = elements.sectionsEditList.querySelector(row);
+          if (from) from.focus();
         });
 
         // Add component
         elements.addComponentBtn.addEventListener('click', () => {
-          elements.typePicker.classList.toggle('is-open');
+          openTypePicker(!elements.typePicker.classList.contains('is-open'));
+          // Low on a phone the choices would open under the fold
+          elements.typePicker.scrollIntoView({ block: 'nearest' });
         });
 
         // Type picker buttons
@@ -1625,7 +901,7 @@
           btn.addEventListener('click', () => {
             const type = btn.dataset.type;
             addComponent(type);
-            elements.typePicker.classList.remove('is-open');
+            openTypePicker(false);
           });
         });
 
@@ -1636,12 +912,12 @@
 
         elements.exportBtn.addEventListener('click', exportService);
         elements.importBtn.addEventListener('click', () => {
-          elements.importModal.classList.add('is-open');
+          elements.importModal.showModal();
           elements.importTextarea.focus();
         });
         elements.resetBtn.addEventListener('click', resetService);
 
-        // Modal
+        // Import sheet: a dialog, so Escape closes it and focus stays inside
         elements.importModal.querySelector('.sol-modal-close').addEventListener('click', closeImportModal);
 
         elements.importModal.addEventListener('click', (e) => {
@@ -1650,11 +926,7 @@
           }
         });
 
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && elements.importModal.classList.contains('is-open')) {
-            closeImportModal();
-          }
-        });
+        elements.importModal.addEventListener('close', () => elements.importBtn.focus());
 
         elements.importFile.addEventListener('change', handleFileImport);
         elements.importConfirm.addEventListener('click', confirmImport);
@@ -1664,6 +936,8 @@
         elements.previewContent.addEventListener('click', (e) => {
           if (e.target.closest('#load-sample-btn')) {
             loadSampleService();
+            // The button went when the paper filled; keep the keyboard on the paper
+            if (document.activeElement === document.body) elements.paperScroll.focus({ preventScroll: true });
           }
         });
 
@@ -1704,9 +978,7 @@
         elements.serviceType.value = typeId;
         // The section being edited may be gone; fall back to the section picker
         if (editingSectionId && !SERVICE_TYPES[typeId].sections.includes(editingSectionId)) {
-          editingSectionId = null;
-          elements.sectionSelector.style.display = 'block';
-          elements.sectionEditor.classList.remove('is-active');
+          closeSectionEditor();
         }
         saveState(state);
         renderSectionsList();
@@ -1732,9 +1004,10 @@
 
         // Reset section editor when leaving content step
         if (step !== 'content') {
-          editingSectionId = null;
-          elements.sectionSelector.style.display = 'block';
-          elements.sectionEditor.classList.remove('is-active');
+          closeSectionEditor();
+        } else {
+          // Structure may have moved a section, or switched one on or off
+          renderSectionsEditList();
         }
       }
 
@@ -1742,12 +1015,38 @@
       // Sections Rendering
       // ==========================================================================
 
+      function icon(id, cls) {
+        return `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true"><use href="#${id}"/></svg>`;
+      }
+
+      // An icon button named for what it does and the section it does it to
+      function sectionButton(action, name, iconId, cls, disabled) {
+        return `<button class="icon-btn sol-section-btn" type="button" data-action="${action}" aria-label="${name}" title="${name}"${disabled ? ' disabled' : ''}>${icon(iconId, cls)}</button>`;
+      }
+
+      // Drawing a list again drops the keyboard's place in it. Put it back on the
+      // same button of the item that moved, or on the other arrow at either end.
+      function focusAction(item, action) {
+        const other = { up: 'down', down: 'up' }[action];
+        const btn = [action, other].map(a => item.querySelector(`[data-action="${a}"]`)).find(b => b && !b.disabled);
+        if (btn) btn.focus();
+      }
+
+      function moveSection(from, to) {
+        const [movedSection] = state.sections.splice(from, 1);
+        state.sections.splice(to, 0, movedSection);
+        saveState(state);
+        renderSectionsList();
+        renderPreview();
+      }
+
       function renderSectionsList() {
         const list = elements.sectionsList;
         list.innerHTML = '';
 
         state.sections.forEach((section, index) => {
           const sectionDef = SECTIONS[section.section_id];
+          const name = escapeHtml(section.label_override || sectionDef.label);
           const li = document.createElement('li');
           li.className = 'sol-section-item';
           if (sectionDef.optional) {
@@ -1758,20 +1057,16 @@
           li.dataset.index = index;
 
           li.innerHTML = `
-            <span class="sol-section-drag">&#x2630;</span>
-            <div class="sol-section-info">
-              <span class="sol-section-name">${escapeHtml(section.label_override || sectionDef.label)}</span>
+            <span class="sol-section-drag" aria-hidden="true" title="Drag to move ${name}">${icon('sol-grip')}</span>
+            <span class="sol-section-info">
+              <span class="sol-section-name">${name}</span>
               ${sectionDef.optional ? '<span class="sol-section-badge">Optional</span>' : ''}
-            </div>
-            <div class="sol-section-actions">
-              ${sectionDef.optional ? `
-                <button class="sol-section-btn" title="${section.enabled ? 'Disable' : 'Enable'}" aria-label="${section.enabled ? 'Disable' : 'Enable'} section" data-action="toggle">
-                  <span aria-hidden="true">${section.enabled ? '&#x2713;' : '&#x25CB;'}</span>
-                </button>
-              ` : ''}
-              <button class="sol-section-btn" title="Move up" aria-label="Move section up" data-action="up" ${index === 0 ? 'disabled' : ''}><span aria-hidden="true">&#x2191;</span></button>
-              <button class="sol-section-btn" title="Move down" aria-label="Move section down" data-action="down" ${index === state.sections.length - 1 ? 'disabled' : ''}><span aria-hidden="true">&#x2193;</span></button>
-            </div>
+            </span>
+            <span class="sol-section-actions">
+              ${sectionDef.optional ? sectionButton('toggle', (section.enabled ? 'Disable ' : 'Enable ') + name, section.enabled ? 'sol-on' : 'sol-off') : ''}
+              ${sectionButton('up', `Move ${name} up`, 'i-arrow', 'turn-up', index === 0)}
+              ${sectionButton('down', `Move ${name} down`, 'i-arrow', 'turn-down', index === state.sections.length - 1)}
+            </span>
           `;
 
           // Event handlers
@@ -1779,28 +1074,24 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               const action = btn.dataset.action;
+              let at = index;
               if (action === 'toggle') {
                 section.enabled = !section.enabled;
                 saveState(state);
                 renderSectionsList();
                 renderPreview();
-              } else if (action === 'up' && index > 0) {
-                [state.sections[index - 1], state.sections[index]] = [state.sections[index], state.sections[index - 1]];
-                saveState(state);
-                renderSectionsList();
-                renderPreview();
-              } else if (action === 'down' && index < state.sections.length - 1) {
-                [state.sections[index], state.sections[index + 1]] = [state.sections[index + 1], state.sections[index]];
-                saveState(state);
-                renderSectionsList();
-                renderPreview();
+              } else {
+                at = action === 'up' ? index - 1 : index + 1;
+                moveSection(index, at);
               }
+              focusAction(list.children[at], action);
             });
           });
 
           // Drag and drop
           li.addEventListener('dragstart', handleDragStart);
           li.addEventListener('dragover', handleDragOver);
+          li.addEventListener('dragleave', handleDragLeave);
           li.addEventListener('drop', handleDrop);
           li.addEventListener('dragend', handleDragEnd);
 
@@ -1812,23 +1103,22 @@
         const list = elements.sectionsEditList;
         list.innerHTML = '';
 
-        state.sections.forEach((section, index) => {
+        state.sections.forEach((section) => {
           const sectionDef = SECTIONS[section.section_id];
           if (sectionDef.optional && !section.enabled) return;
 
           const li = document.createElement('li');
           li.className = 'sol-section-item';
-          li.style.cursor = 'pointer';
 
           li.innerHTML = `
-            <div class="sol-section-info">
+            <button class="row-btn" type="button" data-section="${section.section_id}">
               <span class="sol-section-name">${escapeHtml(section.label_override || sectionDef.label)}</span>
               <span class="sol-section-badge">${section.components.length} item${section.components.length !== 1 ? 's' : ''}</span>
-            </div>
-            <span style="color: var(--color-muted);">&rarr;</span>
+              ${icon('i-arrow', 'ico')}
+            </button>
           `;
 
-          li.addEventListener('click', () => {
+          li.firstElementChild.addEventListener('click', () => {
             editSection(section.section_id);
           });
 
@@ -1848,20 +1138,25 @@
         e.dataTransfer.effectAllowed = 'move';
       }
 
+      // A line shows where the section would land
       function handleDragOver(e) {
         e.preventDefault();
         e.dataTransfer.dropEffect = 'move';
+        const index = parseInt(e.currentTarget.dataset.index);
+        if (draggedIndex !== null && draggedIndex !== index) {
+          e.currentTarget.dataset.drop = draggedIndex > index ? 'before' : 'after';
+        }
+      }
+
+      function handleDragLeave(e) {
+        if (!e.currentTarget.contains(e.relatedTarget)) delete e.currentTarget.dataset.drop;
       }
 
       function handleDrop(e) {
         e.preventDefault();
         const targetIndex = parseInt(e.currentTarget.dataset.index);
         if (draggedIndex !== null && draggedIndex !== targetIndex) {
-          const [movedSection] = state.sections.splice(draggedIndex, 1);
-          state.sections.splice(targetIndex, 0, movedSection);
-          saveState(state);
-          renderSectionsList();
-          renderPreview();
+          moveSection(draggedIndex, targetIndex);
         }
       }
 
@@ -1880,46 +1175,65 @@
         const sectionDef = SECTIONS[sectionId];
 
         elements.editorSectionTitle.textContent = section.label_override || sectionDef.label;
-        elements.sectionSelector.style.display = 'none';
+        elements.sectionSelector.hidden = true;
         elements.sectionEditor.classList.add('is-active');
-        elements.typePicker.classList.remove('is-open');
+        openTypePicker(false);
 
         renderComponents(section);
+        elements.editorSectionTitle.focus();
       }
 
-      function renderComponents(section) {
+      function closeSectionEditor() {
+        editingSectionId = null;
+        elements.sectionSelector.hidden = false;
+        elements.sectionEditor.classList.remove('is-active');
+      }
+
+      function openTypePicker(open) {
+        elements.typePicker.classList.toggle('is-open', open);
+        elements.addComponentBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      // openIndex: the one component to draw open, if any
+      function renderComponents(section, openIndex) {
         const list = elements.componentsList;
         list.innerHTML = '';
 
         if (section.components.length === 0) {
-          list.innerHTML = '<p style="color: var(--color-muted); font-size: 0.875rem; text-align: center; padding: var(--space-md);">No components yet. Add one below.</p>';
+          list.innerHTML = '<p class="t-note none-yet">No components yet. Add one below.</p>';
           return;
         }
 
         section.components.forEach((component, index) => {
+          const open = index === openIndex;
+          const title = escapeHtml(getComponentTitle(component));
           const div = document.createElement('div');
-          div.className = 'sol-component';
+          div.className = 'sol-component' + (open ? ' is-open' : '');
           div.dataset.index = index;
 
+          // Each button's name carries the component's title, kept in step below
+          const button = (action, label, disabled) => `<button class="btn btn--text sol-section-btn" type="button" data-action="${action}"${disabled ? ' disabled' : ''}><span>${label}<span class="visually-hidden"> <span class="sol-component-title">${title}</span></span></span></button>`;
+
           div.innerHTML = `
-            <div class="sol-component-header">
+            <button class="row-btn sol-component-header" type="button" aria-expanded="${open}" aria-controls="component-${index}">
+              <span class="sol-component-title">${title}</span>
               <span class="sol-component-type">${getComponentTypeLabel(component.component_type)}</span>
-              <span class="sol-component-title">${getComponentTitle(component)}</span>
-              <span class="sol-component-toggle">&#x25BC;</span>
-            </div>
-            <div class="sol-component-body">
-              ${renderComponentForm(component, index)}
+              ${icon('i-chev', 'sol-component-toggle')}
+            </button>
+            <div class="sol-component-body" id="component-${index}">
+              <div class="fields fields--2">${renderComponentForm(component, index)}</div>
               <div class="sol-component-actions">
-                <button class="sol-section-btn" title="Move up" aria-label="Move component up" data-action="up" ${index === 0 ? 'disabled' : ''}><span aria-hidden="true">&#x2191;</span></button>
-                <button class="sol-section-btn" title="Move down" aria-label="Move component down" data-action="down" ${index === section.components.length - 1 ? 'disabled' : ''}><span aria-hidden="true">&#x2193;</span></button>
-                <button class="sol-section-btn" title="Delete" aria-label="Delete component" data-action="delete" style="color: #c00;"><span aria-hidden="true">&#x2715;</span></button>
+                ${button('up', 'Move up', index === 0)}
+                ${button('down', 'Move down', index === section.components.length - 1)}
+                ${button('delete', 'Delete')}
               </div>
             </div>
           `;
 
           // Toggle expand/collapse
-          div.querySelector('.sol-component-header').addEventListener('click', () => {
-            div.classList.toggle('is-open');
+          const header = div.querySelector('.sol-component-header');
+          header.addEventListener('click', () => {
+            header.setAttribute('aria-expanded', div.classList.toggle('is-open') ? 'true' : 'false');
           });
 
           // Action buttons
@@ -1927,24 +1241,24 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               const action = btn.dataset.action;
-              if (action === 'up' && index > 0) {
-                [section.components[index - 1], section.components[index]] = [section.components[index], section.components[index - 1]];
-                saveState(state);
-                renderComponents(section);
-                renderPreview();
-              } else if (action === 'down' && index < section.components.length - 1) {
-                [section.components[index], section.components[index + 1]] = [section.components[index + 1], section.components[index]];
-                saveState(state);
-                renderComponents(section);
-                renderPreview();
-              } else if (action === 'delete') {
+              if (action === 'delete') {
                 if (confirm('Delete this component?')) {
                   section.components.splice(index, 1);
                   saveState(state);
                   renderComponents(section);
                   renderPreview();
+                  const next = list.children[Math.min(index, section.components.length - 1)];
+                  (next && next.querySelector('.sol-component-header') || elements.addComponentBtn).focus();
                 }
+                return;
               }
+              // It stays open where it lands, so it can be moved again
+              const to = action === 'up' ? index - 1 : index + 1;
+              [section.components[index], section.components[to]] = [section.components[to], section.components[index]];
+              saveState(state);
+              renderComponents(section, to);
+              renderPreview();
+              focusAction(list.children[to], action);
             });
           });
 
@@ -1955,8 +1269,8 @@
               component.payload[field] = input.value;
               saveState(state);
               renderPreview();
-              // Update title in header
-              div.querySelector('.sol-component-title').textContent = getComponentTitle(component);
+              // Update title in header and in the names of the buttons
+              div.querySelectorAll('.sol-component-title').forEach(el => { el.textContent = getComponentTitle(component); });
             });
           });
 
@@ -1995,100 +1309,47 @@
 
       function renderComponentForm(component, index) {
         const p = component.payload;
+        // A label and its control. wide: the field takes the whole row
+        const field = (name, label, wide, control) => {
+          const id = `component-${index}-${name}`;
+          return `
+            <div class="field${wide ? ' is-wide' : ''}"><div class="field-box">
+              <label for="${id}">${label}</label>
+              ${control(`id="${id}" data-field="${name}"`)}
+            </div></div>`;
+        };
+        const text = (name, label, placeholder, wide) => field(name, label, wide, attrs =>
+          `<input type="text" ${attrs} value="${escapeHtml(p[name])}"${placeholder ? ` placeholder="${placeholder}"` : ''}>`);
+        const area = (name, label, rows, placeholder) => field(name, label, true, attrs =>
+          `<textarea ${attrs} rows="${rows}"${placeholder ? ` placeholder="${placeholder}"` : ''}>${escapeHtml(p[name])}</textarea>`);
+        const number = (name, label) => field(name, label, false, attrs =>
+          `<input type="number" ${attrs} value="${escapeHtml(p[name])}" min="${NUMBER_RANGES[name][0]}" max="${NUMBER_RANGES[name][1]}">`);
+        const choice = (name, label, values) => field(name, label, false, attrs =>
+          `<select ${attrs}>${values.map(v => `<option value="${v}"${p[name] === v ? ' selected' : ''}>${v.charAt(0).toUpperCase() + v.slice(1)}</option>`).join('')}</select>`);
+
         switch (component.component_type) {
           case 'text_block':
-            return `
-              <div class="sol-form-group">
-                <label class="sol-label">Title</label>
-                <input type="text" class="sol-input" data-field="title" value="${escapeHtml(p.title || '')}">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Role</label>
-                <select class="sol-select" data-field="role">
-                  <option value="leader" ${p.role === 'leader' ? 'selected' : ''}>Leader</option>
-                  <option value="all" ${p.role === 'all' ? 'selected' : ''}>All</option>
-                  <option value="reader" ${p.role === 'reader' ? 'selected' : ''}>Reader</option>
-                  <option value="soloist" ${p.role === 'soloist' ? 'selected' : ''}>Soloist</option>
-                  <option value="silent" ${p.role === 'silent' ? 'selected' : ''}>Silent</option>
-                </select>
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Text</label>
-                <textarea class="sol-textarea" data-field="body" rows="4">${escapeHtml(p.body || '')}</textarea>
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Rubric (instructions)</label>
-                <input type="text" class="sol-input" data-field="rubric" value="${escapeHtml(p.rubric || '')}" placeholder="Optional instruction for leaders">
-              </div>
-            `;
+            return text('title', 'Title') +
+              choice('role', 'Role', ROLES) +
+              area('body', 'Text', 4) +
+              text('rubric', 'Rubric (instructions, not printed)', 'Optional instruction for leaders', true);
           case 'reading_ref':
-            return `
-              <div class="sol-form-group">
-                <label class="sol-label">Label</label>
-                <input type="text" class="sol-input" data-field="label" value="${escapeHtml(p.label || '')}" placeholder="e.g., First Reading">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Citation</label>
-                <input type="text" class="sol-input" data-field="citation" value="${escapeHtml(p.citation || '')}" placeholder="e.g., John 11:25-26">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Reader</label>
-                <input type="text" class="sol-input" data-field="reader_name" value="${escapeHtml(p.reader_name || '')}" placeholder="Optional">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Full Text (optional)</label>
-                <textarea class="sol-textarea" data-field="full_text" rows="4" placeholder="Paste the full text if desired">${escapeHtml(p.full_text || '')}</textarea>
-              </div>
-            `;
+            return text('label', 'Label', 'e.g., First Reading') +
+              text('citation', 'Citation', 'e.g., John 11:25-26') +
+              text('reader_name', 'Reader', 'Optional', true) +
+              area('full_text', 'Full text (optional)', 4, 'Paste the full text if desired');
           case 'music_item':
-            return `
-              <div class="sol-form-group">
-                <label class="sol-label">Title</label>
-                <input type="text" class="sol-input" data-field="title" value="${escapeHtml(p.title || '')}">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Kind</label>
-                <select class="sol-select" data-field="kind">
-                  <option value="hymn" ${p.kind === 'hymn' ? 'selected' : ''}>Hymn</option>
-                  <option value="song" ${p.kind === 'song' ? 'selected' : ''}>Song</option>
-                  <option value="instrumental" ${p.kind === 'instrumental' ? 'selected' : ''}>Instrumental</option>
-                </select>
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Details</label>
-                <input type="text" class="sol-input" data-field="details" value="${escapeHtml(p.details || '')}" placeholder="e.g., Hymnal #123">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Performer</label>
-                <input type="text" class="sol-input" data-field="performer" value="${escapeHtml(p.performer || '')}" placeholder="e.g., Congregation, Soloist">
-              </div>
-            `;
+            return text('title', 'Title') +
+              choice('kind', 'Kind', MUSIC_KINDS) +
+              text('details', 'Details', 'e.g., Hymnal #123') +
+              text('performer', 'Performer', 'e.g., Congregation, Soloist');
           case 'tribute_slot':
-            return `
-              <div class="sol-form-group">
-                <label class="sol-label">Speaker</label>
-                <input type="text" class="sol-input" data-field="speaker" value="${escapeHtml(p.speaker || '')}">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Notes</label>
-                <textarea class="sol-textarea" data-field="prompt" rows="2" placeholder="Optional notes about this tribute">${escapeHtml(p.prompt || '')}</textarea>
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Time Limit (minutes)</label>
-                <input type="number" class="sol-input" data-field="time_limit_minutes" value="${escapeHtml(p.time_limit_minutes)}" min="1" max="30">
-              </div>
-            `;
+            return text('speaker', 'Speaker', '', true) +
+              area('prompt', 'Notes', 2, 'Optional notes about this tribute') +
+              number('time_limit_minutes', 'Time limit (minutes)');
           case 'silence':
-            return `
-              <div class="sol-form-group">
-                <label class="sol-label">Label</label>
-                <input type="text" class="sol-input" data-field="label" value="${escapeHtml(p.label || '')}" placeholder="e.g., A moment of silence">
-              </div>
-              <div class="sol-form-group">
-                <label class="sol-label">Duration (seconds)</label>
-                <input type="number" class="sol-input" data-field="duration_seconds" value="${escapeHtml(p.duration_seconds)}" min="5" max="300">
-              </div>
-            `;
+            return text('label', 'Label', 'e.g., A moment of silence') +
+              number('duration_seconds', 'Duration (seconds)');
           default:
             return '<p>Unknown component type</p>';
         }
@@ -2104,14 +1365,12 @@
         });
 
         saveState(state);
-        renderComponents(section);
-        renderPreview();
-
         // Open the newly added component
-        const lastComponent = elements.componentsList.lastElementChild;
-        if (lastComponent && lastComponent.classList.contains('sol-component')) {
-          lastComponent.classList.add('is-open');
-        }
+        renderComponents(section, section.components.length - 1);
+        renderPreview();
+        const added = elements.componentsList.lastElementChild;
+        added.querySelector('.sol-component-header').focus({ preventScroll: true });
+        added.scrollIntoView({ block: 'nearest' });
       }
 
       // ==========================================================================
@@ -2120,12 +1379,14 @@
 
       function renderPreview() {
         const content = elements.previewContent;
+        // Start over waits until there is something to start over
+        elements.resetBtn.classList.toggle('is-visible', !isUntouched());
 
         if (!state.meta.name_of_deceased) {
-          content.innerHTML = '<div class="sol-preview-empty">' +
-            '<p>Enter the name of the deceased to begin.</p>' +
-            '<button class="sol-action-btn sol-action-btn--primary" id="load-sample-btn" type="button">Or load a sample service</button>' +
-            '<p class="sol-sample-note">A complete example you can edit or clear.</p>' +
+          content.innerHTML = '<div class="paper-empty">' +
+            '<p class="paper-line">Enter the name of the deceased to begin.</p>' +
+            '<button class="btn btn--outlined" id="load-sample-btn" type="button">Or load a sample service</button>' +
+            '<p class="t-note">A complete example you can edit or clear.</p>' +
           '</div>';
           return;
         }
@@ -2156,7 +1417,7 @@
           `;
 
           if (section.components.length === 0) {
-            html += '<p style="color: var(--color-muted); font-style: italic;">No content added yet.</p>';
+            html += '<p class="sol-service-none">No content added yet.</p>';
           } else {
             section.components.forEach(component => {
               html += renderComponentPreview(component, name);
@@ -2193,7 +1454,7 @@
                   <div class="sol-service-reading-label">${escapeHtml(p.label || 'Reading')}</div>
                   <div class="sol-service-reading-citation">${escapeHtml(p.citation)}</div>
                   ${p.reader_name ? `<div class="sol-service-reading-reader">Reader: ${escapeHtml(p.reader_name)}</div>` : ''}
-                  ${p.full_text ? `<div class="sol-service-body" style="margin-top: 0.5rem;">${escapeHtml(p.full_text)}</div>` : ''}
+                  ${p.full_text ? `<div class="sol-service-body">${escapeHtml(p.full_text)}</div>` : ''}
                 </div>
               </div>
             `;
@@ -2203,9 +1464,9 @@
                 <div class="sol-service-music">
                   <span class="sol-service-music-kind">${escapeHtml(p.kind || 'Music')}</span>
                   <span class="sol-service-music-title">${escapeHtml(p.title)}</span>
-                  ${p.details ? `<span style="color: var(--color-muted);">(${escapeHtml(p.details)})</span>` : ''}
+                  ${p.details ? `<span class="sol-service-music-details">(${escapeHtml(p.details)})</span>` : ''}
                 </div>
-                ${p.performer ? `<div style="font-size: 0.875rem; color: var(--color-muted); margin-left: 1rem;">${escapeHtml(p.performer)}</div>` : ''}
+                ${p.performer ? `<div class="sol-service-performer">${escapeHtml(p.performer)}</div>` : ''}
               </div>
             `;
           case 'tribute_slot':
@@ -2213,8 +1474,8 @@
               <div class="sol-service-component">
                 <div class="sol-service-tribute">
                   <strong>${escapeHtml(p.speaker || 'Tribute')}</strong>
-                  ${p.prompt ? `<p style="margin: 0.25rem 0 0 0; font-size: 0.875rem;">${escapeHtml(p.prompt)}</p>` : ''}
-                  ${p.time_limit_minutes ? `<div style="font-size: 0.75rem; color: var(--color-muted);">(${escapeHtml(p.time_limit_minutes)} minutes)</div>` : ''}
+                  ${p.prompt ? `<p>${escapeHtml(p.prompt)}</p>` : ''}
+                  ${p.time_limit_minutes ? `<div class="sol-service-time">(${escapeHtml(p.time_limit_minutes)} minutes)</div>` : ''}
                 </div>
               </div>
             `;
@@ -2262,12 +1523,19 @@
       }
 
       function closeImportModal() {
-        elements.importModal.classList.remove('is-open');
-        elements.importBtn.focus();
+        elements.importModal.close();
       }
 
       function hasDraftContent() {
         return Boolean(state.meta.name_of_deceased) || state.sections.some(s => s.components.length > 0);
+      }
+
+      // Nothing typed, chosen or moved: the draft a first visit starts with
+      function isUntouched() {
+        const first = SERVICE_TYPES.memorial.sections;
+        return !hasDraftContent() && !Object.values(state.meta).some(Boolean) &&
+          state.service_type === 'memorial' && state.tradition_profile === 'anglican_default' &&
+          state.sections.length === first.length && state.sections.every((s, i) => s.section_id === first[i] && !s.label_override);
       }
 
       function confirmImport() {
@@ -2370,21 +1638,25 @@
         }
 
         state = buildSampleService();
+        // An open section would go on editing the draft just replaced
+        closeSectionEditor();
         saveState(state);
         populateForm();
         renderSectionsList();
         renderSectionsEditList();
         renderPreview();
 
-        // On mobile, switch to the preview tab so the sample is visible
+        // On mobile, switch to the preview tab so the sample is visible, from its top
         const previewTab = document.querySelector('.sol-mobile-tab[data-tab="preview"]');
-        if (previewTab && window.matchMedia('(max-width: 899px)').matches) {
+        if (previewTab && window.matchMedia('(max-width: 1023px)').matches) {
           activateMobileTab(previewTab);
+          previewTab.focus({ preventScroll: true });
+          previewTab.scrollIntoView();
         }
       }
 
       function resetService() {
-        if (confirm('Are you sure you want to start over? This will delete all current data.')) {
+        if (confirm('Start over? This clears the whole service and cannot be undone.')) {
           state = createEmptyService();
           initializeSections();
           saveState(state);
@@ -2393,6 +1665,9 @@
           renderSectionsEditList();
           renderPreview();
           setStep('basics');
+          // The button has gone with the draft; the form begins again at its first tab
+          activateMobileTab(elements.mobileTabs[0]);
+          elements.stepBtns[0].focus();
         }
       }
 
@@ -2626,8 +1901,10 @@
         applyUrlPrefill();
         registerAgentTools();
 
-        // Hide rubrics by default
-        elements.previewContent.classList.add('hide-rubrics');
+        // Rubrics are hidden until the box is ticked, and a reopened tab can bring the tick back
+        const showRubrics = () => elements.previewContent.classList.toggle('hide-rubrics', !elements.toggleRubrics.checked);
+        showRubrics();
+        window.addEventListener('pageshow', showRubrics);
       }
 
       // Start
@@ -2639,5 +1916,140 @@
 
     })();
   </script>
+  <!-- chrome:script -->
+  <script>
+    // Chrome: the Night and Day words, the menu sheet, the phone disclosures,
+    // the copy-email button and the masthead wordmark. Stamped by build-pages.js.
+    (function () {
+      const root = document.documentElement;
+
+      // Edition.
+      const choices = document.querySelectorAll('[data-edition-choice]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const apply = (edition) => {
+        root.dataset.edition = edition;
+        choices.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.editionChoice === edition)));
+        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        if (themeColor && ground) themeColor.setAttribute('content', ground);
+      };
+      apply(root.dataset.edition === 'day' ? 'day' : 'night');
+      choices.forEach((b) => b.addEventListener('click', () => {
+        apply(b.dataset.editionChoice);
+        try { localStorage.setItem('edition', b.dataset.editionChoice); } catch (err) { /* storage blocked */ }
+      }));
+
+      // Menu sheet: a native modal dialog. Escape, the close button and a tap on
+      // the scrim close it, and focus goes back to Menu. A link closes it too;
+      // when the link is to a section of this page, focus moves to that section
+      // once the sheet has closed, so the next Tab carries on from there.
+      const sheet = document.getElementById('menu');
+      const opener = document.querySelector('[data-menu-open]');
+      if (sheet && opener && typeof sheet.showModal === 'function') {
+        let target = null;
+        // After a tap no ring on Menu or its X (site.css); Safari would draw one.
+        addEventListener('pointerdown', () => root.setAttribute('data-tap', ''), true);
+        addEventListener('keydown', () => root.removeAttribute('data-tap'), true);
+        opener.addEventListener('click', () => { sheet.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+        sheet.addEventListener('close', () => {
+          opener.setAttribute('aria-expanded', 'false');
+          const to = target;
+          target = null;
+          if (to) {
+            // Focusable for this one visit, without a ring around the section.
+            if (!to.hasAttribute('tabindex')) {
+              to.setAttribute('tabindex', '-1');
+              to.setAttribute('data-sheet-target', '');
+              to.addEventListener('blur', () => { to.removeAttribute('tabindex'); to.removeAttribute('data-sheet-target'); }, { once: true });
+            }
+            to.focus({ preventScroll: true });
+            return;
+          }
+          if (document.activeElement === document.body || sheet.contains(document.activeElement)) opener.focus({ preventScroll: true });
+        });
+        // A tap on the sheet's own padding lands on the dialog too, so test the point.
+        sheet.addEventListener('click', (e) => {
+          const r = sheet.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          const link = e.target.closest('a');
+          if (link && !e.defaultPrevented && (link.getAttribute('href') || '').startsWith('#')) target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          if ((e.target === sheet && outside) || link || e.target.closest('[data-menu-close]')) sheet.close();
+        });
+      }
+
+      // Phones: each [data-fold] block closes into a list row. Its title gets a
+      // disclosure button; from 600px up the button is taken out again.
+      const phone = window.matchMedia('(max-width: 599px)');
+      const folds = [...document.querySelectorAll('[data-fold]')];
+      const setOpen = (block, open) => {
+        block.querySelector('.fold-btn').setAttribute('aria-expanded', String(open));
+        block.classList.toggle('is-closed', !open);
+        block.querySelector('[data-fold-body]').hidden = !open;
+      };
+      const fold = () => folds.forEach((block, i) => {
+        const title = block.querySelector('.fold-head h3');
+        const body = block.querySelector('[data-fold-body]');
+        if (!title || !body) return;
+        let button = title.querySelector('.fold-btn');
+        if (phone.matches && !button) {
+          if (!body.id) body.id = `fold-${i + 1}`;
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'fold-btn';
+          button.setAttribute('aria-controls', body.id);
+          button.append(...title.childNodes);
+          button.insertAdjacentHTML('beforeend', '<svg class="fold-chev" aria-hidden="true"><use href="#i-chev"/></svg>');
+          button.addEventListener('click', () => setOpen(block, button.getAttribute('aria-expanded') !== 'true'));
+          title.append(button);
+          setOpen(block, false);
+        } else if (!phone.matches && button) {
+          button.querySelector('.fold-chev').remove();
+          title.append(...button.childNodes);
+          button.remove();
+          block.classList.remove('is-closed');
+          body.hidden = false;
+        }
+      });
+      fold();
+      phone.addEventListener('change', fold);
+
+      // Copy email: the address sits base64-encoded in data-email, and the
+      // status line beside the button reports.
+      document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+        const label = copyButton.querySelector('[data-copy-label]');
+        const original = label.textContent;
+        const status = copyButton.parentElement.querySelector('.copy-status');
+        const say = (message) => { if (status) status.textContent = message; };
+        let reset = 0;
+        const copied = (email) => {
+          clearTimeout(reset);
+          label.textContent = 'Copied';
+          reset = setTimeout(() => { label.textContent = original; }, 2000);
+          say(`${email} is ready to paste.`);
+        };
+        copyButton.addEventListener('click', () => {
+          let email = '';
+          try { email = atob(copyButton.dataset.email || ''); } catch (err) { email = ''; }
+          if (!email) { say('Couldn\u2019t find the email address.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => copied(email), () => say(`Copy didn\u2019t work. The address is ${email}.`));
+            return;
+          }
+          say(`The address is ${email}.`);
+        });
+      });
+
+      // On a page with a cover, the masthead wordmark waits until the nameplate
+      // scrolls up to the masthead's issue line, 38px down, before one prints
+      // over the other.
+      const masthead = document.querySelector('.masthead');
+      const nameplate = document.querySelector('.nameplate');
+      if (masthead && nameplate && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
+        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      }
+    })();
+  </script>
+  <!-- /chrome:script -->
 </body>
 </html>

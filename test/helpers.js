@@ -27,4 +27,14 @@ function inlineScripts(html) {
   return blocks;
 }
 
-module.exports = { ROOT, htmlPages, readPage, inlineScripts };
+// Old addresses that redirect, and where each one goes. Ben stopped consulting
+// in December 2026, and links to these pages must still land. Each is a bare
+// stub: one heading, one link, no chrome, no scripts, no icon links (a browser
+// asks for favicon.ico by name). test/links.test.js holds what is in them.
+const MOVED = {
+  'consulting-rates.html': 'consulting.html',
+  'consulting-problems.html': 'consulting.html',
+  'consulting-perspective.html': 'where-im-from.html',
+};
+
+module.exports = { ROOT, htmlPages, readPage, inlineScripts, MOVED };

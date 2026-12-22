@@ -3,6 +3,17 @@
   "state": "CA",
   "defaultRegionKey": "ca_ecoregion_sierra-foothills",
   "defaultDisplayName": "Sierra Foothills",
+  "areas": {
+    "930": "ca_ecoregion_south-coast",
+    "931": "ca_ecoregion_south-coast",
+    "932": "ca_ecoregion_central-valley",
+    "933": "ca_ecoregion_central-valley",
+    "934": "ca_ecoregion_central-coast",
+    "936": "ca_ecoregion_central-valley",
+    "937": "ca_ecoregion_central-valley",
+    "938": "ca_ecoregion_central-valley",
+    "939": "ca_ecoregion_central-coast"
+  },
   "zips": {
     "93201": {
       "city": "Alpaugh",

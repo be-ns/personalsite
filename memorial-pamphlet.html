@@ -14,29 +14,40 @@
   <meta property="og:image" content="https://bensiverly.com/images/og-memorial-pamphlet.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A free tool by Ben Siverly: Memorial Pamphlet Creator. A simple, dignified pamphlet for a memorial service. Engraving of a lit candle in a stoneware holder, a marigold laid beside it.">
+  <meta property="og:image:alt" content="A free tool by Ben Siverly: Memorial Pamphlet Creator. A simple, dignified handout for a memorial service. Picture of a folded pamphlet standing open in the dark.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Memorial Pamphlet Creator · Ben Siverly">
   <meta name="twitter:description" content="Create a simple, dignified memorial pamphlet. Generate a printable PDF.">
   <meta name="twitter:image" content="https://bensiverly.com/images/og-memorial-pamphlet.png">
-  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Memorial Pamphlet Creator. A simple, dignified pamphlet for a memorial service. Engraving of a lit candle in a stoneware holder, a marigold laid beside it.">
+  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Memorial Pamphlet Creator. A simple, dignified handout for a memorial service. Picture of a folded pamphlet standing open in the dark.">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://bensiverly.com/memorial-pamphlet.html">
 
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png?v=2">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0047AB">
-  <style>
-    .skip-link { position: absolute; left: 8px; top: -56px; z-index: 1000; padding: 0.6rem 1rem; background: #0047AB; color: #fff; border-radius: 0 0 6px 6px; font: 600 0.95rem/1 system-ui, sans-serif; text-decoration: none; }
-    .skip-link:focus { top: 0; }
-    ::selection { background-color: #FFE227; color: #1A1A1A; }
-  </style>
+  <!-- chrome:head -->
+  <meta name="theme-color" content="#0D0908">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Apply a saved edition before first paint. Night is the default on every device.
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('edition');
+        if (saved === 'day' || saved === 'night') document.documentElement.dataset.edition = saved;
+      } catch (err) { /* storage blocked: stay on Night */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <!-- /chrome:head -->
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -65,1159 +76,382 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
   <style>
-    /* ==========================================================================
-       CSS Variables
-       ========================================================================== */
-    :root {
-      --color-bg: #FFFFFF;
-      --color-bg-warm: #FAF9F7;
-      --color-bg-alt: #F8F8F6;
-      --color-text: #1A1A1A;
-      --color-accent: #FFE227;
-      --color-accent-hover: #FFD800;
-      --color-cobalt: #0047AB;
-      --color-teal: #0D7377;
-      --color-muted: #666666;
-      --color-border: #E5E5E5;
-      --color-error: #DC2626;
-
-      --font-heading: 'Zilla Slab', Georgia, serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --space-xl: 4rem;
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-
-      --transition-fast: 150ms ease;
-      --transition-base: 250ms ease;
-    }
-
-    /* ==========================================================================
-       Base Styles
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--color-text);
-      background-color: var(--color-bg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ==========================================================================
-       Header
-       ========================================================================== */
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--color-border);
-      position: sticky;
-      top: 0;
-      background-color: var(--color-bg);
-      z-index: 100;
-    }
-
-    .site-brand {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--color-text);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-    }
-
-    .site-brand:hover {
-      color: var(--color-muted);
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .tool-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-    }
-
-    .reset-link {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-muted);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.25rem 0.5rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition-fast), background-color var(--transition-fast);
-    }
-
-    .reset-link:hover {
-      color: var(--color-text);
-      background-color: var(--color-bg-alt);
-    }
-
-    /* ==========================================================================
-       Main Container
-       ========================================================================== */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: var(--space-lg) var(--space-md);
-    }
-
-    /* ==========================================================================
-       Tool Container
-       ========================================================================== */
-    .tool {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    /* ==========================================================================
-       Section Headers
-       ========================================================================== */
-    .section-header {
-      margin-bottom: var(--space-md);
-    }
-
-    .section-title {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .section-subtitle {
-      font-size: 0.9375rem;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    .section-note {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      line-height: 1.5;
-      color: var(--color-muted);
-      margin: var(--space-sm) 0 0 0;
-    }
-
-    .example-cta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-top: var(--space-sm);
-    }
-
-    .example-cta-note {
-      font-size: 0.8125rem;
-      color: var(--color-muted);
-      max-width: 28rem;
-    }
-
-    /* ==========================================================================
-       Template Picker
-       ========================================================================== */
-    .template-picker {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--space-sm);
-    }
-
-    .template-card {
-      position: relative;
-      border: 2px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-      cursor: pointer;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-      background-color: var(--color-bg);
-    }
-
-    .template-card:hover {
-      border-color: var(--color-text);
-    }
-
-    .template-card.is-selected {
-      border-color: var(--color-text);
-      box-shadow: 0 0 0 2px var(--color-accent);
-    }
-
-    .template-card input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .template-preview {
-      display: flex;
-      gap: 2px;
-      margin-bottom: var(--space-sm);
-      aspect-ratio: 2/1;
-    }
-
-    .template-preview-panel {
-      flex: 1;
-      background-color: var(--color-bg-alt);
-      border: 1px solid var(--color-border);
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.5rem;
-      color: var(--color-muted);
-    }
-
-    .template-name {
-      font-weight: 600;
-      margin: 0 0 0.25rem 0;
-    }
-
-    .template-desc {
-      font-size: 0.8125rem;
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    /* ==========================================================================
-       Options Row
-       ========================================================================== */
-    .options-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-    }
-
-    .option-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .option-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-    }
-
-    .option-buttons {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .option-btn {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 0.5rem 0.875rem;
-      border: 1px solid var(--color-border);
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-    }
-
-    .option-btn:first-child {
-      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-    }
-
-    .option-btn:last-child {
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    }
-
-    .option-btn:not(:first-child) {
-      margin-left: -1px;
-    }
-
-    .option-btn:hover {
-      background-color: var(--color-bg-alt);
-    }
-
-    .option-btn.is-selected {
-      background-color: var(--color-text);
-      color: var(--color-bg);
-      border-color: var(--color-text);
-      z-index: 1;
-    }
-
-    /* ==========================================================================
-       Form Fields
-       ========================================================================== */
-    .form-grid {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .form-row {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    @media (min-width: 640px) {
-      .form-row--2col {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .form-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .form-label-required {
-      color: var(--color-error);
-    }
-
-    .form-input {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      padding: 0.75rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--color-text);
-      box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.1);
-    }
-
-    .form-input:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 2px;
-    }
-
-    .form-input::placeholder {
-      color: var(--color-muted);
-      opacity: 0.6;
-    }
-
-    .form-textarea {
-      min-height: 120px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .form-char-count {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--color-muted);
-      text-align: right;
-      margin-top: 0.25rem;
-    }
-
-    .form-char-count.is-warning {
-      color: #D97706;
-    }
-
-    .form-char-count.is-over {
-      color: var(--color-error);
-    }
-
-    /* ==========================================================================
-       Photo Upload
-       ========================================================================== */
-    .photo-uploads {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--space-md);
-    }
-
-    .photo-upload {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .photo-dropzone {
-      position: relative;
-      border: 2px dashed var(--color-border);
-      border-radius: var(--radius-md);
-      padding: var(--space-lg);
-      text-align: center;
-      cursor: pointer;
-      transition: border-color var(--transition-fast), background-color var(--transition-fast);
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-    }
-
-    .photo-dropzone:hover {
-      border-color: var(--color-text);
-      background-color: var(--color-bg-alt);
-    }
-
-    .photo-dropzone.is-dragging {
-      border-color: var(--color-cobalt);
-      background-color: rgba(0, 71, 171, 0.05);
-    }
-
-    .photo-dropzone.has-photo {
-      padding: 0;
-      border-style: solid;
-    }
-
-    .photo-dropzone input {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-    }
-
-    .photo-dropzone-icon {
-      font-size: 2rem;
-      color: var(--color-muted);
-    }
-
-    .photo-dropzone-text {
-      font-size: 0.875rem;
-      color: var(--color-muted);
-    }
-
-    .photo-dropzone-hint {
-      font-size: 0.75rem;
-      color: var(--color-muted);
-      opacity: 0.7;
-    }
-
-    .photo-preview {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: calc(var(--radius-md) - 2px);
-    }
-
-    .photo-remove {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      width: 28px;
-      height: 28px;
-      border: none;
-      border-radius: 50%;
-      background-color: rgba(0, 0, 0, 0.7);
-      color: white;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      transition: background-color var(--transition-fast);
-      z-index: 1;
-    }
-
-    .photo-remove:hover {
-      background-color: var(--color-error);
-    }
-
-    /* ==========================================================================
-       Preview Section
-       ========================================================================== */
-    .preview-section {
-      background-color: var(--color-bg-alt);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-    }
-
-    .preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: var(--space-md);
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .preview-title {
-      font-family: var(--font-heading);
-      font-size: 1.125rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .preview-actions {
-      display: flex;
-      gap: var(--space-xs);
-    }
-
-    /* ==========================================================================
-       Pamphlet Preview
-       ========================================================================== */
-    .pamphlet-preview {
-      background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-
-    .pamphlet-spread {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .pamphlet-spread + .pamphlet-spread {
-      border-top: 1px dashed var(--color-border);
-    }
-
-    .pamphlet-panel {
-      padding: var(--space-md);
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      border-right: 1px dashed var(--color-border);
-    }
-
-    .pamphlet-panel:last-child {
-      border-right: none;
-    }
-
-    .pamphlet-panel--cover {
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background-color: var(--color-bg-warm);
-    }
-
-    .pamphlet-panel--back {
-      align-items: center;
-      justify-content: flex-end;
-      text-align: center;
-      background-color: var(--color-bg-warm);
-    }
-
-    .panel-photo {
-      width: 100px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      margin-bottom: var(--space-sm);
-      border: 1px solid var(--color-border);
-    }
-
-    .panel-photo--secondary {
-      width: 80px;
-      height: 60px;
-      margin-bottom: var(--space-xs);
-    }
-
-    .panel-photo-placeholder {
-      width: 100px;
-      height: 120px;
-      background-color: var(--color-bg-alt);
-      border: 2px dashed var(--color-border);
-      border-radius: var(--radius-sm);
-      margin-bottom: var(--space-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-muted);
-      font-size: 0.75rem;
-    }
-
-    .panel-title {
-      font-family: var(--font-serif);
-      font-size: 0.875rem;
-      font-style: italic;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .panel-name {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin: 0 0 0.25rem 0;
-      line-height: 1.2;
-    }
-
-    .panel-dates {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-      letter-spacing: 0.05em;
-      margin: 0;
-    }
-
-    .panel-heading {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-muted);
-      margin: 0 0 var(--space-xs) 0;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .panel-text {
-      font-size: 0.8125rem;
-      line-height: 1.6;
-      color: var(--color-text);
-      margin: 0;
-      flex: 1;
-      white-space: pre-wrap;
-      overflow: hidden;
-    }
-
-    .panel-text--small {
-      font-size: 0.75rem;
-    }
-
-    .panel-closing {
-      font-family: var(--font-serif);
-      font-size: 0.9375rem;
-      font-style: italic;
-      color: var(--color-text);
-      margin: 0 0 var(--space-md) 0;
-    }
-
-    .panel-service-info {
-      font-size: 0.75rem;
-      color: var(--color-muted);
-      text-align: center;
-      margin: 0;
-    }
-
-    .panel-placeholder {
-      color: var(--color-muted);
-      font-style: italic;
-      opacity: 0.6;
-    }
-
-    /* Fold guides */
-    .fold-guide {
-      position: absolute;
-      background-color: var(--color-border);
-    }
-
-    .fold-guide--vertical {
-      width: 1px;
-      height: 100%;
-      left: 50%;
-      top: 0;
-    }
-
-    .fold-guide--label {
-      position: absolute;
-      top: -1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       Buttons
-       ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.875rem 1.5rem;
-      border: 2px solid var(--color-text);
-      background-color: transparent;
-      color: var(--color-text);
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-      text-decoration: none;
-    }
-
-    .btn:hover,
-    .btn:focus {
-      background-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .btn:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 2px;
-    }
-
-    .btn--primary {
-      background-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .btn--primary:hover,
-    .btn--primary:focus {
-      background-color: var(--color-accent);
-      border-color: var(--color-accent);
-      color: var(--color-text);
-    }
-
-    .btn--small {
-      padding: 0.5rem 0.875rem;
-      font-size: 0.75rem;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* ==========================================================================
-       Action Bar
-       ========================================================================== */
-    .action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: 1px solid var(--color-border);
-      flex-wrap: wrap;
-    }
-
-    .action-bar-left {
-      display: flex;
-      gap: var(--space-sm);
-    }
-
-    .action-bar-right {
-      display: flex;
-      gap: var(--space-sm);
-    }
-
-    /* ==========================================================================
-       Footer
-       ========================================================================== */
-    .site-footer {
-      padding: var(--space-sm) var(--space-md);
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
-
-    .privacy-note {
-      margin: 0;
-    }
-
-    /* ==========================================================================
-       Loading State
-       ========================================================================== */
-    .btn.is-loading {
-      pointer-events: none;
-    }
-
-    .btn.is-loading::after {
-      content: '';
-      width: 1em;
-      height: 1em;
-      border: 2px solid currentColor;
-      border-right-color: transparent;
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* ==========================================================================
-       Modern Template Overrides
-       ========================================================================== */
-    .pamphlet-preview.template-modern .pamphlet-panel--cover {
-      position: relative;
-      background-color: var(--color-text);
-      color: var(--color-bg);
-    }
-
-    .pamphlet-preview.template-modern .pamphlet-panel--cover .panel-title {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .pamphlet-preview.template-modern .pamphlet-panel--cover .panel-name {
-      font-size: 1.5rem;
-    }
-
-    .pamphlet-preview.template-modern .pamphlet-panel--cover .panel-dates {
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    .pamphlet-preview.template-modern .panel-photo {
-      width: 120px;
-      height: 140px;
-      border: 2px solid var(--color-bg);
-    }
-
-    .pamphlet-preview.template-modern .pamphlet-panel--back {
-      background-color: var(--color-bg);
-    }
-
-    /* ==========================================================================
-       Responsive Adjustments
-       ========================================================================== */
-    @media (max-width: 640px) {
-      main {
-        padding: var(--space-md) var(--space-sm);
-      }
-
-      .pamphlet-spread {
-        grid-template-columns: 1fr;
-      }
-
-      .pamphlet-panel {
-        border-right: none;
-        border-bottom: 1px dashed var(--color-border);
-        min-height: 200px;
-      }
-
-      .pamphlet-panel:last-child {
-        border-bottom: none;
-      }
-
-      .action-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .action-bar-left,
-      .action-bar-right {
-        justify-content: center;
-      }
-
-      .btn {
-        width: 100%;
-      }
-    }
-
-    /* ==========================================================================
-       Reduced Motion
-       ========================================================================== */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
-    /* ==========================================================================
-       Print Styles
-       ========================================================================== */
+    /* Memorial Pamphlet Creator: the form, and the sheet it makes. The tool
+       bar, opener, fields, drop boxes and buttons are in site.css; these
+       rules are this tool's own. The calmest page on the site: red stays in
+       the picture and on Generate PDF, so the underlines are quiet. */
+    .toolbar, .builder, .tool-note { --spot-large: var(--outline); }
+
+    /* ---------- Opener: short, so the form starts on the first screen ---------- */
+    .opener { padding-block: var(--space-5) var(--space-6); }
+    .opener-title:focus { outline: none; }
+    /* The leaflet's reflection goes out before the picture ends. */
+    .opener-art .pic { --fade-to: 16%; }
+    .opener-example { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-2); }
+    .opener-example .btn { margin-top: 0; }
+    .opener-example .t-note { flex: 1 1 18rem; max-width: 27em; }
+    @media (min-width: 840px) {
+      .opener { grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 22rem); column-gap: clamp(3rem, 8vw, 7rem); }
+      /* Beside the words the picture comes in close. */
+      .opener-art .pic { --fade-from: 9%; --fade-to: 34%; }
+      .opener-art img { scale: 1.3; transform-origin: 50% 60%; }
+    }
+
+    /* ---------- The builder ----------
+       The form, the sheet, then the two buttons. From 1024px the sheet stays
+       in view on the right and the buttons close the form on the left. The
+       document's own colors, the ones the PDF is drawn in, are the same in
+       both editions. */
+    .builder {
+      --doc-cover: #FAF9F7; --doc-inside: #FFFFFF; --doc-ink: #1A1A1A; --doc-quiet: #666666; --doc-rule: #E5E5E5; --doc-fold: #C8C8C8;
+      --doc-dark: #1A1A1A; --doc-on-dark: #FFFFFF; --doc-on-dark-quiet: #B4B4B4;
+      border-top: var(--rule-hairline) solid var(--rule);
+    }
+    .builder-form > :first-child { padding-top: 0; border-top: 0; }
+    .builder-form > :first-child .tool-h { display: flex; align-items: center; min-height: 2.25rem; margin-bottom: var(--space-3); }
+    @media (max-width: 1023px) { .builder { row-gap: 0; } .builder-paper { padding-block: var(--space-6); border-top: var(--rule-hairline) solid var(--rule); } }
+    @media (min-width: 1024px) {
+      .builder { grid-template-rows: auto 1fr; row-gap: 0; }
+      .builder .fields--2 { grid-template-columns: minmax(0, 1fr); }
+      .builder > .tool-nav { grid-area: 2 / 1; }
+      /* A long text scrolls inside the preview, under its heading and switch. The quarter rem is room for focus rings. */
+      .builder-paper { grid-area: 1 / 2 / span 2; margin: -0.25rem; padding: 0 0.25rem 0.25rem; }
+      .paper-head { position: sticky; top: 0; z-index: 1; padding-top: 0.25rem; background: var(--ground); }
+    }
+
+    /* The template: a radio button, its words and a drawing of its cover. */
+    .template-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--space-3); }
+    .template-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--space-1) var(--space-4); padding: var(--space-3); border: 1px solid var(--outline); cursor: pointer; }
+    .template-card:hover { border-color: var(--ink); }
+    .template-card.is-selected { border-color: var(--leaf-fill); box-shadow: inset 0 0 0 1px var(--leaf-fill); }
+    .template-card:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus); outline-offset: var(--focus-ring-offset); }
+    .template-card input { width: 1.125rem; height: 1.125rem; margin: -0.125rem 0 0; outline: none; }
+    .template-name { display: flex; align-items: center; gap: var(--space-2); padding-top: var(--space-1); }
+    .template-art { grid-row: span 2; width: 5rem; height: auto; outline: 1px solid var(--rule); fill: none; }
+    .template-art .stock { fill: var(--doc-cover); }
+    .template-art .stock--dark { fill: var(--doc-dark); }
+    .template-art .photo { fill: var(--doc-fold); }
+    .template-art path { stroke: var(--doc-ink); }
+    .template-art .quiet { stroke: var(--doc-quiet); }
+    .template-art .stock--dark ~ path { stroke: var(--doc-on-dark); }
+    .template-art .stock--dark ~ .quiet { stroke: var(--doc-on-dark-quiet); }
+    .control-label { font: 500 0.8125rem / 1.3 var(--font-label); color: var(--ink-quiet); }
+    .paper-size { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
+
+    /* Details and photos. */
+    .field textarea { field-sizing: content; max-height: 24rem; }
+    .field small.is-warning, .field small.is-over { color: var(--leaf); }
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--space-4); }
+    .photo { display: grid; grid-template-rows: auto 1fr; gap: var(--space-2); }
+    .drop { text-wrap: balance; }
+    .drop svg { width: 1.375rem; height: 1.375rem; }
+    /* The whole photo, with Remove in a margin of its own beside it. */
+    .drop.has-photo { justify-items: start; padding: var(--space-2) var(--touch-target) var(--space-2) var(--space-2); border-style: solid; }
+    .drop .photo-remove { position: absolute; top: 0; right: 0; z-index: 1; }
+    /* The box shows its ring for the keyboard, not after a click, and leaves Remove its own. */
+    .drop:not(:has(input:focus-visible)) { outline: none; }
+
+    /* ---------- The sheet ----------
+       Two panels with the fold between them, in the paper's own proportions,
+       each part about where the PDF puts it and the photos to scale. The type
+       is larger than to scale, so it can be read. Long text makes it taller. */
+    .paper-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-3); }
+    .paper-head .tool-h { margin-bottom: 0; }
+    .builder-paper { --edge: var(--rule); }
+    .pamphlet { padding: 0; border: 1px solid var(--edge); box-shadow: none; background: none; color: var(--doc-ink); }
+    .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); aspect-ratio: 792 / 612; }
+    .pamphlet[data-paper="a4"] .sheet { aspect-ratio: 842 / 595; }
+    .panel { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; padding: 9%; background: var(--doc-inside); overflow-wrap: anywhere; }
+    .panel + .panel { border-left: 1px dashed var(--doc-fold); }
+    .panel--cover, .panel--back { align-items: center; background: var(--doc-cover); text-align: center; text-wrap: balance; }
+    .panel--cover { padding-top: 20%; }
+    .panel--back { padding-block: 19%; }
+    .panel-title, .panel-closing { font: italic 400 clamp(0.9375rem, 5cqi, 1.1875rem) / 1.3 var(--font-display); }
+    .panel-title { color: var(--doc-quiet); }
+    .panel-photo, .panel-photo-placeholder { width: 37cqi; height: auto; aspect-ratio: 6 / 7; margin-block: 4.5cqi 3.5cqi; object-fit: cover; }
+    .panel-photo-placeholder { display: grid; place-items: center; border: 1px dashed var(--doc-fold); font: 400 0.75rem / 1 var(--font-label); color: var(--doc-quiet); }
+    .panel-photo--secondary { width: 31cqi; aspect-ratio: 5 / 4; margin-block: 0 8cqi; }
+    .panel-name { font: 560 clamp(1.125rem, 7cqi, 1.625rem) / 1.12 var(--font-display); letter-spacing: -0.01em; }
+    .panel-dates { margin-top: 0.5em; font: 400 clamp(0.75rem, 3.6cqi, 0.8125rem) / 1.4 var(--font-label); color: var(--doc-quiet); }
+    .panel-closing { margin-top: auto; }
+    .panel-service { margin-top: 1em; font: 400 0.75rem / 1.5 var(--font-label); color: var(--doc-quiet); }
+    .panel-service span { display: block; }
+    .panel-heading { padding-bottom: 0.75em; border-bottom: 1px solid var(--doc-rule); font: 600 0.75rem / 1.2 var(--font-label); text-transform: uppercase; color: var(--doc-quiet); }
+    .panel-text { margin-top: 0.75em; font: 400 clamp(0.8125rem, 3.9cqi, 0.875rem) / 1.45 var(--font-text); white-space: pre-wrap; text-wrap: pretty; }
+    .panel-placeholder { font-style: italic; color: var(--doc-quiet); }
+    .template-modern .panel--cover { background: var(--doc-dark); color: var(--doc-on-dark); }
+    .template-modern .panel--cover :is(.panel-title, .panel-dates, .panel-photo-placeholder) { color: var(--doc-on-dark-quiet); }
+    .template-modern .panel--cover :is(.panel-photo, .panel-photo-placeholder) { width: 43cqi; aspect-ratio: 7 / 8; }
+    .template-modern .panel-name { font-size: clamp(1.25rem, 8.2cqi, 1.875rem); font-weight: 700; }
+    .template-modern :is(.panel-title, .panel-name, .panel-closing, .panel-text) { font-family: var(--font-label); }
+    /* Phones: the cover, then the back; the obituary, then the order of service. */
+    @media screen and (max-width: 639px) {
+      .pamphlet .sheet { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; }
+      .panel + .panel { border-left: 0; }
+      .panel--cover { order: -1; }
+      .panel--cover, .panel:first-child:not(.panel--back) { border-bottom: 1px dashed var(--doc-fold); }
+    }
+
+    /* While the PDF is being made: still red, with a ring that turns. Gray would say it had given up. */
+    .btn.is-loading { background: var(--spot-fill); color: var(--on-spot-fill); cursor: progress; }
+    .btn.is-loading::before { content: ""; width: 1rem; height: 1rem; border: 2px solid; border-right-color: transparent; border-radius: 50%; }
+    @media (prefers-reduced-motion: no-preference) { .btn.is-loading::before { animation: turn 0.8s linear infinite; } }
+    @keyframes turn { to { rotate: 1turn; } }
+    .tool-note p + p { margin-top: var(--space-2); }
+
+    @media (forced-colors: active) {
+      .template-card.is-selected { border: 2px solid Highlight; padding: calc(var(--space-3) - 1px); }
+      .template-art { outline-color: CanvasText; }
+    }
+
+    /* Print: both sides of the sheet, one to a page, whichever one is showing. */
+    /* A folded pamphlet is a sheet on its side */
+    @page { size: landscape; }
     @media print {
-      .site-header,
-      .site-footer,
-      .action-bar,
-      .preview-actions,
-      .section-header,
-      .template-picker,
-      .options-row,
-      .form-grid,
-      .photo-uploads {
-        display: none !important;
-      }
-
-      main {
-        max-width: none;
-        padding: 0;
-      }
-
-      .preview-section {
-        border: none;
-        padding: 0;
-        background: none;
-      }
-
-      .pamphlet-preview {
-        border: none;
-      }
-
-      /* Print both spreads, one per page, whichever one is showing on screen */
-      .pamphlet-spread {
-        display: grid !important;
-      }
-
-      #spread-front {
-        break-after: page;
-      }
+      .opener, .builder-form, .paper-head { display: none; }
+      .bench .wrap { width: auto; }
+      .builder { display: block; padding: 0; border: 0; }
+      .builder-paper { position: static; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; }
+      .pamphlet { border: 0; }
+      /* What the preview says in an empty place is not for paper; the PDF leaves it blank too */
+      .panel-photo-placeholder, .panel-placeholder { visibility: hidden; }
+      .builder:has(#datesLine:placeholder-shown) .panel-dates { visibility: hidden; }
+      .pamphlet .sheet { display: grid !important; aspect-ratio: auto !important; min-height: 7in; }
+      #spread-front { break-after: page; }
+      /* About the PDF's size, so a long obituary stays on the second sheet */
+      .panel-text { font-size: 0.8125rem; }
+      .template-modern .panel--cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="site-brand" aria-label="Return to home">BS.</a>
-    <div class="header-meta">
-      <span class="tool-label">Memorial Pamphlet</span>
-      <button class="reset-link" id="header-reset" type="button">Start over</button>
+  <!-- chrome:top {"dept":"tools"} -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 22 22"><path d="M3 7h16M3 11h16M3 15h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 22 22"><path d="M6 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="index.html"><span class="visually-hidden">Ben Siverly</span><b aria-hidden="true">Ben Siverly</b><span class="t-folio">Winter 2026<span class="folio-issue">, issue 02</span></span></a>
+      <nav class="masthead-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#tools" aria-current="true">Tools</a></li>
+          <li><a href="writings.html">Writing</a></li>
+          <li><a href="index.html#back-issues">Back issues</a></li>
+          <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li>
+          <li><a href="#email">Email</a></li>
+        </ul>
+      </nav>
+      <div class="masthead-actions">
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+        <button class="btn menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+      </div>
     </div>
   </header>
-
-  <a class="skip-link" href="#main">Skip to content</a>
-<main id="main">
-    <div class="tool" id="tool">
-      <!-- Template Selection -->
-      <section>
-        <div class="section-header">
-          <h1 class="section-title">Create a Memorial Pamphlet</h1>
-          <p class="section-subtitle">Choose a template, add the details, and generate a printable PDF to hand out at a service or memorial.</p>
-          <div class="example-cta">
-            <button type="button" class="btn btn--small" id="btn-example">See an example</button>
-            <span class="example-cta-note">Fills the form with sample content so you can see the finished pamphlet. Replace it with your own details.</span>
-          </div>
-          <p class="section-note">Everything you type stays on your device. Nothing is uploaded or saved.</p>
-          <p class="section-note">Gathering wishes from someone who prefers paper? Print the <a href="memorial-preferences.html">Memorial Preferences Worksheet</a> (a one-page form to fill out by hand).</p>
+  <dialog class="menu-sheet" id="menu" aria-label="Menu">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="t-folio">Winter 2026, issue 02</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="sheet-list">
+        <li><a href="housing-as-an-api-call.html"><span class="name">Cover story</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#tools" aria-current="true"><span class="name">Tools</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="writings.html"><span class="name">Writing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#back-issues"><span class="name">Back issues</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener"><span class="name">LinkedIn</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#email"><span class="name">Email</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <div class="sheet-edition">
+        <span class="t-folio" aria-hidden="true">Edition</span>
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+  <!-- /chrome:top -->
 
-        <div class="template-picker" id="template-picker">
-          <label class="template-card is-selected">
-            <input type="radio" name="template" value="classic" checked>
-            <div class="template-preview">
-              <div class="template-preview-panel">Cover</div>
-              <div class="template-preview-panel">Inside</div>
-            </div>
-            <h3 class="template-name">Classic</h3>
-            <p class="template-desc">A centered, traditional layout with a serif title.</p>
-          </label>
+  <main id="main" class="bench">
+    <div class="wrap">
+      <div class="rh toolbar t-folio">
+        <span class="rh-title"><a href="index.html#tools">Tools</a><span aria-hidden="true"> / </span><span class="tool-label">Memorial Pamphlet Creator</span></span>
+        <button class="btn btn--text toolbar-reset" id="header-reset" type="button">Start over</button>
+      </div>
 
-          <label class="template-card">
-            <input type="radio" name="template" value="modern">
-            <div class="template-preview">
-              <div class="template-preview-panel" style="background: #1A1A1A; color: #fff;">Cover</div>
-              <div class="template-preview-panel">Inside</div>
-            </div>
-            <h3 class="template-name">Modern</h3>
-            <p class="template-desc">A plainer layout with a dark cover and bolder name.</p>
-          </label>
-        </div>
-      </section>
-
-      <!-- Options -->
-      <section>
-        <div class="options-row">
-          <div class="option-group">
-            <span class="option-label">Paper Size</span>
-            <div class="option-buttons" id="paper-size">
-              <button type="button" class="option-btn is-selected" data-value="letter">Letter</button>
-              <button type="button" class="option-btn" data-value="a4">A4</button>
-            </div>
+      <section class="opener" aria-labelledby="pamphlet-title">
+        <div class="opener-copy">
+          <h1 class="opener-title" id="pamphlet-title" tabindex="-1">Create a memorial pamphlet</h1>
+          <p class="t-deck">Choose a template, add the details, and generate a printable PDF to hand out at a service or memorial.</p>
+          <div class="opener-example">
+            <button type="button" class="btn btn--outlined" id="btn-example">See an example</button>
+            <p class="t-note">Fills the form with sample content so you can see the finished pamphlet. Replace it with your own details.</p>
           </div>
         </div>
+        <div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/leaflet-480.avif 480w, images/winter-2026/leaflet-960.avif 960w" sizes="(min-width: 840px) 29rem, 100vw"><img src="images/winter-2026/leaflet.jpg" width="960" height="960" alt=""></picture></div>
       </section>
 
-      <!-- Form Fields -->
-      <section>
-        <div class="section-header">
-          <h2 class="section-title">Details</h2>
-        </div>
-
-        <div class="form-grid" id="form-fields">
-          <div class="form-row form-row--2col">
-            <div class="form-field">
-              <label class="form-label" for="fullName">
-                Full Name <span class="form-label-required">*</span>
+      <div class="builder">
+        <div class="builder-form">
+          <section class="tool-section">
+            <h2 class="tool-h" id="template-title">Template</h2>
+            <div class="template-picker" id="template-picker" role="radiogroup" aria-labelledby="template-title">
+              <label class="template-card is-selected">
+                <svg class="template-art" viewBox="0 0 396 612" aria-hidden="true"><rect class="stock" width="396" height="612"/><rect class="photo" x="138" y="116" width="120" height="140"/><path class="quiet" stroke-width="9" d="M146 90h104"/><path stroke-width="15" d="M94 286h208"/><path class="quiet" stroke-width="8" d="M134 316h128"/></svg>
+                <span class="template-name t-title"><input type="radio" name="template" value="classic" checked>Classic</span>
+                <span class="t-note">A centered, traditional layout with a serif title.</span>
               </label>
-              <input type="text" class="form-input" id="fullName" placeholder="John Robert Smith" maxlength="80" required>
+              <label class="template-card">
+                <svg class="template-art" viewBox="0 0 396 612" aria-hidden="true"><rect class="stock--dark" width="396" height="612"/><rect class="photo" x="128" y="116" width="140" height="160"/><path class="quiet" stroke-width="9" d="M146 90h104"/><path stroke-width="24" d="M62 310h272"/><path class="quiet" stroke-width="8" d="M134 346h128"/></svg>
+                <span class="template-name t-title"><input type="radio" name="template" value="modern">Modern</span>
+                <span class="t-note">A plainer layout with a dark cover and bolder name.</span>
+              </label>
             </div>
-            <div class="form-field">
-              <label class="form-label" for="datesLine">Dates</label>
-              <input type="text" class="form-input" id="datesLine" placeholder="January 15, 1954 - December 20, 2026" maxlength="80">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="serviceTitle">Cover Title</label>
-            <input type="text" class="form-input" id="serviceTitle" placeholder="In Loving Memory" value="In Loving Memory" maxlength="80">
-          </div>
-
-          <div class="form-row form-row--2col">
-            <div class="form-field">
-              <label class="form-label" for="serviceDateTime">Service Date & Time</label>
-              <input type="text" class="form-input" id="serviceDateTime" placeholder="Saturday, January 25, 2026 at 2:00 PM" maxlength="100">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="serviceLocation">Service Location</label>
-              <input type="text" class="form-input" id="serviceLocation" placeholder="St. Mary's Chapel, 123 Main Street" maxlength="200">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="shortObituary">Obituary</label>
-            <textarea class="form-input form-textarea" id="shortObituary" placeholder="Write a brief obituary or life summary..." maxlength="1800"></textarea>
-            <div class="form-char-count" id="shortObituary-count">0 / 1,800</div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="orderOfService">Order of Service</label>
-            <textarea class="form-input form-textarea" id="orderOfService" placeholder="Opening Prayer&#10;Scripture Reading&#10;Eulogy&#10;Musical Selection&#10;Closing Prayer" maxlength="2000"></textarea>
-            <div class="form-char-count" id="orderOfService-count">0 / 2,000</div>
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="closingLine">Closing Line</label>
-            <input type="text" class="form-input" id="closingLine" placeholder="Forever in our hearts." maxlength="240">
-          </div>
-        </div>
-      </section>
-
-      <!-- Photo Uploads -->
-      <section>
-        <div class="section-header">
-          <h2 class="section-title">Photos</h2>
-          <p class="section-subtitle">Add up to 2 photos. They stay in your browser and are not uploaded anywhere.</p>
-        </div>
-
-        <div class="photo-uploads">
-          <div class="photo-upload">
-            <label class="form-label" for="photo-primary">Primary Photo (Cover)</label>
-            <div class="photo-dropzone" id="photo-primary-dropzone">
-              <input type="file" id="photo-primary" accept="image/jpeg,image/png,image/webp" aria-label="Upload primary photo">
-              <span class="photo-dropzone-icon">+</span>
-              <span class="photo-dropzone-text">Click or drag to upload</span>
-              <span class="photo-dropzone-hint">JPG, PNG, or WebP</span>
-            </div>
-          </div>
-
-          <div class="photo-upload">
-            <label class="form-label" for="photo-secondary">Secondary Photo (Optional)</label>
-            <div class="photo-dropzone" id="photo-secondary-dropzone">
-              <input type="file" id="photo-secondary" accept="image/jpeg,image/png,image/webp" aria-label="Upload secondary photo">
-              <span class="photo-dropzone-icon">+</span>
-              <span class="photo-dropzone-text">Click or drag to upload</span>
-              <span class="photo-dropzone-hint">JPG, PNG, or WebP</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Preview -->
-      <section class="preview-section">
-        <div class="preview-header">
-          <h2 class="preview-title">Preview</h2>
-          <div class="preview-actions">
-            <button type="button" class="btn btn--small" id="toggle-spread">Show Back</button>
-          </div>
-        </div>
-
-        <div class="pamphlet-preview template-classic" id="pamphlet-preview">
-          <!-- Front Spread (Outside when folded) -->
-          <div class="pamphlet-spread" id="spread-front">
-            <!-- Back Cover (left side when unfolded) -->
-            <div class="pamphlet-panel pamphlet-panel--back">
-              <div id="preview-photo-secondary"></div>
-              <p class="panel-closing" id="preview-closing">Forever in our hearts.</p>
-              <p class="panel-service-info">
-                <span id="preview-service-datetime"></span><br>
-                <span id="preview-service-location"></span>
-              </p>
-            </div>
-
-            <!-- Front Cover (right side when unfolded) -->
-            <div class="pamphlet-panel pamphlet-panel--cover">
-              <p class="panel-title" id="preview-service-title">In Loving Memory</p>
-              <div id="preview-photo-primary">
-                <div class="panel-photo-placeholder">Photo</div>
+            <div class="paper-size">
+              <span class="control-label" id="paper-size-label">Paper size</span>
+              <div class="segmented" id="paper-size" role="group" aria-labelledby="paper-size-label">
+                <button type="button" class="option-btn" data-value="letter" aria-pressed="true"><span class="pip" aria-hidden="true"></span>Letter</button>
+                <button type="button" class="option-btn" data-value="a4" aria-pressed="false"><span class="pip" aria-hidden="true"></span>A4</button>
               </div>
-              <h2 class="panel-name" id="preview-name">Full Name</h2>
-              <p class="panel-dates" id="preview-dates">Dates</p>
+            </div>
+          </section>
+
+          <section class="tool-section">
+            <h2 class="tool-h">Details</h2>
+            <p class="t-note">Everything you type stays on your device. Nothing is uploaded or saved.</p>
+            <div class="fields fields--2">
+              <div class="field">
+                <div class="field-box"><label for="fullName">Full name *</label><input type="text" id="fullName" placeholder="John Robert Smith" maxlength="80" required></div>
+              </div>
+              <div class="field">
+                <div class="field-box"><label for="datesLine">Dates</label><input type="text" id="datesLine" placeholder="March 3, 1942 - May 18, 2026" maxlength="80"></div>
+              </div>
+              <div class="field is-wide">
+                <div class="field-box"><label for="serviceTitle">Cover title</label><input type="text" id="serviceTitle" placeholder="In Loving Memory" value="In Loving Memory" maxlength="80"></div>
+              </div>
+              <div class="field">
+                <div class="field-box"><label for="serviceDateTime">Service date &amp; time</label><input type="text" id="serviceDateTime" placeholder="Saturday, May 30, 2026 at 11:00 AM" maxlength="100"></div>
+              </div>
+              <div class="field">
+                <div class="field-box"><label for="serviceLocation">Service location</label><input type="text" id="serviceLocation" placeholder="St. Mary's Chapel, 123 Main Street" maxlength="200"></div>
+              </div>
+              <div class="field is-wide">
+                <div class="field-box"><label for="shortObituary">Obituary</label><textarea id="shortObituary" placeholder="Write a brief obituary or life summary..." maxlength="1800" aria-describedby="shortObituary-count"></textarea></div>
+                <div class="field-foot"><small id="shortObituary-count">0 / 1,800</small></div>
+              </div>
+              <div class="field is-wide">
+                <div class="field-box"><label for="orderOfService">Order of service</label><textarea id="orderOfService" placeholder="Opening Prayer&#10;Scripture Reading&#10;Eulogy&#10;Musical Selection&#10;Closing Prayer" maxlength="2000" aria-describedby="orderOfService-count"></textarea></div>
+                <div class="field-foot"><small id="orderOfService-count">0 / 2,000</small></div>
+              </div>
+              <div class="field is-wide">
+                <div class="field-box"><label for="closingLine">Closing line</label><input type="text" id="closingLine" placeholder="Forever in our hearts." maxlength="240"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tool-section">
+            <h2 class="tool-h">Photos</h2>
+            <p class="t-note">Add up to 2 photos. They stay in your browser and are not uploaded anywhere.</p>
+            <div class="photos">
+              <div class="photo">
+                <label class="control-label" for="photo-primary">Primary photo (cover)</label>
+                <div class="drop" id="photo-primary-dropzone">
+                  <input type="file" id="photo-primary" accept="image/jpeg,image/png,image/webp" aria-label="Choose the primary photo">
+                  <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span>Choose a photo, or drag one here</span>
+                  <span class="t-folio">JPG, PNG, or WebP</span>
+                </div>
+              </div>
+              <div class="photo">
+                <label class="control-label" for="photo-secondary">Secondary photo (optional)</label>
+                <div class="drop" id="photo-secondary-dropzone">
+                  <input type="file" id="photo-secondary" accept="image/jpeg,image/png,image/webp" aria-label="Choose the secondary photo">
+                  <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span>Choose a photo, or drag one here</span>
+                  <span class="t-folio">JPG, PNG, or WebP</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="builder-paper" aria-labelledby="preview-title">
+          <div class="paper-head">
+            <h2 class="tool-h" id="preview-title" tabindex="-1">Preview</h2>
+            <button type="button" class="btn btn--outlined btn--sm" id="toggle-spread">Show back</button>
+          </div>
+          <div class="proof pamphlet template-classic" id="pamphlet-preview" data-edition="day" data-paper="letter">
+            <!-- The outside of the sheet: the back cover on the left, the front cover on the right -->
+            <div class="sheet" id="spread-front">
+              <div class="panel panel--back">
+                <div id="preview-photo-secondary"></div>
+                <p class="panel-closing" id="preview-closing">Forever in our hearts.</p>
+                <p class="panel-service"><span id="preview-service-datetime"></span><span id="preview-service-location"></span></p>
+              </div>
+              <div class="panel panel--cover">
+                <p class="panel-title" id="preview-service-title">In Loving Memory</p>
+                <div id="preview-photo-primary"><div class="panel-photo-placeholder">Photo</div></div>
+                <h3 class="panel-name" id="preview-name">Full Name</h3>
+                <p class="panel-dates" id="preview-dates">Dates</p>
+              </div>
+            </div>
+            <!-- The inside -->
+            <div class="sheet" id="spread-back" style="display: none;">
+              <div class="panel">
+                <h3 class="panel-heading">Obituary</h3>
+                <p class="panel-text" id="preview-obituary"><span class="panel-placeholder">Obituary text will appear here...</span></p>
+              </div>
+              <div class="panel">
+                <h3 class="panel-heading">Order of Service</h3>
+                <p class="panel-text" id="preview-order"><span class="panel-placeholder">Order of service will appear here...</span></p>
+              </div>
             </div>
           </div>
+        </section>
 
-          <!-- Back Spread (Inside when folded) -->
-          <div class="pamphlet-spread" id="spread-back" style="display: none;">
-            <!-- Inside Left -->
-            <div class="pamphlet-panel">
-              <h3 class="panel-heading">Obituary</h3>
-              <p class="panel-text" id="preview-obituary"><span class="panel-placeholder">Obituary text will appear here...</span></p>
-            </div>
+        <div class="tool-nav">
+          <button type="button" class="btn btn--text" id="btn-reset">Start over</button>
+          <button type="button" class="btn btn--spot" id="btn-generate">Generate PDF</button>
+        </div>
+      </div>
 
-            <!-- Inside Right -->
-            <div class="pamphlet-panel">
-              <h3 class="panel-heading">Order of Service</h3>
-              <p class="panel-text panel-text--small" id="preview-order"><span class="panel-placeholder">Order of service will appear here...</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Actions -->
-      <div class="action-bar">
-        <div class="action-bar-left">
-          <button type="button" class="btn" id="btn-reset">Reset Form</button>
-        </div>
-        <div class="action-bar-right">
-          <button type="button" class="btn btn--primary" id="btn-generate">Generate PDF</button>
-        </div>
+      <div class="tool-note t-note">
+        <p>Nothing is saved. All data stays in your browser. PDF is generated on your device.</p>
+        <p>Gathering wishes from someone who prefers paper? Print the <a href="memorial-preferences.html">Memorial Preferences Worksheet</a> (a one-page form to fill out by hand).</p>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <p class="privacy-note">Nothing is saved. All data stays in your browser. PDF is generated on your device.</p>
+  <!-- chrome:colophon -->
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <h2>Ben Siverly</h2>
+        <p class="t-small t-quiet">Winter 2026, issue 02. Set in Newsreader and Instrument Sans.</p>
+      </div>
+      <div class="write" id="email">
+        <span class="t-folio">Write to me</span>
+        <button class="btn btn--outlined btn--sm" type="button" data-email="YmVuamFtaW5zaXZlcmx5QGdtYWlsLmNvbQ==" data-copy-email><span data-copy-label>Copy my email</span></button>
+        <a class="nojs-only btn btn--outlined btn--sm" href="https://www.linkedin.com/in/be-ns/" rel="noopener">Message me on LinkedIn</a>
+        <span class="copy-status t-note" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div><span class="t-folio">Elsewhere</span><ul class="t-small"><li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/be-ns" rel="noopener">GitHub</a></li><li><a href="resume.html">Résumé</a></li><li><a href="llms.txt">For agents: llms.txt</a></li></ul></div>
+      <div><span class="t-folio">In every issue</span><ul class="t-small"><li><a href="index.html#tools" aria-current="true">Tools</a></li><li><a href="writings.html">Writing</a></li><li><a href="index.html#back-issues">Back issues</a></li><li><a href="kit.html">How this issue is made</a></li></ul></div>
+    </div>
   </footer>
+  <!-- /chrome:colophon -->
 
-  <!-- jsPDF Library (loaded on demand) -->
   <script>
     (function() {
       // State
@@ -1260,6 +494,8 @@
 
       // Initialize
       function init() {
+        // A browser may bring back the radio button of an earlier visit; the state starts on Classic
+        selectTemplate(state.template);
         attachTemplateListeners();
         attachPaperSizeListeners();
         attachFormListeners();
@@ -1269,6 +505,11 @@
         updatePreview();
         applyUrlPrefill();
         registerAgentTools();
+        // Back, or a tab the browser reopens, puts the words and the template back after this script has run
+        window.addEventListener('pageshow', function() {
+          selectTemplate(document.querySelector('input[name="template"]:checked').value);
+          applyFieldValues({});
+        });
       }
 
       const FIELD_DEFAULTS = { serviceTitle: 'In Loving Memory' };
@@ -1330,9 +571,10 @@
 
       function selectPaperSize(value) {
         paperButtons.forEach(function(b) {
-          b.classList.toggle('is-selected', b.dataset.value === value);
+          b.setAttribute('aria-pressed', String(b.dataset.value === value));
         });
         state.paperSize = value;
+        previewEl.dataset.paper = value;
       }
 
       // Set form fields by id, trimmed to each field's length limit, then refresh
@@ -1519,16 +761,16 @@
         // Drag and drop
         dropzone.addEventListener('dragover', function(e) {
           e.preventDefault();
-          dropzone.classList.add('is-dragging');
+          dropzone.classList.add('is-over');
         });
 
         dropzone.addEventListener('dragleave', function() {
-          dropzone.classList.remove('is-dragging');
+          dropzone.classList.remove('is-over');
         });
 
         dropzone.addEventListener('drop', function(e) {
           e.preventDefault();
-          dropzone.classList.remove('is-dragging');
+          dropzone.classList.remove('is-over');
           if (e.dataTransfer.files && e.dataTransfer.files[0]) {
             handlePhotoFile(e.dataTransfer.files[0], type);
           }
@@ -1617,12 +859,15 @@
 
         if (!dropzone) return;
 
+        // The box is rebuilt either way; whoever was working in it stays in it
+        const hadFocus = dropzone.contains(document.activeElement);
+
         if (photoData) {
           dropzone.classList.add('has-photo');
           dropzone.innerHTML =
-            '<input type="file" id="photo-' + type + '" accept="image/jpeg,image/png,image/webp" aria-label="Upload ' + type + ' photo">' +
-            '<img src="' + photoData + '" alt="' + type + ' photo" class="photo-preview">' +
-            '<button type="button" class="photo-remove" data-type="' + type + '" aria-label="Remove photo">&times;</button>';
+            '<input type="file" id="photo-' + type + '" accept="image/jpeg,image/png,image/webp" aria-label="Choose the ' + type + ' photo">' +
+            '<img src="' + photoData + '" alt="' + type + ' photo">' +
+            '<button type="button" class="icon-btn photo-remove" aria-label="Remove ' + type + ' photo"><svg aria-hidden="true"><use href="#i-close"/></svg></button>';
 
           const removeBtn = dropzone.querySelector('.photo-remove');
           removeBtn.addEventListener('click', function(e) {
@@ -1632,15 +877,16 @@
         } else {
           dropzone.classList.remove('has-photo');
           dropzone.innerHTML =
-            '<input type="file" id="photo-' + type + '" accept="image/jpeg,image/png,image/webp" aria-label="Upload ' + type + ' photo">' +
-            '<span class="photo-dropzone-icon">+</span>' +
-            '<span class="photo-dropzone-text">Click or drag to upload</span>' +
-            '<span class="photo-dropzone-hint">JPG, PNG, or WebP</span>';
+            '<input type="file" id="photo-' + type + '" accept="image/jpeg,image/png,image/webp" aria-label="Choose the ' + type + ' photo">' +
+            '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>' +
+            '<span>Choose a photo, or drag one here</span>' +
+            '<span class="t-folio">JPG, PNG, or WebP</span>';
         }
 
         // innerHTML replaced the input either way; reattach its listener
         const newInput = dropzone.querySelector('input');
         newInput.addEventListener('change', onPhotoInputChange(type));
+        if (hadFocus) newInput.focus({ preventScroll: true });
       }
 
       function removePhoto(type) {
@@ -1703,6 +949,9 @@
         } else {
           photoSecondaryEl.innerHTML = '';
         }
+
+        // Start over waits until there is something to start over
+        headerReset.classList.toggle('is-visible', hasWork());
       }
 
       function escapeHtml(text) {
@@ -1719,11 +968,11 @@
           if (state.showBackSpread) {
             spreadFront.style.display = 'none';
             spreadBack.style.display = 'grid';
-            toggleSpreadBtn.textContent = 'Show Front';
+            toggleSpreadBtn.textContent = 'Show front';
           } else {
             spreadFront.style.display = 'grid';
             spreadBack.style.display = 'none';
-            toggleSpreadBtn.textContent = 'Show Back';
+            toggleSpreadBtn.textContent = 'Show back';
           }
         });
 
@@ -1773,15 +1022,17 @@
         Object.keys(CHAR_LIMITS).forEach(updateCharCount);
         updatePreview();
 
-        const preview = document.getElementById('pamphlet-preview');
-        if (preview) {
-          preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelector('.builder-paper').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+        // The keyboard goes along, or the next Tab would scroll straight back
+        document.getElementById('preview-title').focus({ preventScroll: true });
       }
 
-      function confirmReset() {
-        if (confirm('Reset all fields? This cannot be undone.')) {
+      function confirmReset(e) {
+        if (confirm('Start over? This clears every field and cannot be undone.')) {
           resetForm();
+          // Start over has just left the bar, so its focus goes to the title
+          if (e.currentTarget === headerReset) document.getElementById('pamphlet-title').focus({ preventScroll: true });
         }
       }
 
@@ -1808,7 +1059,28 @@
         updatePreview();
       }
 
+      // The button is off while the PDF is made. Turning it off drops the
+      // keyboard's place, so that is put back after.
+      let onButton = false;
+      function setWorking(working) {
+        if (working) onButton = document.activeElement === generateBtn;
+        generateBtn.classList.toggle('is-loading', working);
+        generateBtn.disabled = working;
+        if (!working && onButton && document.activeElement === document.body) generateBtn.focus({ preventScroll: true });
+      }
+
       // PDF Generation
+      // The PDF's own typefaces hold Western European letters and draw a wrong one for any other.
+      // Spaces, hyphens and accents that were pasted in another form go in as the plain one.
+      const NOT_IN_PDF = /[^\t\n\r -~\u00a0-\u00ff\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013\u2014\u2018-\u201a\u201c-\u201e\u2020-\u2022\u2026\u2030\u2039\u203a\u20ac\u2122]/gu;
+
+      function textForPdf(fieldId) {
+        return document.getElementById(fieldId).value.trim().normalize('NFC')
+          .replace(/[\u2000-\u200a\u202f\u205f]/g, ' ')
+          .replace(/[\u2010\u2011\u2212]/g, '-')
+          .replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, '');
+      }
+
       function generatePDF() {
         const fullName = document.getElementById('fullName').value.trim();
 
@@ -1818,8 +1090,15 @@
           return;
         }
 
-        generateBtn.classList.add('is-loading');
-        generateBtn.disabled = true;
+        const wrong = fields.map(textForPdf).join('').match(NOT_IN_PDF);
+        if (wrong) {
+          alert('The PDF can\'t print these: ' + Array.from(new Set(wrong)).slice(0, 12).join(' ') +
+            '\n\nYour browser\'s own Print can, so that opens next. Choose landscape.');
+          window.print();
+          return;
+        }
+
+        setWorking(true);
 
         // Load jsPDF if not already loaded
         if (typeof window.jspdf === 'undefined') {
@@ -1830,8 +1109,7 @@
           };
           script.onerror = function() {
             alert('Failed to load PDF library. Please try again.');
-            generateBtn.classList.remove('is-loading');
-            generateBtn.disabled = false;
+            setWorking(false);
           };
           document.head.appendChild(script);
         } else {
@@ -1858,17 +1136,18 @@
           const contentWidth = panelWidth - (margin * 2);
 
           // Get form values
-          const fullName = document.getElementById('fullName').value.trim() || 'Name';
-          const datesLine = document.getElementById('datesLine').value.trim();
-          const serviceTitle = document.getElementById('serviceTitle').value.trim() || 'In Loving Memory';
-          const serviceDateTime = document.getElementById('serviceDateTime').value.trim();
-          const serviceLocation = document.getElementById('serviceLocation').value.trim();
-          const shortObituary = document.getElementById('shortObituary').value.trim();
-          const orderOfService = document.getElementById('orderOfService').value.trim();
-          const closingLine = document.getElementById('closingLine').value.trim() || 'Forever in our hearts.';
+          const fullName = textForPdf('fullName') || 'Name';
+          const datesLine = textForPdf('datesLine');
+          const serviceTitle = textForPdf('serviceTitle') || 'In Loving Memory';
+          const serviceDateTime = textForPdf('serviceDateTime');
+          const serviceLocation = textForPdf('serviceLocation');
+          const shortObituary = textForPdf('shortObituary');
+          const orderOfService = textForPdf('orderOfService');
+          const closingLine = textForPdf('closingLine') || 'Forever in our hearts.';
 
           // Colors for modern template
           const isModern = state.template === 'modern';
+          const face = isModern ? 'helvetica' : 'times'; // a sans for Modern, a serif for Classic, as in the preview
           const coverBg = isModern ? [26, 26, 26] : [250, 249, 247];
           const coverText = isModern ? [255, 255, 255] : [26, 26, 26];
           const coverMuted = isModern ? [180, 180, 180] : [102, 102, 102];
@@ -1946,7 +1225,7 @@
 
           // Measure the closing line and service info first, so a long one
           // lifts the block instead of overlapping or running off the panel
-          doc.setFont('helvetica', 'italic');
+          doc.setFont(face, 'italic');
           doc.setFontSize(14);
           const closingLines = doc.splitTextToSize(closingLine, contentWidth);
           const closingSpan = linesSpan(closingLines);
@@ -1960,7 +1239,7 @@
 
           // Closing line
           doc.setTextColor(26, 26, 26);
-          doc.setFont('helvetica', 'italic');
+          doc.setFont(face, 'italic');
           doc.setFontSize(14);
           doc.text(closingLines, backCenterX, backY, { align: 'center' });
 
@@ -1986,7 +1265,7 @@
 
           // Service title
           doc.setTextColor(coverMuted[0], coverMuted[1], coverMuted[2]);
-          doc.setFont('helvetica', 'italic');
+          doc.setFont(face, 'italic');
           doc.setFontSize(12);
           const titleLines = doc.splitTextToSize(serviceTitle, contentWidth);
           doc.text(titleLines, frontCenterX, coverY, { align: 'center' });
@@ -1999,7 +1278,7 @@
               const imgHeight = isModern ? 160 : 140;
               addCoverImage(state.photoPrimary, state.photoRatios.primary,
                 frontCenterX - imgWidth/2, photoY, imgWidth, imgHeight);
-              photoY += imgHeight + 20;
+              photoY += imgHeight + (isModern ? 32 : 28); // down to the name's baseline, with the space the preview shows
             } catch (e) {
               console.warn('Could not add primary image:', e);
               photoY += 160;
@@ -2010,7 +1289,7 @@
 
           // Name
           doc.setTextColor(coverText[0], coverText[1], coverText[2]);
-          doc.setFont('helvetica', 'bold');
+          doc.setFont(face, 'bold');
           doc.setFontSize(isModern ? 24 : 20);
           const nameLines = doc.splitTextToSize(fullName, contentWidth);
           doc.text(nameLines, frontCenterX, photoY, { align: 'center' });
@@ -2052,7 +1331,7 @@
           // Obituary text
           if (shortObituary) {
             doc.setTextColor(26, 26, 26);
-            doc.setFont('helvetica', 'normal');
+            doc.setFont(face, 'normal');
             drawFittedText(shortObituary, margin, margin + 35, 'obituary');
           }
 
@@ -2071,7 +1350,7 @@
           // Order of service text
           if (orderOfService) {
             doc.setTextColor(26, 26, 26);
-            doc.setFont('helvetica', 'normal');
+            doc.setFont(face, 'normal');
             drawFittedText(orderOfService, panelWidth + margin, margin + 35, 'order of service');
           }
 
@@ -2081,7 +1360,7 @@
           doc.line(panelWidth, 0, panelWidth, pageHeight);
 
           // Generate filename (accents folded so "José" stays "Jose", not "Jos_")
-          const nameParts = fullName.normalize('NFD').replace(/[̀-ͯ]/g, '').split(' ');
+          const nameParts = fullName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ');
           const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : nameParts[0];
           const firstName = nameParts[0];
           const today = new Date().toISOString().split('T')[0];
@@ -2099,13 +1378,148 @@
           console.error('PDF generation error:', error);
           alert('There was an error generating the PDF. Please try again.');
         } finally {
-          generateBtn.classList.remove('is-loading');
-          generateBtn.disabled = false;
+          setWorking(false);
         }
       }
 
       init();
     })();
   </script>
+
+  <!-- chrome:script -->
+  <script>
+    // Chrome: the Night and Day words, the menu sheet, the phone disclosures,
+    // the copy-email button and the masthead wordmark. Stamped by build-pages.js.
+    (function () {
+      const root = document.documentElement;
+
+      // Edition.
+      const choices = document.querySelectorAll('[data-edition-choice]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const apply = (edition) => {
+        root.dataset.edition = edition;
+        choices.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.editionChoice === edition)));
+        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        if (themeColor && ground) themeColor.setAttribute('content', ground);
+      };
+      apply(root.dataset.edition === 'day' ? 'day' : 'night');
+      choices.forEach((b) => b.addEventListener('click', () => {
+        apply(b.dataset.editionChoice);
+        try { localStorage.setItem('edition', b.dataset.editionChoice); } catch (err) { /* storage blocked */ }
+      }));
+
+      // Menu sheet: a native modal dialog. Escape, the close button and a tap on
+      // the scrim close it, and focus goes back to Menu. A link closes it too;
+      // when the link is to a section of this page, focus moves to that section
+      // once the sheet has closed, so the next Tab carries on from there.
+      const sheet = document.getElementById('menu');
+      const opener = document.querySelector('[data-menu-open]');
+      if (sheet && opener && typeof sheet.showModal === 'function') {
+        let target = null;
+        // After a tap no ring on Menu or its X (site.css); Safari would draw one.
+        addEventListener('pointerdown', () => root.setAttribute('data-tap', ''), true);
+        addEventListener('keydown', () => root.removeAttribute('data-tap'), true);
+        opener.addEventListener('click', () => { sheet.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+        sheet.addEventListener('close', () => {
+          opener.setAttribute('aria-expanded', 'false');
+          const to = target;
+          target = null;
+          if (to) {
+            // Focusable for this one visit, without a ring around the section.
+            if (!to.hasAttribute('tabindex')) {
+              to.setAttribute('tabindex', '-1');
+              to.setAttribute('data-sheet-target', '');
+              to.addEventListener('blur', () => { to.removeAttribute('tabindex'); to.removeAttribute('data-sheet-target'); }, { once: true });
+            }
+            to.focus({ preventScroll: true });
+            return;
+          }
+          if (document.activeElement === document.body || sheet.contains(document.activeElement)) opener.focus({ preventScroll: true });
+        });
+        // A tap on the sheet's own padding lands on the dialog too, so test the point.
+        sheet.addEventListener('click', (e) => {
+          const r = sheet.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          const link = e.target.closest('a');
+          if (link && !e.defaultPrevented && (link.getAttribute('href') || '').startsWith('#')) target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          if ((e.target === sheet && outside) || link || e.target.closest('[data-menu-close]')) sheet.close();
+        });
+      }
+
+      // Phones: each [data-fold] block closes into a list row. Its title gets a
+      // disclosure button; from 600px up the button is taken out again.
+      const phone = window.matchMedia('(max-width: 599px)');
+      const folds = [...document.querySelectorAll('[data-fold]')];
+      const setOpen = (block, open) => {
+        block.querySelector('.fold-btn').setAttribute('aria-expanded', String(open));
+        block.classList.toggle('is-closed', !open);
+        block.querySelector('[data-fold-body]').hidden = !open;
+      };
+      const fold = () => folds.forEach((block, i) => {
+        const title = block.querySelector('.fold-head h3');
+        const body = block.querySelector('[data-fold-body]');
+        if (!title || !body) return;
+        let button = title.querySelector('.fold-btn');
+        if (phone.matches && !button) {
+          if (!body.id) body.id = `fold-${i + 1}`;
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'fold-btn';
+          button.setAttribute('aria-controls', body.id);
+          button.append(...title.childNodes);
+          button.insertAdjacentHTML('beforeend', '<svg class="fold-chev" aria-hidden="true"><use href="#i-chev"/></svg>');
+          button.addEventListener('click', () => setOpen(block, button.getAttribute('aria-expanded') !== 'true'));
+          title.append(button);
+          setOpen(block, false);
+        } else if (!phone.matches && button) {
+          button.querySelector('.fold-chev').remove();
+          title.append(...button.childNodes);
+          button.remove();
+          block.classList.remove('is-closed');
+          body.hidden = false;
+        }
+      });
+      fold();
+      phone.addEventListener('change', fold);
+
+      // Copy email: the address sits base64-encoded in data-email, and the
+      // status line beside the button reports.
+      document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+        const label = copyButton.querySelector('[data-copy-label]');
+        const original = label.textContent;
+        const status = copyButton.parentElement.querySelector('.copy-status');
+        const say = (message) => { if (status) status.textContent = message; };
+        let reset = 0;
+        const copied = (email) => {
+          clearTimeout(reset);
+          label.textContent = 'Copied';
+          reset = setTimeout(() => { label.textContent = original; }, 2000);
+          say(`${email} is ready to paste.`);
+        };
+        copyButton.addEventListener('click', () => {
+          let email = '';
+          try { email = atob(copyButton.dataset.email || ''); } catch (err) { email = ''; }
+          if (!email) { say('Couldn\u2019t find the email address.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => copied(email), () => say(`Copy didn\u2019t work. The address is ${email}.`));
+            return;
+          }
+          say(`The address is ${email}.`);
+        });
+      });
+
+      // On a page with a cover, the masthead wordmark waits until the nameplate
+      // scrolls up to the masthead's issue line, 38px down, before one prints
+      // over the other.
+      const masthead = document.querySelector('.masthead');
+      const nameplate = document.querySelector('.nameplate');
+      if (masthead && nameplate && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
+        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      }
+    })();
+  </script>
+  <!-- /chrome:script -->
 </body>
 </html>

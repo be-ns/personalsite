@@ -6,13 +6,23 @@
     "Step 6, head: the new site icon. Beside favicon.svg the head now links a 32px PNG for browsers that take no SVG icon and apple-touch-icon.png for iOS, all drawn from favicon.svg by generate-icons.js.",
     "Release 1, top: the menu sheet gains a quieter fifth row, 05 Consulting, to consulting.html (marked on the Consulting pages), so a phone reaches the department without scrolling past the whole issue; the masthead still names 01 to 04. The Résumé pills carry aria-current on the résumé itself (taken out before fingerprinting, like every aria-current). The colophon's consulting line now stays off the pages that carry 05 Consulting themselves; it was already taken out before fingerprinting.",
     "After Release 1, head: the icon links carry ?v= (VERSION in generate-icons.js) because Safari kept showing the old cobalt mark it had cached under the same favicon.svg address.",
-    "After Release 1, colophon: the Elsewhere list's “Résumé, PDF” link points at Ben-Siverly-Resume-Proptech.pdf, the new public résumé (site.json), in place of the Payments PDF, which stays at ?version=payments."
+    "After Release 1, colophon: the Elsewhere list's “Résumé, PDF” link points at Ben-Siverly-Resume-Proptech.pdf, the new public résumé (site.json), in place of the Payments PDF, which stays at ?version=payments.",
+    "December 2026, top: Ben stopped consulting, so the department came off the site and the menu sheet lost its fifth row, 05 Consulting. The masthead and the menu sheet name the same four departments again. The colophon's consulting line went too; it was always taken out before fingerprinting, so the colophon's fingerprint did not change.",
+    "December 2026, script: a comment, no code. It no longer says a page can carry more than one copy-email button, since only the retired department's pages did. The part still binds every [data-copy-email] button it finds.",
+    "December 2026, all four regions: the winter issue. The head preloads Newsreader's display cut and takes the winter icon; the masthead and the menu name Tools, Writing, Back issues, LinkedIn and Email instead of numbered departments and the Résumé button, and the menu opens with the cover story; the colophon keeps the résumé and the note for agents in its Elsewhere list; the script changed in one comment. The autumn chrome lives on inside autumn-2026.html, which the press does not touch.",
+    "December 2026, script: on the home page the masthead turns solid as the cover's nameplate scrolls up to the issue line, not once the name has gone under it, so one no longer prints over the other.",
+    "December 2026, script: the page notes whether the last thing the reader did was a tap or a key, so Safari no longer leaves a focus ring on Menu and its X after a tap. A key brings it back."
   ],
-  "pages": ["index.html", "kit.html", "404.html", "life-strategy.html"],
+  "pages": [
+    "index.html",
+    "kit.html",
+    "404.html",
+    "life-strategy.html"
+  ],
   "regions": {
-    "head": "15d71e21e5b8c1485514cc8ca172ad25756d671673f9858b4171c33e06ab3d0a",
-    "top": "10b874970556768c3dcd10364d4dfbaa272db0b44e1197ab7e2847a7fe9bd0af",
-    "colophon": "ca9d0aa09f6b618d4ab03e97dd9122bf7f47d2b0fe1cdb09d0e5c0a5641d83c7",
-    "script": "19a64dcd6b9d1ea59e2950bd4dfc1f3316e25d9004173099cd011a09a9284a4a"
+    "head": "096ea7663288de590d7c0b9b8e88b0728f8ef99a1369155d5793d1e567624842",
+    "top": "64af26ecb74b86a5a53fcb7af55dd1a89cfb13430c764318acab02757fead98e",
+    "colophon": "754506b44ffe008224278512c1cded08f33cb4e6674657aa682849962b6f0141",
+    "script": "13cbf6510dcabcbd1b86befed998ced1392c31c608c82f30d1ad2d6f5832316f"
   }
 }
