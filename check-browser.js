@@ -856,6 +856,8 @@ function readText() {
   };
   const ratio = (p, q) => { const [hi, lo] = [lum(p), lum(q)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
   const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+  // The grain is part of the ground it is printed on. Anything else painted there is a picture.
+  const grainOnly = (image) => !image.includes('gradient') && (image.match(/url\([^)]*\)/g) || ['']).every((url) => url.includes('/grain-'));
   const pictures = [...document.querySelectorAll('img, canvas, video')].filter((el) => el.getClientRects().length).map((el) => ({ el, r: el.getBoundingClientRect() }));
   const out = { solid: [], onPicture: [] };
   window.__overPicture = [];   // the text nodes to read from the screen
@@ -881,7 +883,7 @@ function readText() {
       const s = getComputedStyle(a);
       fg.a *= Number(s.opacity);
       if (bg) continue;
-      if (s.backgroundImage !== 'none') painted = true;
+      if (s.backgroundImage !== 'none' && !grainOnly(s.backgroundImage)) painted = true;
       const c = parse(s.backgroundColor);
       if (c && c.a === 1) bg = c;
       else if (c && c.a > 0) painted = true;
