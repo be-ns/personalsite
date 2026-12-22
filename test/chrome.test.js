@@ -69,7 +69,7 @@ test('pages on the new chrome leave the old design system behind', () => {
     const html = readPage(page);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, `${page} loads no Google Fonts`);
     assert.doesNotMatch(html, /href="\/?styles\.css"/, `${page} does not load styles.css`);
-    assert.match(html, /href="\/?site\.css"/, `${page} loads site.css`);
+    assert.match(html, /href="\/?site\.css\?v=\d+"/, `${page} loads site.css, by its version`);
   }
 });
 

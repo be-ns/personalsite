@@ -44,8 +44,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -77,7 +77,7 @@
     .entry-title a::after { content: ""; position: absolute; inset: 0; }
     .entry:hover .entry-title a { text-decoration: underline; text-decoration-color: var(--spot-large); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
     .entry .pic img { transition: filter var(--motion-duration-long) var(--motion-easing-standard); }
-    .entry:hover .pic img { filter: brightness(1.22); }
+    @media (hover: hover) { .entry:hover .pic img { filter: contrast(1.015) brightness(1.2); } }
     .entry-title a:focus-visible { outline: none; }
     .entry:has(.entry-title a:focus-visible) { outline: var(--focus-ring-width) solid var(--focus); outline-offset: var(--focus-ring-offset); }
     .entry-lines, .entry-excerpt { margin-top: var(--space-2); color: var(--ink-quiet); font: var(--text-weight) 1.0625rem / 1.5 var(--font-text); }
@@ -177,25 +177,25 @@
       <section class="shelf shelf--poetry" aria-labelledby="shelf-poetry">
         <h2 class="edge" id="shelf-poetry">Poems</h2>
         <ol class="entries">
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/drop-480.avif 480w, images/winter-2026/drop-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/drop.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="milk.html">milk</a></h3><p class="entry-meta t-folio"><span class="entry-date">2026</span></p><p class="entry-lines"><span class="ln">The deal is three hours.</span><br><span class="ln">She sleeps. I take the kids.</span><br><span class="ln">The kitchen was already mine.</span></p></li>
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/straw-480.avif 480w, images/winter-2026/straw-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/straw.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="hot-pig-summer.html">hot pig summer</a></h3><p class="entry-meta t-folio"><span class="entry-date">2026</span></p><p class="entry-lines"><span class="ln">Straw goes up fast.</span><br><span class="ln">That was the whole appeal:</span><br><span class="ln">a house by Thursday,</span></p></li>
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/room-480.avif 480w, images/winter-2026/room-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/room.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="the-room-love-needs-to-breathe.html">the room love needs to breathe</a></h3><p class="entry-meta t-folio"><span class="entry-date">2025</span></p><p class="entry-lines"><span class="ln">listen,</span><br><span class="ln">I am not naturally a person who leaves space.</span></p></li>
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/stairs-480.avif 480w, images/winter-2026/stairs-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/stairs.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="come-down.html">come down</a></h3><p class="entry-meta t-folio"><span class="entry-date">2025</span></p><p class="entry-lines"><span class="ln">I was high for years</span><br><span class="ln">High-performer. High-potential.</span></p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/drop-fade-288.avif 288w, images/winter-2026/drop-fade-576.avif 576w, images/winter-2026/drop-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/drop-fade.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="milk.html">milk</a></h3><p class="entry-meta t-folio"><span class="entry-date">2026</span></p><p class="entry-lines"><span class="ln">The deal is three hours.</span><br><span class="ln">She sleeps. I take the kids.</span><br><span class="ln">The kitchen was already mine.</span></p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/straw-fade-288.avif 288w, images/winter-2026/straw-fade-576.avif 576w, images/winter-2026/straw-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/straw-fade.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="hot-pig-summer.html">hot pig summer</a></h3><p class="entry-meta t-folio"><span class="entry-date">2026</span></p><p class="entry-lines"><span class="ln">Straw goes up fast.</span><br><span class="ln">That was the whole appeal:</span><br><span class="ln">a house by Thursday,</span></p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/room-fade-288.avif 288w, images/winter-2026/room-fade-576.avif 576w, images/winter-2026/room-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/room-fade.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="the-room-love-needs-to-breathe.html">the room love needs to breathe</a></h3><p class="entry-meta t-folio"><span class="entry-date">2025</span></p><p class="entry-lines"><span class="ln">listen,</span><br><span class="ln">I am not naturally a person who leaves space.</span></p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/stairs-fade-288.avif 288w, images/winter-2026/stairs-fade-576.avif 576w, images/winter-2026/stairs-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/stairs-fade.jpg" width="960" height="960" alt=""></picture><h3 class="entry-title"><a href="come-down.html">come down</a></h3><p class="entry-meta t-folio"><span class="entry-date">2025</span></p><p class="entry-lines"><span class="ln">I was high for years</span><br><span class="ln">High-performer. High-potential.</span></p></li>
         </ol>
       </section>
       <section class="shelf shelf--prose" aria-labelledby="shelf-prose">
         <h2 class="edge" id="shelf-prose">Essays</h2>
         <ol class="entries">
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/rows-480.avif 480w, images/winter-2026/rows-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/rows.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="entry-title"><a href="where-im-from.html">Where I’m from</a></h3><p class="entry-meta t-folio"><span class="entry-date">October 2026</span>, <span data-read="where-im-from.html#piece-body">2</span> min</p><p class="entry-excerpt">Proud future ancestor of the Choctaw Nation of Oklahoma. I try to work like one: leave the people after me something they can read, trace and keep running without me.</p></li>
-          <li class="entry"><picture class="pic pic--fade" style="--fade-dir: to bottom; --fade-to: 36%; --fade-foot: 24%"><source type="image/avif" srcset="images/winter-2026/two-480.avif 480w, images/winter-2026/two-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/two.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="entry-title"><a href="nobody-claps.html">Nobody Claps</a></h3><p class="entry-meta t-folio"><span class="entry-date">June 2026</span>, <span data-read="nobody-claps.html#piece-body">1</span> min</p><p class="entry-excerpt">The work is unglamorous. The table, the bath, errands with a kid on my hip. Nobody claps. That's how I know it's working.</p></li>
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/cards-480.avif 480w, images/winter-2026/cards-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/cards.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="entry-title"><a href="building-things-worth-losing.html">On Building Things Worth Losing</a></h3><p class="entry-meta t-folio"><span class="entry-date">June 2026</span>, <span data-read="building-things-worth-losing.html#piece-body">2</span> min</p><p class="entry-excerpt">I've stopped trying to build things that last and started trying to build things worth losing. Build the bread with total seriousness. Don't mistake it for the feast.</p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/rows-fade-288.avif 288w, images/winter-2026/rows-fade-576.avif 576w, images/winter-2026/rows-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/rows-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="entry-title"><a href="where-im-from.html">Where I’m from</a></h3><p class="entry-meta t-folio"><span class="entry-date">October 2026</span>, <span data-read="where-im-from.html#piece-body">2</span> min</p><p class="entry-excerpt">Proud future ancestor of the Choctaw Nation of Oklahoma. I try to work like one: leave the people after me something they can read, trace and keep running without me.</p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/two-fade-288.avif 288w, images/winter-2026/two-fade-576.avif 576w, images/winter-2026/two-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/two-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="entry-title"><a href="nobody-claps.html">Nobody Claps</a></h3><p class="entry-meta t-folio"><span class="entry-date">June 2026</span>, <span data-read="nobody-claps.html#piece-body">1</span> min</p><p class="entry-excerpt">The work is unglamorous. The table, the bath, errands with a kid on my hip. Nobody claps. That's how I know it's working.</p></li>
+          <li class="entry"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/cards-fade-288.avif 288w, images/winter-2026/cards-fade-576.avif 576w, images/winter-2026/cards-fade-960.avif 960w" sizes="(min-width: 1100px) 21rem, (min-width: 600px) 46vw, 5.5rem"><img src="images/winter-2026/cards-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="entry-title"><a href="building-things-worth-losing.html">On Building Things Worth Losing</a></h3><p class="entry-meta t-folio"><span class="entry-date">June 2026</span>, <span data-read="building-things-worth-losing.html#piece-body">2</span> min</p><p class="entry-excerpt">I've stopped trying to build things that last and started trying to build things worth losing. Build the bread with total seriousness. Don't mistake it for the feast.</p></li>
           <li class="entry entry--soon"><h3 class="entry-title">The Case for Native Gardens</h3><p class="entry-meta t-folio"><span class="entry-date">Coming soon</span></p><p class="entry-excerpt">Why I tore out my lawn and what grew in its place, both in the soil and in my understanding of home.</p></li>
         </ol>
       </section>
       <section class="shelf shelf--stories" aria-labelledby="shelf-stories">
         <h2 class="edge" id="shelf-stories">Short stories</h2>
         <ol class="entries">
-          <li class="entry"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/cone-480.avif 480w, images/winter-2026/cone-960.avif 960w" sizes="(min-width: 600px) 46vw, 100vw"><img src="images/winter-2026/cone.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="entry-title"><a href="serotiny.html">Serotiny</a></h3><p class="entry-meta t-folio"><span class="entry-date">Draft, July 2026</span>, <span data-read="serotiny.html#piece-body">23</span> min</p><p class="entry-excerpt">A father loads a dying phone with everything he knows, for a daughter who is leaving, and who doesn't want it.</p></li>
+          <li class="entry"><picture class="pic"><source media="(max-width: 599px)" type="image/avif" srcset="images/winter-2026/cone-fade-phone-960.avif"><source type="image/avif" srcset="images/winter-2026/cone-fade-576.avif 576w, images/winter-2026/cone-fade-960.avif 960w" sizes="46vw"><img src="images/winter-2026/cone-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="entry-title"><a href="serotiny.html">Serotiny</a></h3><p class="entry-meta t-folio"><span class="entry-date">Draft, July 2026</span>, <span data-read="serotiny.html#piece-body">23</span> min</p><p class="entry-excerpt">A father loads a dying phone with everything he knows, for a daughter who is leaving, and who doesn't want it.</p></li>
         </ol>
       </section>
     </div>
@@ -342,15 +342,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

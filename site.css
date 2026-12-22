@@ -12,7 +12,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 body {
-  background: var(--ground); color: var(--ink);
+  background: var(--grain) var(--ground); color: var(--ink);
   font: var(--type-body-style) var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--type-body-family);
   letter-spacing: var(--type-body-tracking);
   overflow-x: clip;
@@ -25,13 +25,14 @@ button { font: inherit; color: inherit; }
    it never runs off the screen. */
 h1:not(.t-kicker) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
-/* Film grain over the whole page, the pictures included, so they and the
-   page read as one print. */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none;
-  background-image: var(--texture-grain); background-size: var(--texture-grain-tile);
-  opacity: var(--grain-opacity); mix-blend-mode: var(--grain-blend);
-}
+/* Film grain: a small tile printed into the ground (background: var(--grain)
+   var(--ground)) and over each picture, so they and the page read as one
+   print. The page's edition picks the tile for everything on it, a band or a
+   sheet set in the other edition too. It moves with the page: one sheet of it
+   fixed over the window would make the words shimmer as they pass under it,
+   and give the browser the whole screen to blend again on every frame. */
+:root { --grain: var(--texture-grain-night); }
+:root[data-edition="day"] { --grain: var(--texture-grain-day); }
 
 ::selection { background: var(--spot-fill); color: var(--on-spot-fill); }
 :focus-visible { outline: var(--focus-ring-width) solid var(--focus); outline-offset: var(--focus-ring-offset); }
@@ -70,45 +71,36 @@ a:hover { text-decoration-thickness: var(--link-underline-hover); }
 /* ---------- Pictures ----------
    Every picture is graded to the page's own black (theme.json, coal), so in
    Night it has no edge and in Day it sits on the page as a dark plate. */
-.pic { display: block; overflow: hidden; background: var(--art-ground); forced-color-adjust: none; }
+.pic { position: relative; display: block; overflow: hidden; background: var(--art-ground); forced-color-adjust: none; }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
-/* A picture that goes dark toward the words, or at its foot, the way a coal
-   does: yellow, orange, red, then black. A plain fade would take the yellow
-   lights through gray. It darkens into its own plate, so it does the same in
-   Day, and the top layer keeps that plate exactly the page's black. The ramp
-   ends in nothing, not in white: where a picture's edge falls between two
-   pixels, white leaves a pale line around it. The page sets the direction and
-   where the fade starts and ends; one that fades to the side can fade at its
-   foot as well. */
-.pic--fade { forced-color-adjust: none; --fade-dir: to top; --fade-from: 0%; --fade-to: 24%; --fade-run: calc(var(--fade-to) - var(--fade-from)); --fade-foot: 0%; --cooling: color-mix(in srgb, var(--palette-ember) 84%, #000); --dull-red: color-mix(in srgb, var(--palette-filament) 42%, #000); --nearly-out: color-mix(in srgb, var(--palette-filament) 9%, #000); position: relative; isolation: isolate; }
-.pic--fade::after {
-  content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; background-blend-mode: multiply;
-  background-image:
-    linear-gradient(var(--fade-dir), #000 var(--fade-from), var(--nearly-out) calc(var(--fade-from) + var(--fade-run) * 0.16), var(--dull-red) calc(var(--fade-from) + var(--fade-run) * 0.4), var(--cooling) calc(var(--fade-from) + var(--fade-run) * 0.7), transparent var(--fade-to)),
-    linear-gradient(to top, #000 0%, var(--nearly-out) calc(var(--fade-foot) * 0.16), var(--dull-red) calc(var(--fade-foot) * 0.4), var(--cooling) calc(var(--fade-foot) * 0.7), transparent var(--fade-foot));
-}
-.pic--fade::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--art-ground); mix-blend-mode: lighten; pointer-events: none; }
-/* On screens that scale by a fraction a picture's edge can cover half a pixel,
-   and the ramp shows there as a thin red line. In Night a pixel is trimmed off
-   the finished picture, black on black. */
-:root:not([data-edition="day"]) .pic.pic--fade, [data-edition="night"] .pic.pic--fade { clip-path: inset(1px); }
-a .pic img { transition: filter var(--motion-duration-long) var(--motion-easing-standard), scale var(--motion-duration-long) var(--motion-easing-standard); }
-a:hover .pic img, a:focus-visible .pic img { filter: brightness(1.22); }
+.pic::after { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+/* A picture that goes dark toward the words, or at its foot, goes the way a
+   coal does: yellow, orange, red, then black. A plain fade would take the
+   yellow lights through gray. The dark is in the file (the names with -fade
+   and -open, art/winter-2026/export.py), and its foot stays put when the frame
+   crops it. */
+.pic--foot img { object-position: 50% 100%; }
+a .pic img { transition: filter var(--motion-duration-long) var(--motion-easing-standard); }
+/* Brighter, with the black held where it is, so the plate's edge doesn't show.
+   Only under a pointer: a thumb that lands on a picture is there to scroll. */
+a:focus-visible .pic img { filter: contrast(1.015) brightness(1.2); }
+@media (hover: hover) { a:hover .pic img { filter: contrast(1.015) brightness(1.2); } }
 
 /* ---------- Masthead bar (persistent navigation) ----------
+   Fixed, with the body keeping its room. Safari lays out and paints a sticky
+   bar again on every step of a scroll, and leaves a fixed one alone.
    The wordmark takes the free space (margin-right: auto), so the controls
    always sit hard right, whether or not the nav is showing. */
-.masthead { position: sticky; top: 0; z-index: 40; background: var(--ground); }
+body { padding-top: 3.5rem; }
+.masthead { position: fixed; inset: 0 0 auto; z-index: 40; background: var(--grain) var(--ground); }
 .masthead-row { display: flex; align-items: center; gap: var(--space-2); min-height: 3.5rem; }
 .wordmark { display: inline-flex; align-items: baseline; gap: var(--space-3); min-width: 0; min-height: var(--touch-target); padding-block: 0.8rem; margin-right: auto; color: var(--ink); text-decoration: none; }
-.wordmark b { display: inline-block; max-width: 24rem; overflow: hidden; white-space: nowrap; font: 440 1.3125rem / 1.15 var(--type-nameplate-family); letter-spacing: -0.015em; transition: opacity var(--motion-duration-medium) var(--motion-easing-standard), max-width var(--motion-duration-medium) var(--motion-easing-standard); }
+.wordmark b { display: inline-block; max-width: 24rem; overflow: hidden; white-space: nowrap; font: 440 1.3125rem / 1.15 var(--type-nameplate-family); letter-spacing: -0.015em; }
 .wordmark .t-folio { white-space: nowrap; }
 .wordmark:hover b { text-decoration: underline; text-decoration-color: var(--spot-large); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-/* On a page with a cover, the wordmark appears once the nameplate has scrolled
-   away (the script sets data-cover-gone); until then, and without the script,
-   the folio. Pages without a cover show the wordmark from the start. */
-:root:has(.nameplate) .masthead:not([data-cover-gone]) .wordmark { gap: 0; }
-:root:has(.nameplate) .masthead:not([data-cover-gone]) .wordmark b { opacity: 0; max-width: 0; visibility: hidden; }
+/* On a page with a cover the big name is on it, so without the script the bar
+   shows only the issue. With it, index.html has the rest. */
+:root:not(.js):has(.nameplate) .wordmark b { display: none; }
 .masthead-nav { display: none; }
 .masthead-nav ul { display: flex; list-style: none; }
 .masthead-nav a { display: inline-flex; align-items: center; min-height: var(--touch-target); padding-inline: 0.8rem; color: var(--ink); text-decoration-line: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.45em; font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label); letter-spacing: var(--type-label-tracking); }
@@ -117,8 +109,8 @@ a:hover .pic img, a:focus-visible .pic img { filter: brightness(1.22); }
 .masthead .edition-words { display: none; }
 .btn.menu-btn { gap: 0.5rem; margin-right: -0.75rem; padding-inline: 0.65rem 0.75rem; background: transparent; color: var(--ink); }
 .menu-btn svg { flex: none; width: 1.25rem; height: 1.25rem; }
-/* Phones: the issue folio while the cover is in view, the wordmark after. */
-@media (max-width: 599px) { .masthead[data-cover-gone] .wordmark .t-folio, :root:not(:has(.nameplate)) .wordmark .t-folio { display: none; } }
+/* Phones: the name alone. */
+@media (max-width: 599px) { :root:is(.js, :not(:has(.nameplate))) .wordmark .t-folio { display: none; } }
 /* Without the script, the controls that need it stay out of the way. */
 :root:not(.js) .menu-btn, :root:not(.js) .edition-words, :root:not(.js) [data-copy-email] { display: none !important; }
 :root.js .nojs-only { display: none; }
@@ -219,10 +211,10 @@ a:hover .pic img, a:focus-visible .pic img { filter: brightness(1.22); }
    keeps an edge in forced colours. */
 .end-mark { display: inline-block; width: 0; height: 0; margin-left: 0.35em; border: 0.21em solid var(--spot-large); border-radius: 50%; vertical-align: 0.08em; }
 
-/* The red field: one flat sheet of red paper, with Enamel type. */
-.field-spot { position: relative; isolation: isolate; background: var(--spot-fill); color: var(--on-spot-fill); --focus: var(--on-spot-fill); --rule: rgb(247 240 232 / 0.32); --ink-quiet: var(--on-spot-fill); --spot: var(--on-spot-fill); --spot-large: var(--on-spot-fill); --leaf: var(--on-spot-fill); }
+/* The red field: one flat sheet of red paper, with Enamel type and three
+   printings of grain, since on red one hardly shows. */
+.field-spot { background: var(--texture-grain-night), var(--texture-grain-night) 31px 47px, var(--texture-grain-night) 67px 13px, var(--spot-fill); color: var(--on-spot-fill); --focus: var(--on-spot-fill); --rule: rgb(247 240 232 / 0.32); --ink-quiet: var(--on-spot-fill); --spot: var(--on-spot-fill); --spot-large: var(--on-spot-fill); --leaf: var(--on-spot-fill); }
 @media screen { .field-spot { --ink: var(--on-spot-fill); } }
-.field-spot::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--texture-grain); background-size: var(--texture-grain-tile); opacity: var(--field-grain-opacity); }
 
 .dropcap::first-letter { float: left; margin: 0.06em 0.08em 0 0; font: 340 3.9em / 0.8 var(--font-display); color: var(--spot-large); }
 @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
@@ -514,7 +506,7 @@ input[type="radio"]:checked::before { content: ""; border: 0.3125rem solid var(-
 
 /* A paper proof: what a tool prints, set on Day stock inside any edition
    (data-edition="day" in the markup, so it never flips). */
-.proof { position: relative; isolation: isolate; background: var(--ground); color: var(--ink); padding: clamp(1.25rem, 5vw, 3.5rem); box-shadow: inset 0 0 0 1px var(--rule); }
+.proof { position: relative; isolation: isolate; background: var(--grain) var(--ground); color: var(--ink); padding: clamp(1.25rem, 5vw, 3.5rem); box-shadow: inset 0 0 0 1px var(--rule); }
 
 /* ---------- Writing ----------
    writings.html and its pieces: <main class="writing">. The feature (the
@@ -647,9 +639,9 @@ main.writing { overflow: clip; padding-bottom: var(--space-section); }
    A page that isn't there or has closed (404.html, consulting.html): the
    cover's neighborhood with nothing on the lot, the words in the dark beside
    it, and the ways on. */
-.nf { position: relative; display: grid; align-items: start; min-height: calc(100svh - 3.5rem); overflow: clip; background: var(--ground); color: var(--ink); }
+.nf { position: relative; display: grid; align-items: start; min-height: calc(100svh - 3.5rem); overflow: clip; background: var(--grain) var(--ground); color: var(--ink); }
 .nf-pic { position: absolute; inset: 0 0 auto 0; }
-.nf-pic .pic { --fade-to: 36%; aspect-ratio: 5 / 4; width: 100%; max-height: 60svh; }
+.nf-pic .pic { aspect-ratio: 5 / 4; width: 100%; max-height: 60svh; }
 .nf-copy { position: relative; display: grid; justify-items: start; gap: var(--space-3); padding-block: min(72vw, 54svh) var(--space-7); }
 .nf-line { font: 320 clamp(2.75rem, 7vw, 6rem) / 0.96 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
 .nf-line > span { display: block; }
@@ -658,7 +650,7 @@ main.writing { overflow: clip; padding-bottom: var(--space-section); }
 @media (min-width: 720px) {
   .nf { align-items: end; }
   .nf-pic { inset: 0 0 0 auto; width: 72%; }
-  .nf-pic .pic { --fade-dir: to right; --fade-from: -6%; --fade-to: 60%; --fade-foot: 30%; height: 100%; max-height: none; aspect-ratio: auto; }
+  .nf-pic .pic { height: 100%; max-height: none; aspect-ratio: auto; }
   .nf-copy { max-width: 42rem; padding-block: var(--space-7) clamp(2rem, 7vh, 5rem); }
 }
 
@@ -670,9 +662,10 @@ main.writing { overflow: clip; padding-bottom: var(--space-section); }
    paper is the ground, so no page paints a background. The roles are never
    redefined here: filled buttons read --ground as ink. */
 @media print {
-  body::after, .field-spot::after { display: none; }
+  :root { --grain: none !important; }
   .skip-link, .masthead, .menu-sheet, .colophon { display: none; }
   html, body, [data-edition] { background: none; }
+  body { padding-top: 0; }
   /* A tool prints its proof alone: no tool bar, controls or privacy line. */
   .toolbar, .tool-nav, .tool-note { display: none; }
   .proof { padding: 0; box-shadow: none; }
@@ -681,7 +674,8 @@ main.writing { overflow: clip; padding-bottom: var(--space-section); }
 /* More contrast: grain off, quiet ink and hairlines at full strength. */
 @media (prefers-contrast: more) {
   :root, [data-edition] { --ink-quiet: var(--ink); --rule: var(--outline); }
-  body::after, .field-spot::after { display: none; }
+  :root { --grain: none !important; }
+  .field-spot { background-image: none; }
   :where(.writing) .prose { color: var(--ink); }
   /* An example would take the colour of typed words, so it stays a step back. */
   .field ::placeholder { opacity: 0.75; }

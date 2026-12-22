@@ -46,8 +46,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -133,7 +133,7 @@
       <header class="piece-head feature-head">
         <p class="t-kicker piece-form">Essay</p>
         <h1 class="piece-title" id="piece-title">On Building Things Worth Losing</h1>
-        <div class="piece-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/cards-480.avif 480w, images/winter-2026/cards-960.avif 960w" sizes="(min-width: 1024px) 30rem, (min-width: 600px) 50vw, 100vw"><img src="images/winter-2026/cards.jpg" width="960" height="960" alt=""></picture></div>
+        <div class="piece-art"><picture class="pic pic--foot"><source media="(max-width: 599px), (min-width: 720px) and (max-width: 1023px) and (max-height: 480px)" type="image/avif" srcset="images/winter-2026/cards-fade-phone-960.avif"><source type="image/avif" srcset="images/winter-2026/cards-fade-576.avif 576w, images/winter-2026/cards-fade-960.avif 960w" sizes="(min-width: 1024px) 30rem, 50vw"><img src="images/winter-2026/cards-fade.jpg" width="960" height="960" alt=""></picture></div>
         <p class="t-deck piece-deck">Why nothing physical truly lasts, and the case for building things worth losing instead.</p>
         <p class="t-byline">By Ben Siverly, <span class="piece-date">June 2026</span>, <span data-read="piece-body">2</span> min read</p>
       </header>
@@ -295,15 +295,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

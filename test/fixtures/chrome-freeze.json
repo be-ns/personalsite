@@ -11,7 +11,9 @@
     "December 2026, script: a comment, no code. It no longer says a page can carry more than one copy-email button, since only the retired department's pages did. The part still binds every [data-copy-email] button it finds.",
     "December 2026, all four regions: the winter issue. The head preloads Newsreader's display cut and takes the winter icon; the masthead and the menu name Tools, Writing, Back issues, LinkedIn and Email instead of numbered departments and the Résumé button, and the menu opens with the cover story; the colophon keeps the résumé and the note for agents in its Elsewhere list; the script changed in one comment. The autumn chrome lives on inside autumn-2026.html, which the press does not touch.",
     "December 2026, script: on the home page the masthead turns solid as the cover's nameplate scrolls up to the issue line, not once the name has gone under it, so one no longer prints over the other.",
-    "December 2026, script: the page notes whether the last thing the reader did was a tap or a key, so Safari no longer leaves a focus ring on Menu and its X after a tap. A key brings it back."
+    "December 2026, script: the page notes whether the last thing the reader did was a tap or a key, so Safari no longer leaves a focus ring on Menu and its X after a tap. A key brings it back.",
+    "December 2026, script: the home page's bar waits until the cover's nameplate has gone past the top, then fades in. The issue line it used to meet is on the cover now and scrolls away with it. The script also reads the newest of the observer's entries, not the first, so a quick nudge can't leave the bar solid at the top.",
+    "December 2026, head: tokens.css and site.css are linked with a version (STYLE_VERSION in build-pages.js), so a browser that still holds the old styles does not lay the new pages out with them."
   ],
   "pages": [
     "index.html",
@@ -20,9 +22,9 @@
     "life-strategy.html"
   ],
   "regions": {
-    "head": "096ea7663288de590d7c0b9b8e88b0728f8ef99a1369155d5793d1e567624842",
+    "head": "00c16f77d50584823c49bbb5799a36c368928ce7962314fee8985297aa019271",
     "top": "64af26ecb74b86a5a53fcb7af55dd1a89cfb13430c764318acab02757fead98e",
     "colophon": "754506b44ffe008224278512c1cded08f33cb4e6674657aa682849962b6f0141",
-    "script": "13cbf6510dcabcbd1b86befed998ced1392c31c608c82f30d1ad2d6f5832316f"
+    "script": "30a11218d1923db66004686a1bb124445be40b221b0c72db412df4aa441f45f4"
   }
 }

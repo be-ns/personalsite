@@ -45,8 +45,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -86,16 +86,11 @@
     /* ---------- Opener: short, so the form starts on the first screen ---------- */
     .opener { padding-block: var(--space-5) var(--space-6); }
     .opener-title:focus { outline: none; }
-    /* The leaflet's reflection goes out before the picture ends. */
-    .opener-art .pic { --fade-to: 16%; }
     .opener-example { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-2); }
     .opener-example .btn { margin-top: 0; }
     .opener-example .t-note { flex: 1 1 18rem; max-width: 27em; }
     @media (min-width: 840px) {
       .opener { grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 22rem); column-gap: clamp(3rem, 8vw, 7rem); }
-      /* Beside the words the picture comes in close. */
-      .opener-art .pic { --fade-from: 9%; --fade-to: 34%; }
-      .opener-art img { scale: 1.3; transform-origin: 50% 60%; }
     }
 
     /* ---------- The builder ----------
@@ -117,7 +112,7 @@
       .builder > .tool-nav { grid-area: 2 / 1; }
       /* A long text scrolls inside the preview, under its heading and switch. The quarter rem is room for focus rings. */
       .builder-paper { grid-area: 1 / 2 / span 2; margin: -0.25rem; padding: 0 0.25rem 0.25rem; }
-      .paper-head { position: sticky; top: 0; z-index: 1; padding-top: 0.25rem; background: var(--ground); }
+      .paper-head { position: sticky; top: 0; z-index: 1; padding-top: 0.25rem; background: var(--grain) var(--ground); }
     }
 
     /* The template: a radio button, its words and a drawing of its cover. */
@@ -299,7 +294,7 @@
             <p class="t-note">Fills the form with sample content so you can see the finished pamphlet. Replace it with your own details.</p>
           </div>
         </div>
-        <div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/leaflet-480.avif 480w, images/winter-2026/leaflet-960.avif 960w" sizes="(min-width: 840px) 29rem, 100vw"><img src="images/winter-2026/leaflet.jpg" width="960" height="960" alt=""></picture></div>
+        <div class="opener-art"><picture class="pic pic--foot"><source media="(max-width: 839px)" type="image/avif" srcset="images/winter-2026/leaflet-fade-phone-960.avif"><source type="image/avif" srcset="images/winter-2026/leaflet-open-960.avif"><img src="images/winter-2026/leaflet-fade.jpg" width="960" height="960" alt=""></picture></div>
       </section>
 
       <div class="builder">
@@ -1508,15 +1503,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

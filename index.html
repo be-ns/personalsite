@@ -43,8 +43,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
   <style>
     /* The home page's own rules: the cover, the front page, the cover story's
@@ -54,19 +54,24 @@
        A stage the shape of the picture, held to the top right. The page's
        black is the picture's black and the picture goes dark at its foot, so
        wherever the stage stops the page carries on, and the type sits in the
-       dark. The tall picture ends in the dark by itself. */
-    .cover { position: relative; container-type: size; height: max(34rem, min(100svh, 68vw)); margin-top: -3.5rem; overflow: clip; background: var(--ground); color: var(--ink); }
-    .cover-stage { --fade-to: 22%; position: absolute; top: 0; right: 0; width: min(100cqw, 160cqh); aspect-ratio: 8 / 5; background: var(--art-ground); }
+       dark. The tall picture ends in the dark by itself. The lamp is a second
+       picture of the lot, lit, laid over the first: nothing here is blended as
+       the page moves. */
+    .cover { position: relative; container-type: size; height: max(34rem, min(100svh, 68vw)); margin-top: -3.5rem; overflow: clip; background: var(--grain) var(--ground); color: var(--ink); }
+    .cover-stage { position: absolute; top: 0; right: 0; width: min(100cqw, 160cqh); aspect-ratio: 8 / 5; background: var(--art-ground); }
     .cover-stage img { width: 100%; height: 100%; }
-    .cover-stage .cover-lamp { position: absolute; left: 56%; top: 30%; width: 34%; height: 44%; mix-blend-mode: plus-lighter; }
+    .cover-stage::after { content: ""; position: absolute; inset: 0; background: var(--grain); }
+    .cover-stage .cover-lamp { position: absolute; left: 56%; top: 30%; width: 34%; height: 44%; }
     /* The one moment on the page: the lot switches on, once. */
     @media (prefers-reduced-motion: no-preference) {
-      .cover-stage .cover-lamp { animation: lamp-on 1.5s 0.7s var(--motion-easing-standard) both; }
+      .cover-stage .cover-lamp { animation: lamp-on 1.5s 0.7s var(--motion-easing-standard) backwards; }
       @keyframes lamp-on { 0% { opacity: 0; } 9% { opacity: 0.5; } 16% { opacity: 0.12; } 30% { opacity: 0.62; } 100% { opacity: 1; } }
     }
     /* Shade under the nav. */
     .cover::before { content: ""; position: absolute; inset: 0 0 auto 0; z-index: 1; height: 9rem; background: linear-gradient(to bottom, var(--ground), transparent); opacity: 0.86; pointer-events: none; }
     .cover-in { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding-block: 4.75rem clamp(1.5rem, 4.5cqh, 3rem); }
+    /* The issue, printed on the cover where the bar has it on every other page. */
+    .cover-issue { position: absolute; top: 1.2rem; }
     .nameplate { font: var(--type-nameplate-weight) var(--type-nameplate-size) / var(--type-nameplate-line) var(--type-nameplate-family); letter-spacing: var(--type-nameplate-tracking); }
     .cover-story { margin-top: auto; max-width: 27rem; }
     .cover-story h2 { font: var(--type-display-weight) clamp(3rem, 6.6cqw, 6.25rem) / 0.94 var(--type-display-family); letter-spacing: -0.035em; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -79,7 +84,7 @@
     /* Portrait: the tall picture, its rim held above the type. */
     @media (max-aspect-ratio: 1 / 1) {
       .cover { --title: clamp(2.75rem, 13.4cqw, 6rem); height: max(36rem, min(100svh, 190vw)); }
-      .cover-stage { --fade-to: 0%; left: 0; right: auto; top: min(0px, 100cqh - 17.5rem - 106cqw, 100cqh - 11.5rem - 1.88 * var(--title) - 104cqw); width: 100cqw; aspect-ratio: 12 / 19; }
+      .cover-stage { left: 0; right: auto; top: min(0px, 100cqh - 17.5rem - 106cqw, 100cqh - 11.5rem - 1.88 * var(--title) - 104cqw); width: 100cqw; aspect-ratio: 12 / 19; }
       .cover-stage .cover-lamp { left: 20%; top: 24%; width: 64%; height: 38%; }
       .cover-in { padding-top: 4.25rem; }
       .cover-story { max-width: 34rem; }
@@ -90,14 +95,25 @@
     }
     .cover-credit { padding-block: var(--space-3); }
 
-    /* While the cover is in view the bar is clear and set in the cover's inks. */
-    :root.js:has(.cover) .masthead:not([data-cover-gone]) { background: transparent; --ink: var(--palette-enamel); --ink-quiet: var(--palette-ash); --spot-large: var(--palette-filament); --focus: var(--palette-lamplight); --rule: rgb(241 234 225 / 0.3); }
+    /* The bar over the cover: clear, in the cover's inks, with only its controls
+       showing. Once the big name has gone up past the top (the script sets
+       data-cover-gone), the bar's ground and the small name fade in together,
+       so nothing lands in one frame and nothing slides. Going back they leave
+       faster, before the big name is under them. When the fade is over the bar
+       takes the colour itself, where Safari looks for one for the status bar. */
+    .js .masthead { background: none; }
+    .js .masthead[data-cover-gone] { background-color: var(--ground); transition: background-color 0s 0.28s; }
+    .js .masthead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grain) var(--ground); }
+    .js .masthead :is(.wordmark, .masthead-nav a, .edition-words, .menu-btn), .js .masthead::before { transition: opacity 0.28s var(--motion-easing-standard), color 0.28s var(--motion-easing-standard); }
+    .js .masthead:not([data-cover-gone], :has(.wordmark:focus-visible)) { --ink: var(--palette-enamel); --ink-quiet: var(--palette-ash); --spot-large: var(--palette-filament); --focus: var(--palette-lamplight); --rule: rgb(241 234 225 / 0.3); }
+    .js .masthead:not([data-cover-gone], :has(.wordmark:focus-visible))::before { opacity: 0; transition-duration: 0.16s; }
+    .js .masthead:not([data-cover-gone], :has(.wordmark:focus-visible)) .wordmark { opacity: 0; transition-duration: 0.1s; }
 
     /* ---------- The front page: a letter, and what is inside ---------- */
     .front { padding-block: clamp(3rem, 7vw, 6rem) var(--space-section); }
     .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--layout-column-gap); }
     .letter-photo { width: 8.5rem; }
-    .letter-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: url(#firelight); }
+    .letter-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .letter-text { max-width: 38rem; }
     .letter-text h2 { margin-bottom: var(--space-4); }
     .letter-text p + p { margin-top: 0.85em; }
@@ -119,10 +135,11 @@
     }
 
     /* ---------- The cover story: one pin a price ---------- */
-    .story { position: relative; padding-block: var(--space-section) clamp(2rem, 4vw, 4rem); background: var(--ground); color: var(--ink); }
+    .story { position: relative; padding-block: var(--space-section) clamp(2rem, 4vw, 4rem); background: var(--grain) var(--ground); color: var(--ink); }
     .pins { position: relative; }
     .pins .pic { aspect-ratio: 16 / 9; background: none; }
-    .pins .pic img { object-position: 50% 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%); mask-image: linear-gradient(to bottom, transparent, #000 4%); }
+    .pins .pic img { object-position: 50% 0; }
+    .pins .pic::after { background: var(--grain), linear-gradient(to bottom, var(--ground), transparent 4%); }
     .story-words { display: grid; justify-items: start; gap: var(--space-4); max-width: 34rem; }
     .story-words .btn { white-space: normal; }
     .pin-key { list-style: none; display: grid; gap: var(--space-4); margin-top: var(--space-5); }
@@ -317,37 +334,24 @@
   </dialog>
   <!-- /chrome:top -->
 
-  <!-- The photo print: shadows near coal, highlights warm (theme.json, texture.photo). -->
-  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="firelight" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0.35" result="flat"/>
-        <feComponentTransfer in="flat">
-          <feFuncR type="table" tableValues="0.086 0.5 0.941"/>
-          <feFuncG type="table" tableValues="0.051 0.4 0.847"/>
-          <feFuncB type="table" tableValues="0.043 0.34 0.768"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
-
   <main id="main" class="issue">
     <section class="cover" data-edition="night" aria-label="Cover">
-      <div class="cover-stage pic--fade" aria-hidden="true">
+      <div class="cover-stage" aria-hidden="true">
         <picture>
           <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="images/winter-2026/cover-tall-800.avif 800w, images/winter-2026/cover-tall-1200.avif 1200w" sizes="100vw">
           <source media="(max-aspect-ratio: 1/1)" srcset="images/winter-2026/cover-tall.jpg">
-          <source type="image/avif" srcset="images/winter-2026/cover-wide-1600.avif 1600w, images/winter-2026/cover-wide-2400.avif 2400w" sizes="min(100vw, 160vh)">
-          <img src="images/winter-2026/cover-wide.jpg" width="2400" height="1500" alt="" fetchpriority="high">
+          <source type="image/avif" srcset="images/winter-2026/cover-wide-fade-1600.avif 1600w, images/winter-2026/cover-wide-fade-2400.avif 2400w" sizes="min(100vw, 160vh)">
+          <img src="images/winter-2026/cover-wide-fade.jpg" width="2400" height="1500" alt="" fetchpriority="high">
         </picture>
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="images/winter-2026/cover-tall-lamp-512.avif 512w, images/winter-2026/cover-tall-lamp-768.avif 768w" sizes="64vw">
-          <source media="(max-aspect-ratio: 1/1)" srcset="images/winter-2026/cover-tall-lamp.jpg">
-          <source type="image/avif" srcset="images/winter-2026/cover-wide-lamp-544.avif 544w, images/winter-2026/cover-wide-lamp-816.avif 816w" sizes="min(34vw, 54vh)">
-          <img class="cover-lamp" src="images/winter-2026/cover-wide-lamp.jpg" width="816" height="660" alt="">
+          <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="images/winter-2026/cover-tall-lit-512.avif 512w, images/winter-2026/cover-tall-lit-768.avif 768w" sizes="64vw">
+          <source media="(max-aspect-ratio: 1/1)" srcset="images/winter-2026/cover-tall-lit.webp">
+          <source type="image/avif" srcset="images/winter-2026/cover-wide-lit-544.avif 544w, images/winter-2026/cover-wide-lit-816.avif 816w" sizes="min(34vw, 54vh)">
+          <img class="cover-lamp" src="images/winter-2026/cover-wide-lit.webp" width="816" height="660" alt="">
         </picture>
       </div>
       <div class="wrap cover-in">
+        <p class="cover-issue t-folio">Winter 2026, issue 02</p>
         <h1 class="nameplate" id="hero-heading">Ben Siverly</h1>
         <div class="cover-story">
           <h2><a href="housing-as-an-api-call.html"><span>Housing </span><span>as an </span><span>API call</span></a></h2>
@@ -360,7 +364,7 @@
 
     <section class="front" aria-label="From the editor, and contents">
       <div class="wrap grid">
-        <figure class="letter-photo"><img src="images/ben.jpg" srcset="images/ben.jpg 560w, images/ben@2x.jpg 1120w" sizes="176px" width="560" height="700" alt="Ben Siverly, smiling, in front of a wooden fence hung with string lights"></figure>
+        <figure class="letter-photo"><picture><source type="image/avif" srcset="images/winter-2026/ben-420.avif 420w, images/winter-2026/ben-560.avif 560w" sizes="(min-width: 900px) 176px, 136px"><img src="images/winter-2026/ben.jpg" width="560" height="700" alt="Ben Siverly, smiling, in front of a wooden fence hung with string lights"></picture></figure>
         <div class="letter-text">
           <h2 class="t-headline">Winter is for plans.</h2>
           <p class="t-deck">It&rsquo;s when gardeners work out what the ground will hold. The cover story does that for one lot in San Mateo: what the law allows on it, and what a builder can afford to pay for it.</p>
@@ -391,7 +395,7 @@
         <figure class="pins">
           <picture class="pic">
             <source type="image/avif" srcset="images/winter-2026/pins-1000.avif 1000w, images/winter-2026/pins-2000.avif 2000w" sizes="(min-width: 900px) min(94vw, 84rem), 125vw">
-            <img src="images/winter-2026/pins.jpg" width="2000" height="1333" loading="lazy" alt="A chart made of glowing pins standing on a bar, one for each purchase price from $1.10M to $2.30M. Eight tall white-hot pins step down from $1.10M to $1.45M, eight shorter red ones carry on to $1.85M, and nine dark ones hang below the bar as losses from $1.90M up.">
+            <img src="images/winter-2026/pins.jpg" width="2000" height="1333" fetchpriority="low" alt="A chart made of glowing pins standing on a bar, one for each purchase price from $1.10M to $2.30M. Eight tall white-hot pins step down from $1.10M to $1.45M, eight shorter red ones carry on to $1.85M, and nine dark ones hang below the bar as losses from $1.90M up.">
           </picture>
           <ul class="pin-key t-caption">
             <li class="k-pass"><b>$1.10M to $1.45M</b>Works. Investors net 15% a year or more, and a refinance could repay the construction loan.</li>
@@ -410,13 +414,13 @@
           <p>Free, no accounts, and in every issue.</p>
           <p class="t-small t-quiet">Your AI agent can run the first six too: each one takes URL parameters and registers WebMCP tools. <a href="llms.txt">llms.txt</a> has the list.</p>
         </li>
-        <li class="tool"><a href="native-plant-finder.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/poppy-480.avif 480w, images/winter-2026/poppy-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/poppy.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Native Plant Finder</h3><p class="t-small">California native plants for your ZIP code and the light you get.</p></a></li>
-        <li class="tool"><a href="life-strategy.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/matrix-480.avif 480w, images/winter-2026/matrix-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/matrix.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Life Strategy Matrix</h3><p class="t-small">Rate eight areas of your life and see which one to invest in next.</p></a></li>
-        <li class="tool"><a href="decision-assist.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/balance-480.avif 480w, images/winter-2026/balance-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/balance.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Decision Assist</h3><p class="t-small">Score your options against what matters most.</p></a></li>
-        <li class="tool"><a href="memorial-pamphlet.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/leaflet-480.avif 480w, images/winter-2026/leaflet-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/leaflet.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Memorial Pamphlet Creator</h3><p class="t-small">A simple, dignified pamphlet for a memorial service.</p></a></li>
-        <li class="tool"><a href="service-of-life.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/candle-480.avif 480w, images/winter-2026/candle-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/candle.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Service of Life Builder</h3><p class="t-small">A liturgy for a memorial or a celebration of life.</p></a></li>
-        <li class="tool"><a href="memorial-preferences.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/pencil-480.avif 480w, images/winter-2026/pencil-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/pencil.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Memorial Preferences Worksheet</h3><p class="t-small">One page for your service wishes. Print it and fill it in by hand.</p></a></li>
-        <li class="tool"><a href="https://github.com/be-ns/AbiertoClaw" rel="noopener"><picture class="pic pic--fade" style="--fade-dir: to bottom; --fade-foot: 24%"><source type="image/avif" srcset="images/winter-2026/claw-480.avif 480w, images/winter-2026/claw-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/claw.jpg" width="960" height="960" loading="lazy" alt=""></picture><h3 class="t-title">Abierto<wbr>Claw</h3><p class="t-small">A plugin that keeps the Hermes agent on today&rsquo;s best free model. On GitHub.</p></a></li>
+        <li class="tool"><a href="native-plant-finder.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/poppy-fade-288.avif 288w, images/winter-2026/poppy-fade-576.avif 576w, images/winter-2026/poppy-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/poppy-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Native Plant Finder</h3><p class="t-small">California native plants for your ZIP code and the light you get.</p></a></li>
+        <li class="tool"><a href="life-strategy.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/matrix-fade-288.avif 288w, images/winter-2026/matrix-fade-576.avif 576w, images/winter-2026/matrix-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/matrix-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Life Strategy Matrix</h3><p class="t-small">Rate eight areas of your life and see which one to invest in next.</p></a></li>
+        <li class="tool"><a href="decision-assist.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/balance-fade-288.avif 288w, images/winter-2026/balance-fade-576.avif 576w, images/winter-2026/balance-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/balance-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Decision Assist</h3><p class="t-small">Score your options against what matters most.</p></a></li>
+        <li class="tool"><a href="memorial-pamphlet.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/leaflet-fade-288.avif 288w, images/winter-2026/leaflet-fade-576.avif 576w, images/winter-2026/leaflet-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/leaflet-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Memorial Pamphlet Creator</h3><p class="t-small">A simple, dignified pamphlet for a memorial service.</p></a></li>
+        <li class="tool"><a href="service-of-life.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/candle-fade-288.avif 288w, images/winter-2026/candle-fade-576.avif 576w, images/winter-2026/candle-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/candle-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Service of Life Builder</h3><p class="t-small">A liturgy for a memorial or a celebration of life.</p></a></li>
+        <li class="tool"><a href="memorial-preferences.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/pencil-fade-288.avif 288w, images/winter-2026/pencil-fade-576.avif 576w, images/winter-2026/pencil-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/pencil-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Memorial Preferences Worksheet</h3><p class="t-small">One page for your service wishes. Print it and fill it in by hand.</p></a></li>
+        <li class="tool"><a href="https://github.com/be-ns/AbiertoClaw" rel="noopener"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/claw-fade-288.avif 288w, images/winter-2026/claw-fade-576.avif 576w, images/winter-2026/claw-fade-960.avif 960w" sizes="(min-width: 1024px) 21rem, (min-width: 720px) 32vw, 47vw"><img src="images/winter-2026/claw-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><h3 class="t-title">Abierto<wbr>Claw</h3><p class="t-small">A plugin that keeps the Hermes agent on today&rsquo;s best free model. On GitHub.</p></a></li>
       </ol>
     </section>
 
@@ -425,7 +429,7 @@
         <article class="winter-read">
           <h2 class="edge" id="writing-heading">Writing</h2>
           <a href="serotiny.html">
-            <picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/cone-480.avif 480w, images/winter-2026/cone-960.avif 960w" sizes="(min-width: 900px) 42rem, 94vw"><img src="images/winter-2026/cone.jpg" width="960" height="960" loading="lazy" alt="A pine cone opening in the heat of a fire, letting its seeds go"></picture>
+            <picture class="pic"><source type="image/avif" srcset="images/winter-2026/cone-fade-288.avif 288w, images/winter-2026/cone-fade-576.avif 576w, images/winter-2026/cone-fade-960.avif 960w" sizes="(min-width: 900px) 42rem, 94vw"><img src="images/winter-2026/cone-fade.jpg" width="960" height="960" fetchpriority="low" alt="A pine cone opening in the heat of a fire, letting its seeds go"></picture>
             <h3 class="t-headline">Serotiny</h3>
             <p>Some pine cones only open in a fire. A father loads a dying phone with everything he knows, for a daughter who is leaving and doesn&rsquo;t want it.</p>
             <p class="t-folio">Story in draft, <span data-read="serotiny.html#piece-body">23</span> min</p>
@@ -433,13 +437,13 @@
         </article>
         <div class="pieces-col">
           <ol class="pieces">
-            <li><a href="where-im-from.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/rows-480.avif"><img src="images/winter-2026/rows.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">Where I&rsquo;m from</span><span class="t-folio">Essay, <span data-read="where-im-from.html#piece-body">2</span> min</span></a></li>
-            <li><a href="nobody-claps.html"><picture class="pic pic--fade" style="--fade-dir: to bottom; --fade-to: 36%; --fade-foot: 24%"><source type="image/avif" srcset="images/winter-2026/two-480.avif"><img src="images/winter-2026/two.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">Nobody Claps</span><span class="t-folio">Essay, <span data-read="nobody-claps.html#piece-body">1</span> min</span></a></li>
-            <li><a href="building-things-worth-losing.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/cards-480.avif"><img src="images/winter-2026/cards.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">On Building Things Worth Losing</span><span class="t-folio">Essay, <span data-read="building-things-worth-losing.html#piece-body">2</span> min</span></a></li>
-            <li><a href="milk.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/drop-480.avif"><img src="images/winter-2026/drop.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">milk</span><span class="t-folio">Poem</span></a></li>
-            <li><a href="hot-pig-summer.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/straw-480.avif"><img src="images/winter-2026/straw.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">hot pig summer</span><span class="t-folio">Poem</span></a></li>
-            <li><a href="the-room-love-needs-to-breathe.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/room-480.avif"><img src="images/winter-2026/room.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">the room love needs to breathe</span><span class="t-folio">Poem</span></a></li>
-            <li><a href="come-down.html"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/stairs-480.avif"><img src="images/winter-2026/stairs.jpg" width="960" height="960" loading="lazy" alt=""></picture><span class="t-title">come down</span><span class="t-folio">Poem</span></a></li>
+            <li><a href="where-im-from.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/rows-fade-288.avif"><img src="images/winter-2026/rows-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">Where I&rsquo;m from</span><span class="t-folio">Essay, <span data-read="where-im-from.html#piece-body">2</span> min</span></a></li>
+            <li><a href="nobody-claps.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/two-fade-288.avif"><img src="images/winter-2026/two-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">Nobody Claps</span><span class="t-folio">Essay, <span data-read="nobody-claps.html#piece-body">1</span> min</span></a></li>
+            <li><a href="building-things-worth-losing.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/cards-fade-288.avif"><img src="images/winter-2026/cards-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">On Building Things Worth Losing</span><span class="t-folio">Essay, <span data-read="building-things-worth-losing.html#piece-body">2</span> min</span></a></li>
+            <li><a href="milk.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/drop-fade-288.avif"><img src="images/winter-2026/drop-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">milk</span><span class="t-folio">Poem</span></a></li>
+            <li><a href="hot-pig-summer.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/straw-fade-288.avif"><img src="images/winter-2026/straw-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">hot pig summer</span><span class="t-folio">Poem</span></a></li>
+            <li><a href="the-room-love-needs-to-breathe.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/room-fade-288.avif"><img src="images/winter-2026/room-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">the room love needs to breathe</span><span class="t-folio">Poem</span></a></li>
+            <li><a href="come-down.html"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/stairs-fade-288.avif"><img src="images/winter-2026/stairs-fade.jpg" width="960" height="960" fetchpriority="low" alt=""></picture><span class="t-title">come down</span><span class="t-folio">Poem</span></a></li>
           </ol>
           <a class="btn btn--text" href="writings.html">All writing <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -613,15 +617,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

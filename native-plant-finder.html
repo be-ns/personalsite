@@ -44,8 +44,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -99,7 +99,8 @@
     .input-section .opener-title { font-size: var(--title); }
     .input-section .t-deck { display: var(--deck); }
     .input-section .btn { margin-top: 0; }
-    .opener-art img { opacity: calc(0.4 + 0.9 * var(--sun)); filter: brightness(max(1, 0.6 + 0.6 * var(--sun))) contrast(max(1, 0.95 + 0.075 * var(--sun))); mix-blend-mode: lighten; mask-image: linear-gradient(var(--art-ground) 80%, transparent); transition: opacity var(--motion-duration-long), filter var(--motion-duration-long); }
+    .opener-art img { opacity: calc(0.4 + 0.9 * var(--sun)); filter: brightness(max(1, 0.6 + 0.6 * var(--sun))) contrast(max(1, 0.95 + 0.075 * var(--sun))); transition: opacity var(--motion-duration-long), filter var(--motion-duration-long); }
+    .opener-art .pic::after { background: var(--grain), linear-gradient(to top, var(--art-ground), transparent 20%); }
     .opener { --opener-needs: 37rem; }
     @media (max-width: 839px) { .opener-art .pic { aspect-ratio: 2 / 1; } .opener-art img { object-position: 50% 41%; } }
     .finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); width: 100%; max-width: 48rem; margin-top: var(--gap); }
@@ -128,7 +129,7 @@
 
     /* Forced colors: a bloom color is a swatch, so it stays; the picture ends square. */
     .stem::after, .plant-bloom-dot { forced-color-adjust: none; }
-    @media (forced-colors: active) { .opener-art img { mask-image: none; mix-blend-mode: normal; } }
+    @media (forced-colors: active) { .opener-art .pic::after { background: var(--grain); } }
 
     /* Once a search has run the opener steps back, so its results start on the
        first screen. data-linked covers a shared link's first paint, before the
@@ -151,7 +152,7 @@
     .results-title { font: 320 clamp(2.5rem, 6vw, 4.5rem) / 0.95 var(--font-display); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.035em; text-wrap: balance; }
     .results-meta { color: var(--ink-quiet); text-wrap: balance; }
     .results-none { max-width: 34em; padding-bottom: var(--space-7); }
-    .sticky-actions { position: sticky; top: 3.5rem; z-index: 30; display: flex; align-items: center; gap: clamp(0.5rem, 3vw, 1.5rem); min-height: 4rem; border-block: var(--rule-hairline) solid var(--rule); background: var(--ground); }
+    .sticky-actions { position: sticky; top: 3.5rem; z-index: 30; display: flex; align-items: center; gap: clamp(0.5rem, 3vw, 1.5rem); min-height: 4rem; border-block: var(--rule-hairline) solid var(--rule); background: var(--grain) var(--ground); }
     /* The bar sits inside the space kept above (scroll-padding), so tabbing along it must not scroll the page. */
     .sticky-actions .btn { flex: none; scroll-margin-top: -4rem; }
     .sticky-actions svg { flex: none; width: 1.125rem; height: 1.125rem; }
@@ -2162,15 +2163,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

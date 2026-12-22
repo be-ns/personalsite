@@ -102,9 +102,9 @@ type is 12px.
   picture stands for two things.
 - **The black is the page's black.** Every picture is graded so its darkest tone is Coal.
   In Night it has no edge; in Day it sits on the page as a dark plate.
-- **A picture goes out like a coal.** Where one fades (`.pic--fade` in `site.css`), its
-  light cools from yellow through orange and red to black. A plain fade takes the yellow
-  through gray.
+- **A picture goes out like a coal.** Where one fades, its light cools from yellow through
+  orange and red to black. A plain fade takes the yellow through gray. The fade is in the
+  file (`SHOWN` in `art/winter-2026/export.py`), not laid over it by the browser.
 - **No picture ends in a hard edge.** One that runs past its frame, such as the field or the
   milk, is lit as a single pool of light that dies before it gets there (`POOLS` in
   `art/winter-2026/export.py`). One with a reflection fades at its foot, and a full-width
@@ -187,6 +187,13 @@ type is 12px.
 
 Things arrive once and sit still. On the cover the lot switches on, once, like a tube
 warming up. `prefers-reduced-motion` turns it off, along with every transition.
+
+Scrolling is the reader's motion, so nothing gets in its way. No blending, filter or mask on
+a picture, and no sheet of grain fixed over the window: the browser draws those again as the
+page moves, and on a phone a quick flick runs into blank screen. The light, the fades and
+the grain are in the files. The bar is fixed, not sticky, which Safari lays out again at
+every step. Nothing changes size as Safari's bars tuck away, so a height is asked of `svh`,
+not of the window (`test/scroll.test.js`).
 
 ## Accessibility floor
 

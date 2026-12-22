@@ -16,6 +16,7 @@ const path = require('path');
 const ROOT = __dirname;
 const THEME = path.join(ROOT, 'theme.json');
 const OUT = path.join(ROOT, 'tokens.css');
+const GRAIN_TILES = ['grain-night', 'grain-day'];
 
 const ALIAS = /\{([a-z0-9.-]+)\}/gi;
 
@@ -164,6 +165,10 @@ function build(theme = loadTheme()) {
   scalars.push(...typeLines(theme));
   scalars.push(`--texture-grain: ${grainImage(theme)};`);
   scalars.push(`--texture-grain-tile: ${theme.texture.grain.$value.tile}px;`);
+  // The same grain as a ready-made tile for each edition, one speck to a screen
+  // pixel at any density. The prefixed name is the one every browser knows.
+  const tile = (name) => `url('${theme.texture[name].$value}')`;
+  for (const name of GRAIN_TILES) scalars.push(`--texture-${name}: -webkit-image-set(${[1, 2, 3].map((x) => `${tile(name)} ${x}x`).join(', ')});`);
   for (const [key, value] of Object.entries(theme.texture.photo.$value)) {
     scalars.push(`--texture-photo-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}: ${css(theme, { $value: value })};`);
   }
@@ -176,6 +181,10 @@ function build(theme = loadTheme()) {
     '/* Generated from theme.json by build-tokens.js. Do not edit by hand. */\n',
     ...faces,
     block(':root', scalars),
+    // Safari makes the inline grain at one speck to a CSS pixel and stretches
+    // it to the screen, so there the tile is stretched the same way.
+    '/* Safari, the only browser that knows this property, draws its grain softer. */\n' +
+      `@supports (-webkit-initial-letter: 1) {\n${block(':root', GRAIN_TILES.map((name) => `--texture-${name}: ${tile(name)};`)).replace(/^/gm, '  ').trimEnd()}\n}\n`,
     `/* ${def[0].toUpperCase() + def.slice(1)} edition: the default on every device. */\n` +
       block(`:root, [data-edition="${def}"]`, editionLines(theme, def, deps)),
     ...other.map((name) => block(`[data-edition="${name}"]`, editionLines(theme, name, deps))),

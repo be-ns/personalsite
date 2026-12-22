@@ -44,8 +44,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -108,9 +108,9 @@
     /* ---------- The opener ----------
        The lit lot from the air, full width, with the words in the dark. The
        picture fades into the page's black, so the type never sits on it. */
-    .cs-open { position: relative; display: grid; align-items: end; overflow: clip; background: var(--ground); color: var(--ink); }
-    .cs-open-pic .pic { --fade-from: 2%; --fade-to: 40%; aspect-ratio: 5 / 4; width: 100%; max-height: 60svh; }
-    .cs-open-pic img { object-position: 66% 50%; }
+    .cs-open { position: relative; display: grid; align-items: end; overflow: clip; background: var(--grain) var(--ground); color: var(--ink); }
+    .cs-open-pic .pic { aspect-ratio: 5 / 4; width: 100%; max-height: 60svh; }
+    .cs-open-pic img { object-position: 66% 100%; }
     .cs-open-words { position: relative; display: grid; justify-items: start; gap: var(--space-4); padding-block: 0 var(--space-7); }
     .cs-open h1 { font: var(--type-display-weight) clamp(3.25rem, 7.6vw, 7.25rem) / 0.92 var(--type-display-family); letter-spacing: -0.038em; }
     .cs-open h1 span { display: block; }
@@ -119,7 +119,7 @@
     @media (min-width: 720px) {
       .cs-open { min-height: min(calc(100svh - 3.5rem), 58vw); }
       .cs-open-pic { position: absolute; inset: 0 0 0 auto; width: 78%; }
-      .cs-open-pic .pic { --fade-dir: to right; --fade-from: -6%; --fade-to: 62%; --fade-foot: 30%; height: 100%; max-height: none; aspect-ratio: auto; }
+      .cs-open-pic .pic { height: 100%; max-height: none; aspect-ratio: auto; }
       .cs-open-words { max-width: 36rem; padding-block: var(--space-7) clamp(2rem, 6vh, 4.5rem); }
       .cs-open .t-deck { max-width: min(27em, 50vw); }
     }
@@ -395,7 +395,7 @@
        Full width and always dark. From 1024px each row is named at its left
        end, on the row (the places come from the render, art/winter-2026).
        Narrower screens list the rows under the picture, front row first. */
-    .cs-breaks { margin-top: var(--space-7); padding-block: var(--space-7); background: var(--ground); color: var(--ink); }
+    .cs-breaks { margin-top: var(--space-7); padding-block: var(--space-7); background: var(--grain) var(--ground); color: var(--ink); }
     .cs-breaks-words { display: grid; gap: var(--space-3); max-width: 34rem; }
     .beads { margin-top: var(--space-5); }
     .beads-stage { position: relative; }
@@ -442,7 +442,7 @@
     /* On a phone the answers sit above the sliders and stay in sight. */
     @media (max-width: 599px) and (min-height: 500px) {
       .cs-pg-in { display: flex; flex-direction: column; }
-      .cs-pg .cs-figs { order: -1; position: sticky; top: 3.5rem; z-index: 1; margin-top: 0; padding-bottom: var(--space-3); background: var(--ground); }
+      .cs-pg .cs-figs { order: -1; position: sticky; top: 3.5rem; z-index: 1; margin-top: 0; padding-bottom: var(--space-3); background: var(--grain) var(--ground); }
       .cs-ctl input { scroll-margin-top: 18rem; }
       .cs-reset { align-self: flex-start; }
     }
@@ -467,7 +467,7 @@
     /* Once the contents have scrolled away, a Contents link waits at the foot of
        the screen, as Serotiny's Chapters link does. Without script it is always there. */
     .cs-to-toc { position: sticky; bottom: var(--space-4); z-index: 2; display: flex; justify-content: flex-end; margin-block: calc(var(--space-3) - var(--space-7)) var(--space-3); pointer-events: none; transition: opacity var(--motion-duration-short), visibility var(--motion-duration-short); }
-    .cs-to-toc .btn { gap: 0.5em; background: var(--ground); pointer-events: auto; }
+    .cs-to-toc .btn { gap: 0.5em; background: var(--grain) var(--ground); pointer-events: auto; }
     .cs-to-toc .ico { rotate: -90deg; }
     .js .cs-to-toc:not(.is-shown) { opacity: 0; visibility: hidden; }
     html { scroll-padding-bottom: 5rem; }   /* Tab scrolls a focused control clear of the pill */
@@ -573,7 +573,7 @@
 
   <main id="main" class="case">
     <header class="cs-open" data-edition="night">
-      <div class="cs-open-pic"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/lot-lit-1000.avif 1000w, images/winter-2026/lot-lit-2000.avif 2000w" sizes="(min-width: 720px) 78vw, 100vw"><img src="images/winter-2026/lot-lit.jpg" width="1000" height="625" alt="A model neighborhood from above, glowing red. One long, narrow lot is lit white-gold, with five homes on it."></picture></div>
+      <div class="cs-open-pic"><picture class="pic pic--foot"><source media="(max-width: 719px) and (max-height: 480px)" type="image/avif" srcset="images/winter-2026/lot-lit-fade-side-1200.avif"><source media="(max-width: 719px)" type="image/avif" srcset="images/winter-2026/lot-lit-fade-phone-1200.avif"><source media="(min-width: 1100px) and (min-aspect-ratio: 19/10)" type="image/avif" srcset="images/winter-2026/lot-lit-open-wide-1000.avif 1000w, images/winter-2026/lot-lit-open-wide-2000.avif 2000w" sizes="78vw"><source type="image/avif" srcset="images/winter-2026/lot-lit-open-1000.avif 1000w, images/winter-2026/lot-lit-open-2000.avif 2000w" sizes="78vw"><img src="images/winter-2026/lot-lit-open.jpg" width="1000" height="625" alt="A model neighborhood from above, glowing red. One long, narrow lot is lit white-gold, with five homes on it."></picture></div>
       <div class="wrap">
         <div class="cs-open-words">
           <p class="t-kicker">Cover story, Winter 2026</p>
@@ -1034,7 +1034,7 @@
             </div>
             <figure class="beads">
               <div class="beads-stage">
-                <picture class="pic"><source type="image/avif" srcset="images/winter-2026/beads-1000.avif 1000w, images/winter-2026/beads-2000.avif 2000w" sizes="(min-width: 1024px) 75vw, 100vw"><img src="images/winter-2026/beads.jpg" width="1000" height="625" loading="lazy" alt="Six rows of glass beads, one bead for each $10,000 of profit. The front row, the plan, is the longest and brightest. The four behind it are shorter and redder, and the last, a loss, is dark."></picture>
+                <picture class="pic"><source type="image/avif" srcset="images/winter-2026/beads-1000.avif 1000w, images/winter-2026/beads-2000.avif 2000w" sizes="(min-width: 1024px) 75vw, 100vw"><img src="images/winter-2026/beads.jpg" width="1000" height="625" fetchpriority="low" alt="Six rows of glass beads, one bead for each $10,000 of profit. The front row, the plan, is the longest and brightest. The four behind it are shorter and redder, and the last, a loss, is dark."></picture>
                 <ol class="bead-key">
                 <li class="is-plan" style="--y: 84.9%"><span>The plan</span> <b>$457k</b></li>
                 <li style="--y: 76.7%"><span>The buyer&rsquo;s property tax resets</span> <b>$284k</b></li>
@@ -1939,15 +1939,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>
