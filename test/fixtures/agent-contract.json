@@ -1,5 +1,5 @@
 {
-  "$comment": "The agent contract, captured from the committed pages at 561e4c4 before any tool was restyled. Every tool slice must keep it. test/agent-contract.test.js runs each page's scripts in node (test/page-sandbox.js) and checks the WebMCP tools it registers (names, descriptions, input schemas, annotations), the URL parameters it reads and the storage keys it touches against this file, plus the URL templates and the labels llms.txt quotes. check-browser.js runs the pages in Chrome and checks the read-only outputs, the llms.txt example outputs (sha256), that each example link shows what the tool shows for the same input and the answer its `summary` names (the summary must also be what the tool returns), and what each prefilled link in `prefilled` loads or does. `urlParamNotes` names parameters a page reads that llms.txt does not list as URL parameters, with the reason. Change it only together with llms.txt, on purpose.",
+  "$comment": "The agent contract, captured from the committed pages at 561e4c4 before any tool was restyled. Every tool slice must keep it. test/agent-contract.test.js runs each page's scripts in node (test/page-sandbox.js) and checks the WebMCP tools it registers (names, descriptions, input schemas, annotations), the URL parameters it reads and the storage keys it touches against this file, plus the URL templates and the labels llms.txt quotes. check-browser.js runs the pages in Chrome and checks the read-only outputs, the llms.txt example outputs (sha256), that each example link shows what the tool shows for the same input and the answer its `summary` names (the summary must also be what the tool returns), and what each prefilled link in `prefilled` loads or does. `urlParamNotes` names parameters a page reads that llms.txt does not list as URL parameters, with the reason. Change it only together with llms.txt, on purpose. The plant finder's example was captured again in December 2026, when a plant's sun range was spelled out: Part Shade to Full Sun, not Part to Full. Nothing else in it changed.",
   "capturedFrom": "561e4c4",
   "llms": "llms.txt",
   "pages": {
@@ -393,7 +393,7 @@
             "nurseries": 3,
             "first": "California Fuchsia"
           },
-          "sha256": "ea1d035cd3df45a1f39cd50749a25c2b1ec4b48ae60e6d9de6ae1ee111982539"
+          "sha256": "7367d15fa71e565e9648e7bbaff807da6af30b4118a242960fc89a874be95aa3"
         }
       ],
       "prefilled": []
@@ -1582,6 +1582,6 @@
       "ai-native": "Ben-Siverly-Resume-AI-Native.pdf",
       "general": "Ben-Siverly-Resume.pdf"
     },
-    "default": "proptech"
+    "default": "payments"
   }
 }

@@ -3,6 +3,12 @@
   "state": "CA",
   "defaultRegionKey": "ca_ecoregion_central-valley",
   "defaultDisplayName": "Central Valley",
+  "areas": {
+    "950": "ca_ecoregion_central-coast",
+    "951": "ca_ecoregion_central-coast",
+    "954": "ca_ecoregion_north-coast",
+    "955": "ca_ecoregion_north-coast"
+  },
   "zips": {
     "95404": {
       "city": "Santa Rosa",

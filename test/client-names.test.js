@@ -1,13 +1,12 @@
 'use strict';
 
-// No client names (redesign-plan.md, QA every step). Prospective clients are
-// never named on the site. Their names live only in a local list,
-// .client-names at the repo root, which .gitignore keeps out of the repo:
-// one name a line, blank lines and lines starting with # ignored. When the
-// list is here, every page, every Markdown file (the consulting sources are
-// published as they are), llms.txt, sitemap.xml and the latest commit
-// message are checked against it, case aside, as whole words. Without the
-// list (CI, a fresh clone) the test skips.
+// No client names (redesign-plan.md, QA every step). Some names stay off the
+// site. They live only in a local list, .client-names at the repo root, which
+// .gitignore keeps out of the repo: one name a line, blank lines and lines
+// starting with # ignored. When the list is here, every page, every Markdown
+// file, llms.txt, sitemap.xml and the latest commit message are checked
+// against it, case aside, as whole words. Without the list (CI, a fresh
+// clone) the test skips.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -40,7 +39,7 @@ test('.client-names is kept out of the repo', () => {
   assert.ok(ignore.includes('.client-names'), '.gitignore lists .client-names');
 });
 
-test('no prospective client is named on the site, in its Markdown or in the last commit message', (t) => {
+test('no name on the local list is on the site, in its Markdown or in the last commit message', (t) => {
   if (!fs.existsSync(LIST)) {
     t.skip('no local .client-names list here; nothing to check against');
     return;

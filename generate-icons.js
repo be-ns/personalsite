@@ -1,10 +1,10 @@
 // Site icons, drawn from favicon.svg (npm run generate-icons).
 //
 // favicon.svg is the source and the icon most browsers use: "BS" in the
-// nameplate's display cut (assets/fonts/fraunces-display.woff2, Fraunces at
-// optical size 144, weight 800), outlined as paths with fontTools so no font
-// loads, Char on a Toxic Orange square, the cover at 16 pixels. This script
-// rasterizes it for the places that want a PNG:
+// headline face (assets/fonts/newsreader-display-roman.woff2, Newsreader at
+// optical size 72, weight 600), outlined as paths with fontTools so no font
+// loads, Enamel on a square of Red paper. This script rasterizes it for the
+// places that want a PNG:
 //
 //   apple-touch-icon.png           180  iOS home screen (full bleed; iOS
 //                                       rounds the corners itself)
@@ -20,7 +20,9 @@
 //
 // Browsers, Safari above all, cache a site icon by its address for a long
 // time, so every link to an icon carries ?v=VERSION. Bump VERSION whenever
-// favicon.svg changes, then run this script and node build-pages.js.
+// favicon.svg changes, then run this script and node build-pages.js. Version 2
+// was the autumn 2026 mark; that issue carries its own copy in
+// assets/autumn-2026/, so this script never redraws it.
 //
 // The mark is paths, so sharp (a devDependency, librsvg underneath) draws it
 // the same everywhere. Run it after changing favicon.svg.
@@ -30,8 +32,9 @@ const path = require('path');
 
 const ROOT = __dirname;
 const SOURCE = path.join(ROOT, 'favicon.svg');
+const FIELD = '#C02A10'; // Red paper, the square's color
 
-const VERSION = '2';
+const VERSION = '3';
 
 const ICO = { file: 'favicon.ico', sizes: [16, 32, 48] };
 
@@ -44,8 +47,8 @@ const ICONS = [
 ];
 
 // A maskable icon keeps what matters inside a circle of 80% of its width,
-// centred. The mark spans 84 of the 100 units across; at 0.72 its corners sit
-// 35 units from the centre, inside the circle's 40.
+// centred. The mark spans 78 of the 100 units across and 49 down; at 0.72 its
+// corners sit 33 units from the centre, inside the circle's 40.
 const MASKABLE_SCALE = 0.72;
 
 function maskable(svg) {
@@ -83,7 +86,7 @@ async function main() {
     const out = path.join(ROOT, icon.file);
     await sharp(src, { density: Math.ceil((72 * icon.size) / 100) * 2 })
       .resize(icon.size, icon.size)
-      .flatten({ background: '#FE5F35' })
+      .flatten({ background: FIELD })
       .png({ compressionLevel: 9, palette: icon.size <= 192 })
       .toFile(out);
     console.log(`  ${icon.file}  ${icon.size}x${icon.size}  ${(fs.statSync(out).size / 1024).toFixed(1)} KB`);
@@ -92,7 +95,7 @@ async function main() {
   for (const size of ICO.sizes) {
     const data = await sharp(Buffer.from(svg), { density: Math.ceil((72 * size) / 100) * 2 })
       .resize(size, size)
-      .flatten({ background: '#FE5F35' })
+      .flatten({ background: FIELD })
       .png({ compressionLevel: 9 })
       .toBuffer();
     pngs.push({ size, data });

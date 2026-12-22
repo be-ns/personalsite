@@ -1,8 +1,7 @@
 'use strict';
 
-// The shared chrome: build-pages.js stamps it, this file holds the ratchet.
-// Every page either carries the chrome, waits in PENDING, or is EXEMPT with a
-// written reason. PENDING may only shrink, and must end empty.
+// The shared chrome: build-pages.js stamps it, and every page either carries
+// all of it or is EXEMPT here with a written reason.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,23 +9,8 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { ROOT, htmlPages, readPage } = require('./helpers');
+const { ROOT, htmlPages, readPage, MOVED } = require('./helpers');
 const press = require('../build-pages');
-
-// The pages still on the old design when the chrome arrived (step 0 of
-// redesign-plan.md). Frozen: a new page is born with the chrome.
-const ORIGINAL_PENDING = [
-  'building-things-worth-losing.html', 'come-down.html', 'decision-assist.html', 'hot-pig-summer.html',
-  'index.html', 'life-strategy.html', 'memorial-pamphlet.html', 'memorial-preferences.html', 'milk.html',
-  'native-plant-finder.html', 'nobody-claps.html', 'orale.html', 'resume.html', 'serotiny.html',
-  'service-of-life.html', 'the-room-love-needs-to-breathe.html', 'writings.html',
-];
-
-// Not migrated yet. Take a page off this list in the commit that stamps it.
-const PENDING = [
-  'decision-assist.html', 'memorial-pamphlet.html', 'memorial-preferences.html',
-  'native-plant-finder.html', 'orale.html', 'service-of-life.html',
-];
 
 // Pages that never take the whole chrome, and the regions they do take.
 const EXEMPT = {
@@ -35,18 +19,21 @@ const EXEMPT = {
     reason: 'A frozen hiring submission: noindex, linked from nowhere, kept exactly as it was sent.',
   },
   'orale.html': {
-    regions: ['head'],
-    reason: 'A private single-user practice app with its own controls: it takes the head (fonts, tokens, edition) and keeps its own screens.',
+    regions: [],
+    reason: 'A private, unlisted practice app with its own look and controls. It is not part of the magazine and shares only the site icon.',
   },
+  'autumn-2026.html': {
+    regions: [],
+    reason: 'A back issue, kept as it was published: its own masthead, menu, colophon and script, and its own styles in assets/autumn-2026/ (test/autumn.test.js).',
+  },
+  ...Object.fromEntries(Object.keys(MOVED).map((page) => [page, {
+    regions: [],
+    reason: 'An old address that redirects at once: one heading and one link, for a browser that does not follow the refresh.',
+  }])),
 };
 
 const FULL = ['head', 'top', 'colophon', 'script'];
 const regions = (page) => Object.keys(press.regionsOf(page, readPage(page)).found);
-
-test('PENDING only shrinks', () => {
-  for (const page of PENDING) assert.ok(ORIGINAL_PENDING.includes(page), `${page} was not pending at step 0; new pages carry the chrome from the start`);
-  assert.equal(new Set(PENDING).size, PENDING.length, 'no page is listed twice');
-});
 
 test('every exemption has a reason', () => {
   for (const [page, { reason, regions: allowed }] of Object.entries(EXEMPT)) {
@@ -58,11 +45,7 @@ test('every exemption has a reason', () => {
 
 for (const page of htmlPages()) {
   test(`${page} carries the chrome it should`, () => {
-    const has = regions(page).filter((r) => r !== 'art').sort();
-    if (PENDING.includes(page)) {
-      assert.deepEqual(has, [], `${page} is PENDING, so it carries no chrome yet; take it off PENDING when you stamp it`);
-      return;
-    }
+    const has = regions(page).sort();
     const want = (EXEMPT[page] ? EXEMPT[page].regions : FULL).slice().sort();
     assert.deepEqual(has, want, `${page} carries ${want.join(', ') || 'no chrome regions'}`);
   });
@@ -107,39 +90,35 @@ test('404.html links root-absolute, so it works at any missing path', () => {
 
 test('site.json keeps the facts the chrome needs', () => {
   const site = press.loadSite();
-  assert.equal(site.issue.season, 'Autumn 2026');
-  assert.deepEqual(site.departments.map((d) => d.num), ['01', '02', '03', '04']);
+  assert.equal(site.issue.season, 'Winter 2026');
+  assert.equal(site.issue.number, '02');
+  assert.ok(fs.existsSync(path.join(ROOT, site.issue.cover.page)), 'the cover story has a page');
+  assert.deepEqual(site.departments.map((d) => d.id), ['tools', 'writing', 'back-issues']);
   assert.ok(fs.existsSync(path.join(ROOT, site.resume.pdf)), 'the public résumé PDF exists');
   assert.ok(readPage(site.resume.page).includes(`href="${site.resume.pdf}"`), 'resume.html offers the same PDF');
-  // The same base64 address the home page uses.
+  // The same base64 address on every page.
   assert.ok(readPage('index.html').includes(`data-email="${site.contact.email}"`));
 });
 
-test('consulting is on (redesign-plan.md, step 5): the colophon and the menu sheet link its front page', () => {
+test('the masthead and the menu name the departments, LinkedIn and Email, and nothing else', () => {
   const site = press.loadSite();
-  assert.equal(site.consulting.enabled, true);
-  assert.equal(site.consulting.num, '05');
-  assert.ok(fs.existsSync(path.join(ROOT, site.consulting.page)), `${site.consulting.page} exists`);
-  const own = press.loadSources().map((s) => s.page);
-  const href = (page) => `href="${page === '404.html' ? '/' : ''}${site.consulting.page}"`;
-  // Every colophon but those of the pages that carry the department itself
-  // (the issue and the Consulting pages), which would say it twice.
-  for (const page of stamped().filter((p) => regions(p).includes('colophon'))) {
-    const colophon = regionText(page, readPage(page), 'colophon');
-    if (page === 'index.html' || own.includes(page)) assert.doesNotMatch(colophon, /colophon-consulting/, `${page} carries 05 Consulting already`);
-    else assert.ok(colophon.includes(href(page)), `${page}'s colophon links ${site.consulting.page}`);
-  }
-  // A department of the issue, not a masthead link: the masthead stays 01 to
-  // 04. The menu sheet adds it as a quieter fifth row, so a phone reaches it
-  // without scrolling past the whole issue, marked on the Consulting pages.
+  assert.ok(!('consulting' in site), 'site.json carries no consulting department');
+  const want = ['Tools', 'Writing', 'Back issues', 'LinkedIn', 'Email'];
+  const flat = (el) => press.textContent(el, (e) => e.tag === 'svg').replace(/\s+/g, ' ').trim();
   for (const page of stamped().filter((p) => regions(p).includes('top'))) {
-    const top = regionText(page, readPage(page), 'top');
-    const masthead = top.slice(top.indexOf('<header class="masthead">'), top.indexOf('</header>'));
-    assert.doesNotMatch(masthead, /consulting/i, `${page}'s masthead`);
-    const row = /<li class="sheet-more"><a ([^>]*)>/.exec(top);
-    assert.ok(row && row[1].startsWith(href(page)), `${page}'s menu sheet has the 05 Consulting row`);
-    const here = page === site.consulting.page ? ' aria-current="page"' : own.includes(page) ? ' aria-current="true"' : '';
-    assert.equal(row[1], href(page) + here, `${page}: the 05 row is marked only on the Consulting pages`);
+    const html = readPage(page);
+    const top = press.parseHtml(regionText(page, html, 'top'));
+    for (const [list, names] of [['masthead-nav', want], ['sheet-list', [site.issue.cover.name, ...want]]]) {
+      const [nav] = press.findAll(top, (el) => press.hasClass(el, list));
+      const links = press.findAll(nav, (el) => el.tag === 'a');
+      assert.deepEqual(links.map(flat), names, `${page}: .${list}`);
+      const to = Object.fromEntries(links.map((a) => [flat(a), a.attrs.href]));
+      assert.equal(to.LinkedIn, site.contact.linkedin, `${page}: LinkedIn`);
+      // Email goes to the foot of the same page, where one press copies the address.
+      assert.equal(to.Email, '#email', `${page}: Email`);
+    }
+    assert.equal(press.findAll(press.parseHtml(html), (el) => el.attrs.id === 'email').length, 1, `${page} has #email`);
+    for (const name of ['top', 'colophon']) assert.doesNotMatch(regionText(page, html, name), /consult/i, `${page}: chrome:${name}`);
   }
 });
 
@@ -148,14 +127,14 @@ test('the press refuses what the grammar does not allow', () => {
   const shell = (headJson = '', topJson = '') => `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <!-- chrome:head${headJson} -->\n  <!-- /chrome:head -->\n</head>\n<body>\n  <!-- chrome:top${topJson} -->\n  <!-- /chrome:top -->\n  <main id="main"><h1>Hi</h1></main>\n  <!-- chrome:colophon -->\n  <!-- /chrome:colophon -->\n  <!-- chrome:script -->\n  <!-- /chrome:script -->\n</body>\n</html>\n`;
   assert.doesNotThrow(() => press.stamp(page, shell()));
   assert.throws(() => press.stamp(page, shell(' {"colour":"red"}')), /unknown parameter "colour"/);
-  assert.throws(() => press.stamp(page, shell(' {"dept":"work"}')), /"dept" belongs on chrome:top/);
+  assert.throws(() => press.stamp(page, shell(' {"dept":"tools"}')), /"dept" belongs on chrome:top/);
   assert.throws(() => press.stamp(page, shell('', ' {"dept":"kitchen"}')), /dept must be one of/);
   assert.throws(() => press.stamp(page, shell(' {"root":"/"}')), /only 404.html takes root/);
   assert.throws(() => press.stamp(page, shell().replace('<main id="main">', '<main id="menu">')), /ids used by both the chrome and the page: menu/);
   assert.throws(() => press.stamp(page, shell().replace('  <!-- chrome:script -->\n  <!-- /chrome:script -->\n', '')), /come together/);
   assert.throws(() => press.stamp(page, shell().replace('<body>\n', '<body>\n  <p>first</p>\n')), /chrome:top must come first/);
   assert.throws(() => press.stamp(page, shell().replace('<!-- chrome:colophon -->\n  <!-- /chrome:colophon -->', '<script>/* <!-- chrome:colophon --> */</script>')), /never closed|closes nothing|opens inside|inside a script|come together/);
-  assert.throws(() => press.stamp(page, shell().replace('<main id="main"><h1>Hi</h1></main>', '<main id="main"><svg><use href="#art-marigold"/></svg></main>')), /does not name "marigold"|only a chrome:art region/);
+  assert.throws(() => press.stamp(page, shell().replace('<!-- chrome:colophon -->', '<!-- chrome:art -->').replace('<!-- /chrome:colophon -->', '<!-- /chrome:art -->')), /art/, 'the autumn engravings went with their issue');
 });
 
 // ---------------------------------------------------------------- freeze ----
@@ -174,7 +153,7 @@ test('the press refuses what the grammar does not allow', () => {
 //      build-pages.js or site.json, run `npm run pages`, and update the
 //      fixture in the same commit, saying why.
 const FROZEN = ['index.html', 'kit.html', '404.html', 'life-strategy.html'];
-const SHARED = ['head', 'top', 'colophon', 'script'];
+const SHARED = FULL;
 const freeze = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-freeze.json'), 'utf8'));
 const sha = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
@@ -188,13 +167,12 @@ function regionText(page, html, name) {
 function normalized(name, text) {
   const site = press.loadSite();
   const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const depts = site.departments.map((d) => d.id).join('|');
+  // Where a department's link goes from a page that does not carry its section.
+  const away = Object.fromEntries(site.departments.map((d) => [d.id, d.page || `index.html#${d.id}`]));
   let lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   if (name === 'colophon') {
-    // The consulting line (step 5) is a site.json switch, not a change to
-    // the frozen partial: it comes out with the home colophon's own lines.
     const contact = `<p class="t-small">${esc(site.home.contact)}</p>`;
-    lines = lines.filter((l) => !l.startsWith('<p class="t-small colophon-note">') && !l.startsWith('<p class="t-small colophon-consulting">') && l !== contact);
+    lines = lines.filter((l) => !l.startsWith('<p class="t-small colophon-note">') && l !== contact);
   }
   return lines.join('\n')
     .replace(/ aria-current="(true|page)"/g, '')
@@ -202,13 +180,13 @@ function normalized(name, text) {
     .replace(/href="\/#/g, 'href="index.html#')
     .replace(/href="\/"/g, 'href="index.html"')
     .replace(/(href|src)="\/(?!\/)/g, '$1="')
-    .replace(new RegExp(`href="#(${depts})"`, 'g'), 'href="index.html#$1"');
+    .replace(new RegExp(`href="#(${Object.keys(away).join('|')})"`, 'g'), (m, id) => `href="${away[id]}"`);
 }
 
 const shelled = () => stamped().filter((p) => regions(p).includes('top'));
 
 test('the frozen pages carry the whole chrome', () => {
-  for (const page of FROZEN) assert.deepEqual(regions(page).filter((r) => r !== 'art').sort(), FULL.slice().sort(), `${page} carries ${FULL.join(', ')}`);
+  for (const page of FROZEN) assert.deepEqual(regions(page).sort(), FULL.slice().sort(), `${page} carries ${FULL.join(', ')}`);
   assert.deepEqual(freeze.pages, FROZEN, 'the fixture names the same pages');
 });
 
@@ -233,23 +211,10 @@ test('every page with the chrome carries the same partials, once its parameters 
       assert.equal(normalized(name, regionText(page, readPage(page), name)), want, `${page}: chrome:${name} is not the frozen ${name} (compared with ${FROZEN[0]})`);
     }
   }
-  // Pages that take the head alone (orale.html, when it moves) share it too.
+  // A page that takes the head alone shares it too.
   for (const page of stamped().filter((p) => !pages.includes(p))) {
     assert.equal(normalized('head', regionText(page, readPage(page), 'head')), normalized('head', regionText(FROZEN[0], readPage(FROZEN[0]), 'head')), `${page}: chrome:head`);
   }
-});
-
-test('every engraving is drawn the same on every page that shows it', () => {
-  const drawings = new Map();
-  for (const page of stamped()) {
-    const art = regionText(page, readPage(page), 'art');
-    if (!art) continue;
-    for (const m of art.matchAll(/<symbol id="(art-[a-z-]+)"[\s\S]*?<\/symbol>/g)) {
-      if (!drawings.has(m[1])) drawings.set(m[1], { page, svg: m[0] });
-      else assert.equal(m[0], drawings.get(m[1]).svg, `${page}: #${m[1]} differs from ${drawings.get(m[1]).page}`);
-    }
-  }
-  assert.ok(drawings.has('art-marigold'), 'the marigold is shown');
 });
 
 test('the chrome matches the freeze (test/fixtures/chrome-freeze.json)', () => {

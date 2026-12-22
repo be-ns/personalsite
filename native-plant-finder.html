@@ -14,29 +14,39 @@
   <meta property="og:image" content="https://bensiverly.com/images/og-native-plant-finder.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A free tool by Ben Siverly: Native Plant Finder. California native plants for your ZIP code and sun. Engraving of California poppies.">
+  <meta property="og:image:alt" content="A free tool by Ben Siverly: Native Plant Finder. California native plants for your ZIP code and sun. Picture of a California poppy lit from inside.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Native Plant Finder · Ben Siverly">
   <meta name="twitter:description" content="Find native plants that thrive in your area. Support local pollinators and reduce maintenance.">
   <meta name="twitter:image" content="https://bensiverly.com/images/og-native-plant-finder.png">
-  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Native Plant Finder. California native plants for your ZIP code and sun. Engraving of California poppies.">
+  <meta name="twitter:image:alt" content="A free tool by Ben Siverly: Native Plant Finder. California native plants for your ZIP code and sun. Picture of a California poppy lit from inside.">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://bensiverly.com/native-plant-finder.html">
-
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png?v=2">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0047AB">
-  <style>
-    .skip-link { position: absolute; left: 8px; top: -56px; z-index: 1000; padding: 0.6rem 1rem; background: #0047AB; color: #fff; border-radius: 0 0 6px 6px; font: 600 0.95rem/1 system-ui, sans-serif; text-decoration: none; }
-    .skip-link:focus { top: 0; }
-    ::selection { background-color: #FFE227; color: #1A1A1A; }
-  </style>
+  <!-- chrome:head -->
+  <meta name="theme-color" content="#0D0908">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Apply a saved edition before first paint. Night is the default on every device.
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('edition');
+        if (saved === 'day' || saved === 'night') document.documentElement.dataset.edition = saved;
+      } catch (err) { /* storage blocked: stay on Night */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <!-- /chrome:head -->
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -71,2189 +81,317 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
   <!-- jsPDF for PDF export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
-    /* ==========================================================================
-       CSS Variables - Editorial Design System
-       ========================================================================== */
-    :root {
-      /* Backgrounds - Clean, minimal */
-      --color-bg: #FAFAF9;
-      --color-bg-secondary: #F5F5F3;
-      --color-bg-card: #FFFFFF;
-
-      /* Text hierarchy */
-      --color-text: #1A1A1A;
-      --color-text-secondary: #6B6B6B;
-      --color-text-tertiary: #9CA3AF;
-      --color-muted: #6B6B6B;
-
-      /* Accent colors - used sparingly */
-      --color-accent-primary: #1E3A2F;
-      --color-accent-secondary: #E87B35;
-      --color-accent-tertiary: #7C6F64;
-
-      /* Legacy mappings for compatibility */
-      --color-bay-deep: #1E3A2F;
-      --color-sage: #4A6355;
-      --color-poppy: #E87B35;
-      --color-stone: #9CA3AF;
-      --color-cream: #F5F5F3;
-      --color-off-white: #FAFAF9;
-      --color-charcoal: #1A1A1A;
-      --color-bg-alt: #F5F5F3;
-      --color-border: #E5E5E5;
-      --color-manzanita: #E87B35;
-      --color-earth: #7C6F64;
-      --color-accent: #E87B35;
-      --color-accent-hover: #D46A2A;
-
-      /* Plant layer colors - subtle, refined */
-      --color-canopy: #1E3A2F;
-      --color-small-tree: #2D4A3D;
-      --color-tall-shrub: #3D5A4D;
-      --color-low-shrub: #4D6A5D;
-      --color-ground: #5D7A6D;
-
-      /* Water level colors - refined blues */
-      --color-water-very-low: #E8F0F5;
-      --color-water-low: #D4E6F1;
-      --color-water-moderate: #B8D4E3;
-
-      /* Wildlife tag colors */
-      --color-wildlife: #7C6F64;
-      --color-wildlife-subtle: #F5F2EF;
-
-      /* Care level colors */
-      --color-easy: #4A6355;
-      --color-moderate-care: #9CA3AF;
-
-      /* Semantic bloom colors */
-      --color-bloom-spring: #F4E6A1;
-      --color-bloom-summer: #E8A849;
-      --color-bloom-fall: #C17F59;
-      --color-bloom-winter: #A8B5A0;
-
-      /* Typography */
-      --font-heading: 'Instrument Serif', Georgia, serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-      /* Spacing */
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --space-xl: 4rem;
-
-      /* Radii - tighter, more refined */
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --radius-lg: 8px;
-
-      /* Transitions */
-      --transition-fast: 150ms ease;
-      --transition-base: 200ms ease;
-      --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-
-      /* Shadows - minimal, refined */
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.04);
-      --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.06);
-      --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    /* ==========================================================================
-       Base Styles
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-      /* Keep scrolled-to and focused content clear of the fixed header
-         plus the sticky actions bar (~100px together) */
-      scroll-padding-top: 7.5rem;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--color-text);
-      background-color: var(--color-bg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* ==========================================================================
-       Header
-       ========================================================================== */
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.875rem var(--space-md);
-      border-bottom: 1px solid var(--color-border);
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .site-brand {
-      font-family: var(--font-heading);
-      font-size: 1.125rem;
-      font-weight: 400;
-      color: var(--color-text);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-    }
-
-    .site-brand:hover {
-      color: var(--color-text-secondary);
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .tool-label {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--color-text-tertiary);
-    }
-
-    .reset-link {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--color-text-secondary);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.375rem 0.75rem;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .reset-link.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .reset-link:hover {
-      color: var(--color-text);
-      background-color: var(--color-bg-secondary);
-    }
-
-    /* ==========================================================================
-       Main Container
-       ========================================================================== */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-      padding: var(--space-lg) var(--space-md);
-    }
-
-    /* ==========================================================================
-       Tool Container
-       ========================================================================== */
-    .tool {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ==========================================================================
-       Input Section
-       ========================================================================== */
-    .input-section {
-      margin-bottom: var(--space-lg);
-      text-align: center;
-      padding: var(--space-lg) 0;
-    }
-
-    .input-header {
-      margin-bottom: var(--space-lg);
-    }
-
-    .input-title {
-      font-family: var(--font-heading);
-      font-size: 3rem;
-      font-weight: 400;
-      margin: 0 0 0.75rem 0;
-      color: var(--color-text);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .input-tagline {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 400;
-      font-style: italic;
-      color: var(--color-text-secondary);
-      margin: 0;
-    }
-
-    .input-subtitle {
-      display: none; /* Removed per design spec - users know what this is */
-    }
-
-    .input-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-lg);
-      max-width: 520px;
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    @media (max-width: 520px) {
-      .input-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-      }
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .input-label {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-text-tertiary);
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-    }
-
-    .input-label-icon {
-      width: 14px;
-      height: 14px;
-      color: var(--color-text-tertiary);
-    }
-
-    .input-text {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      background: var(--color-bg-card);
-      color: var(--color-text);
-      transition: all var(--transition-fast);
-    }
-
-    .input-text:focus {
-      outline: none;
-      border-color: var(--color-accent-primary);
-      box-shadow: 0 0 0 3px rgba(30, 58, 47, 0.08);
-    }
-
-    .input-text:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 2px;
-    }
-
-    .input-text.is-invalid {
-      border-color: #DC2626;
-    }
-
-    .input-text.is-invalid:focus {
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
-    }
-
-    .input-help {
-      font-size: 0.75rem;
-      color: var(--color-text-tertiary);
-    }
-
-    .input-error {
-      font-size: 0.75rem;
-      color: #DC2626;
-      display: none;
-    }
-
-    .input-error.is-visible {
-      display: block;
-    }
-
-    /* Example ZIP quick-picks */
-    .zip-examples {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.375rem;
-      margin-top: 0.125rem;
-    }
-
-    .zip-examples-label {
-      font-size: 0.6875rem;
-      color: var(--color-text-tertiary);
-    }
-
-    .zip-example-btn {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      padding: 0.25rem 0.5rem;
-      border: 1px solid var(--color-border);
-      background: var(--color-bg-card);
-      color: var(--color-text-secondary);
-      cursor: pointer;
-      border-radius: 100px;
-      transition: all var(--transition-fast);
-    }
-
-    .zip-example-btn:hover {
-      border-color: var(--color-accent-primary);
-      color: var(--color-accent-primary);
-    }
-
-    .zip-example-btn:focus-visible {
-      outline: 2px solid var(--color-accent-primary);
-      outline-offset: 2px;
-    }
-
-    /* Location Display */
-    .location-display {
-      display: none;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1rem;
-      background: var(--color-bg-secondary);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-border);
-    }
-
-    .location-display.is-visible {
-      display: flex;
-    }
-
-    .location-name {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--color-text);
-    }
-
-    .location-change {
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      margin-left: auto;
-    }
-
-    .location-change:hover {
-      color: var(--color-text);
-      text-decoration: underline;
-    }
-
-    /* Sun Slider */
-    .sun-slider-container {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .sun-slider-value {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--color-text);
-      min-height: 1.5rem;
-    }
-
-    .sun-slider-track {
-      position: relative;
-      width: 100%;
-      padding: 1rem 0;
-    }
-
-    .sun-slider-visual {
-      display: none; /* Simplified - removed visual icons */
-    }
-
-    .sun-icon {
-      display: none;
-    }
-
-    .sun-slider-input {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: linear-gradient(to right,
-        #9CA3AF 0%,
-        #E87B35 100%
-      );
-      border-radius: 3px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .sun-slider-input:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 4px;
-    }
-
-    .sun-slider-input::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      background: var(--color-bg-card);
-      border-radius: 50%;
-      cursor: grab;
-      border: 2px solid var(--color-accent-primary);
-      box-shadow: var(--shadow-md);
-      transition: all var(--transition-fast);
-    }
-
-    .sun-slider-input::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-    }
-
-    .sun-slider-input::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      transform: scale(0.95);
-    }
-
-    .sun-slider-input::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      background: var(--color-bg-card);
-      border-radius: 50%;
-      cursor: grab;
-      border: 2px solid var(--color-accent-primary);
-      box-shadow: var(--shadow-md);
-    }
-
-    .sun-slider-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 0.375rem;
-    }
-
-    .sun-slider-label {
-      font-size: 0.6875rem;
-      color: var(--color-text-tertiary);
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .sun-slider-label svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    /* Find Plants Button */
-    .find-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      padding: 0.875rem 2rem;
-      border: none;
-      background: var(--color-accent-primary);
-      color: white;
-      cursor: pointer;
-      border-radius: var(--radius-md);
-      transition: all var(--transition-fast);
-      margin-top: var(--space-lg);
-    }
-
-    .find-btn:hover {
-      background: #162E25;
-    }
-
-    .find-btn:active {
-      transform: scale(0.98);
-    }
-
-    .find-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .find-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* ==========================================================================
-       Results Section
-       ========================================================================== */
-    .results-section {
-      opacity: 1;
-      transition: opacity var(--transition-base);
-    }
-
-    .results-section.is-hidden {
-      display: none;
-    }
-
-    .results-section.is-transitioning {
-      opacity: 0;
-    }
-
-    .results-header {
-      margin-bottom: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .results-title {
-      font-family: var(--font-heading);
-      font-size: 1.75rem;
-      font-weight: 400;
-      margin: 0 0 0.25rem 0;
-      color: var(--color-text);
-      letter-spacing: -0.01em;
-    }
-
-    .results-meta {
-      font-size: 0.8125rem;
-      color: var(--color-text-tertiary);
-      margin: 0;
-    }
-
-    .region-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      padding: 0.375rem 0.75rem;
-      background: var(--color-bg-secondary);
-      border-radius: var(--radius-sm);
-      margin-top: 0.75rem;
-      color: var(--color-text-secondary);
-    }
-
-    .region-badge svg {
-      width: 14px;
-      height: 14px;
-      color: var(--color-text-tertiary);
-    }
-
-    /* Filter Section */
-    .filter-section {
-      margin-bottom: var(--space-md);
-      padding: var(--space-sm) 0;
-    }
-
-    .filter-title {
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-text-tertiary);
-      margin: 0 0 0.75rem 0;
-    }
-
-    .filter-groups {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .filter-group-label {
-      font-size: 0.625rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-text-tertiary);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-
-    .filter-pill {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      padding: 0.375rem 0.625rem;
-      border: none;
-      background: transparent;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      color: var(--color-text-secondary);
-    }
-
-    .filter-pill:hover {
-      background: var(--color-bg-secondary);
-      color: var(--color-text);
-    }
-
-    .filter-pill.is-active {
-      background: var(--color-accent-primary);
-      color: white;
-    }
-
-    .filter-pill svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .filter-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--color-border);
-    }
-
-    .filter-count {
-      font-size: 0.8125rem;
-      color: var(--color-text-secondary);
-    }
-
-    .filter-count strong {
-      color: var(--color-text);
-      font-weight: 500;
-    }
-
-    .filter-clear {
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .filter-clear:hover {
-      color: var(--color-text);
-      text-decoration: underline;
-    }
-
-    /* ==========================================================================
-       Layer Overview - Simplified horizontal tabs
-       ========================================================================== */
-    .layers-overview {
-      margin-bottom: var(--space-md);
-      padding: var(--space-sm) 0;
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .layers-overview-title {
-      display: none; /* Removed - using inline tabs instead */
-    }
-
-    .layers-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-
-    .layer-row {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-      padding: 0.5rem 0.75rem;
-      background: transparent;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      font-size: 0.8125rem;
-    }
-
-    .layer-row:hover {
-      background: var(--color-bg-secondary);
-    }
-
-    .layer-indicator {
-      width: 3px;
-      border-radius: 1.5px;
-      flex-shrink: 0;
-    }
-
-    .layer-indicator--canopy { background: var(--color-canopy); height: 16px; }
-    .layer-indicator--small-tree { background: var(--color-small-tree); height: 14px; }
-    .layer-indicator--tall-shrub { background: var(--color-tall-shrub); height: 12px; }
-    .layer-indicator--low-shrub { background: var(--color-low-shrub); height: 10px; }
-    .layer-indicator--ground { background: var(--color-ground); height: 8px; }
-
-    .layer-info {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-    }
-
-    .layer-name {
-      font-weight: 500;
-      font-size: 0.8125rem;
-      color: var(--color-text);
-    }
-
-    .layer-meta {
-      display: none; /* Simplified - removed description */
-    }
-
-    .layer-count {
-      font-size: 0.75rem;
-      font-weight: 400;
-      color: var(--color-text-tertiary);
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       Plant Cards
-       ========================================================================== */
-    .plants-section {
-      margin-bottom: var(--space-lg);
-    }
-
-    .plants-category {
-      margin-bottom: var(--space-xl);
-    }
-
-    .category-header {
-      margin-bottom: var(--space-sm);
-      padding: var(--space-md) 0;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .category-header-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-    }
-
-    .category-label {
-      font-size: 0.625rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text-tertiary);
-      margin-bottom: 0.25rem;
-    }
-
-    .category-title {
-      font-family: var(--font-heading);
-      font-size: 1.375rem;
-      font-weight: 400;
-      margin: 0;
-      color: var(--color-text);
-      letter-spacing: -0.01em;
-    }
-
-    .category-subtitle {
-      font-size: 0.8125rem;
-      color: var(--color-text-secondary);
-      font-style: italic;
-    }
-
-    .category-meta {
-      font-size: 0.75rem;
-      color: var(--color-text-tertiary);
-      font-weight: 400;
-      margin-top: 0.25rem;
-    }
-
-    /* Category info tooltip - modern 2026 design */
-    .category-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .category-info-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.25rem;
-      height: 1.25rem;
-      padding: 0;
-      border: none;
-      background: transparent;
-      color: var(--color-text-tertiary);
-      cursor: pointer;
-      border-radius: 50%;
-      transition: all var(--transition-fast);
-      flex-shrink: 0;
-    }
-
-    .category-info-btn:hover {
-      color: var(--color-sage);
-      background: var(--color-sage-subtle);
-    }
-
-    .category-info-btn:focus-visible {
-      outline: 2px solid var(--color-poppy);
-      outline-offset: 2px;
-    }
-
-    .category-info-btn svg {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    .category-info-btn[aria-expanded="true"] {
-      color: var(--color-sage);
-      background: var(--color-sage-subtle);
-    }
-
-    .category-tooltip {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: linear-gradient(135deg, var(--color-off-white) 0%, #FEFEFE 100%);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      animation: tooltipFadeIn 0.2s ease-out;
-    }
-
-    .category-tooltip.is-visible {
-      display: block;
-    }
-
-    @keyframes tooltipFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .category-tooltip-content {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-
-    .category-tooltip-icon {
-      flex-shrink: 0;
-      width: 2.5rem;
-      height: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--color-sage-subtle);
-      border-radius: var(--radius-md);
-      color: var(--color-sage);
-    }
-
-    .category-tooltip-icon svg {
-      width: 1.25rem;
-      height: 1.25rem;
-    }
-
-    .category-tooltip-text {
-      flex: 1;
-    }
-
-    .category-tooltip-heading {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-sage);
-      margin: 0 0 0.375rem 0;
-    }
-
-    .category-tooltip-description {
-      font-size: 0.875rem;
-      line-height: 1.5;
-      color: var(--color-text-secondary);
-      margin: 0;
-    }
-
-    /* Mobile adjustments for tooltip */
-    @media (max-width: 640px) {
-      .category-tooltip {
-        padding: 0.875rem 1rem;
-      }
-
-      .category-tooltip-content {
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .category-tooltip-icon {
-        width: 2rem;
-        height: 2rem;
-      }
-
-      .category-tooltip-icon svg {
-        width: 1rem;
-        height: 1rem;
-      }
-    }
-
-    .plants-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      background: var(--color-border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .plant-card {
-      background: var(--color-bg-card);
-      overflow: hidden;
-      transition: all var(--transition-fast);
-      cursor: pointer;
-      display: flex;
-      flex-direction: row;
-    }
-
-    .plant-card:hover {
-      background: var(--color-bg-secondary);
-    }
-
-    .plant-card.is-expanded {
-      background: var(--color-bg-secondary);
-    }
-
-    /* Plant Image/Placeholder - Simplified */
-    .plant-image-container {
-      width: 80px;
-      min-height: 80px;
-      flex-shrink: 0;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .plant-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    /* Subtle color blocks based on category */
-    .plant-placeholder--canopy_tree { background: linear-gradient(135deg, #E8EDE9 0%, #D4DED7 100%); }
-    .plant-placeholder--small_tree { background: linear-gradient(135deg, #EAF0EB 0%, #D8E4DB 100%); }
-    .plant-placeholder--tall_shrub { background: linear-gradient(135deg, #ECF2ED 0%, #DCE8DF 100%); }
-    .plant-placeholder--low_shrub { background: linear-gradient(135deg, #EEF4EF 0%, #E0EBE3 100%); }
-    .plant-placeholder--ground_cover { background: linear-gradient(135deg, #F0F5F1 0%, #E4EEE7 100%); }
-
-    .plant-placeholder-icon {
-      display: none; /* Removed per design spec */
-    }
-
-    .plant-bloom-badge {
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px 6px;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: var(--radius-sm);
-      font-size: 0.625rem;
-      font-weight: 500;
-      color: var(--color-text-secondary);
-    }
-
-    .plant-bloom-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-
-    /* Plant Content */
-    .plant-content {
-      flex: 1;
-      padding: var(--space-sm) var(--space-md);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-width: 0;
-    }
-
-    .plant-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      margin-bottom: 0.375rem;
-    }
-
-    .plant-name-group {
-      min-width: 0;
-    }
-
-    .plant-name {
-      font-family: var(--font-heading);
-      font-size: 1.125rem;
-      font-weight: 400;
-      margin: 0;
-      line-height: 1.3;
-      color: var(--color-text);
-    }
-
-    .plant-scientific {
-      font-size: 0.75rem;
-      font-style: italic;
-      color: var(--color-text-tertiary);
-      margin: 0.125rem 0 0 0;
-    }
-
-    /* Favorite Button - Subtle, appears on hover */
-    .plant-favorite {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      background: transparent;
-      border-radius: 50%;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      color: var(--color-text-tertiary);
-      opacity: 0;
-    }
-
-    .plant-card:hover .plant-favorite {
-      opacity: 1;
-    }
-
-    .plant-favorite:hover {
-      background: var(--color-bg-secondary);
-      color: var(--color-accent-secondary);
-    }
-
-    .plant-favorite.is-favorited {
-      opacity: 1;
-      color: var(--color-accent-secondary);
-    }
-
-    .plant-favorite svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* Tag Groups */
-    .plant-tags-grouped {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.375rem;
-      margin-top: 0.25rem;
-    }
-
-    .tag-group {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    /* Base Tag Style */
-    .plant-tag {
-      font-size: 0.625rem;
-      font-weight: 500;
-      padding: 0.1875rem 0.4375rem;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.1875rem;
-    }
-
-    .plant-tag svg {
-      width: 10px;
-      height: 10px;
-    }
-
-    /* Water Tags - Refined blues */
-    .plant-tag--water-very-low {
-      background: var(--color-water-very-low);
-      color: #6B98B5;
-    }
-
-    .plant-tag--water-low {
-      background: var(--color-water-low);
-      color: #4A7C9B;
-    }
-
-    .plant-tag--water-moderate {
-      background: var(--color-water-moderate);
-      color: #2E6080;
-    }
-
-    /* Wildlife Tags - Warm gray, icon-forward */
-    .plant-tag--wildlife {
-      background: var(--color-wildlife-subtle);
-      color: var(--color-wildlife);
-    }
-
-    /* Care Tags */
-    .plant-tag--easy {
-      background: rgba(74, 99, 85, 0.08);
-      color: var(--color-easy);
-    }
-
-    .plant-tag--deer {
-      background: rgba(124, 111, 100, 0.08);
-      color: var(--color-accent-tertiary);
-    }
-
-    /* Plant Details (Expanded) */
-    .plant-details {
-      display: none;
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--color-border);
-      margin-top: var(--space-sm);
-    }
-
-    .plant-card.is-expanded .plant-details {
-      display: block;
-      animation: slideDown 0.15s ease;
-    }
-
-    @keyframes slideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .plant-description {
-      font-size: 0.8125rem;
-      line-height: 1.6;
-      color: var(--color-text-secondary);
-      margin: 0 0 var(--space-sm) 0;
-    }
-
-    .plant-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-sm);
-      background: var(--color-bg);
-      padding: var(--space-sm);
-      border-radius: var(--radius-sm);
-    }
-
-    .plant-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-    }
-
-    .stat-label {
-      font-size: 0.625rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--color-text-tertiary);
-    }
-
-    .stat-value {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--color-text);
-    }
-
-    .plant-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      margin-top: var(--space-sm);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--color-text-secondary);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-    }
-
-    .plant-link:hover {
-      color: var(--color-text);
-    }
-
-    .plant-link svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    /* Mobile: Stack vertically */
-    @media (max-width: 520px) {
-      .plant-card {
-        flex-direction: row;
-      }
-
-      .plant-image-container {
-        width: 64px;
-        min-height: 64px;
-      }
-
-      .plant-favorite {
-        opacity: 1;
-      }
-    }
-
-    /* ==========================================================================
-       My Garden (Favorites) Section
-       ========================================================================== */
-    .my-garden-section {
-      margin-bottom: var(--space-md);
-      padding: var(--space-sm) var(--space-md);
-      background: var(--color-bg-card);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-border);
-    }
-
-    .my-garden-section.is-hidden {
-      display: none;
-    }
-
-    .my-garden-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-    }
-
-    .my-garden-title {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin: 0;
-      color: var(--color-text-tertiary);
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-    }
-
-    .my-garden-title svg {
-      width: 14px;
-      height: 14px;
-      color: var(--color-accent-secondary);
-    }
-
-    .my-garden-count {
-      font-size: 0.75rem;
-      color: var(--color-text-tertiary);
-    }
-
-    .my-garden-plants {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.375rem;
-    }
-
-    .my-garden-plant {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-      padding: 0.375rem 0.625rem;
-      background: var(--color-bg-secondary);
-      border-radius: var(--radius-sm);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--color-text);
-    }
-
-    .my-garden-plant-remove {
-      width: 16px;
-      height: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      background: transparent;
-      border-radius: 50%;
-      cursor: pointer;
-      color: var(--color-text-tertiary);
-      transition: all var(--transition-fast);
-    }
-
-    .my-garden-plant-remove:hover {
-      background: var(--color-border);
-      color: var(--color-text);
-    }
-
-    .my-garden-plant-remove svg {
-      width: 10px;
-      height: 10px;
-    }
-
-    /* ==========================================================================
-       Nurseries Section
-       ========================================================================== */
-    .nurseries-section {
-      margin-bottom: var(--space-lg);
-      padding: var(--space-md) 0;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .nurseries-header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-      margin-bottom: var(--space-sm);
-    }
-
-    .nurseries-label {
-      font-size: 0.625rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text-tertiary);
-    }
-
-    .nurseries-title {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 400;
-      margin: 0;
-      color: var(--color-text);
-    }
-
-    .nurseries-subtitle {
-      font-size: 0.8125rem;
-      color: var(--color-text-secondary);
-      margin: 0.25rem 0 var(--space-sm) 0;
-    }
-
-    .nurseries-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .nursery-item {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      padding: var(--space-sm);
-      background: var(--color-bg-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      transition: all var(--transition-fast);
-    }
-
-    .nursery-item:hover {
-      border-color: var(--color-text-tertiary);
-    }
-
-    .nursery-icon {
-      display: none; /* Removed per design spec */
-    }
-
-    .nursery-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .nursery-name {
-      font-weight: 500;
-      font-size: 0.875rem;
-      margin-bottom: 0.125rem;
-    }
-
-    .nursery-name a {
-      color: var(--color-text);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .nursery-name a:hover {
-      color: var(--color-accent-primary);
-    }
-
-    .nursery-name a svg {
-      width: 12px;
-      height: 12px;
-      color: var(--color-text-tertiary);
-    }
-
-    .nursery-address {
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-    }
-
-    .nursery-note {
-      font-size: 0.6875rem;
-      color: var(--color-text-tertiary);
-      margin-top: 0.25rem;
-    }
-
-    /* ==========================================================================
-       Sticky Actions Bar - Compact inline buttons
-       ========================================================================== */
-    .sticky-actions {
-      position: sticky;
-      top: 52px;
-      z-index: 50;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 0.5rem;
-      padding: 0.5rem 0;
-      margin-bottom: var(--space-sm);
-      background: rgba(250, 250, 249, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .sticky-actions-primary,
-    .sticky-actions-secondary {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 0.375rem;
-    }
-
-    .sticky-actions-secondary {
-      margin-left: auto;
-    }
-
-    /* ==========================================================================
-       Export/Action Buttons - Compact size
-       ========================================================================== */
-    .export-btn {
-      display: inline-flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 0.25rem;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1;
-      padding: 0.4375rem 0.75rem;
-      height: 30px;
-      border: none;
-      background: var(--color-accent-primary);
-      color: white;
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-fast);
-      white-space: nowrap;
-    }
-
-    .export-btn:hover {
-      background: #162E25;
-    }
-
-    .export-btn:active {
-      transform: scale(0.98);
-    }
-
-    .export-btn svg {
-      width: 12px !important;
-      height: 12px !important;
-      flex-shrink: 0;
-    }
-
-    .export-btn--secondary {
-      background: transparent;
-      color: var(--color-text-secondary);
-      padding: 0.4375rem 0.5rem;
-    }
-
-    .export-btn--secondary:hover {
-      background: var(--color-bg-secondary);
-      color: var(--color-text);
-    }
-
-    .export-section,
-    .export-title {
-      display: none;
-    }
-
-    /* ==========================================================================
-       Unsupported Region Message
-       ========================================================================== */
-    .unsupported-message {
-      text-align: center;
-      padding: var(--space-xl) var(--space-md);
-      background: var(--color-cream);
-      border-radius: var(--radius-lg);
-    }
-
-    .unsupported-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto var(--space-md);
-      color: var(--color-sage);
-    }
-
-    .unsupported-title {
-      font-family: var(--font-heading);
-      font-size: 1.375rem;
-      font-weight: 600;
-      margin: 0 0 var(--space-sm) 0;
-      color: var(--color-bay-deep);
-    }
-
-    .unsupported-text {
-      color: var(--color-muted);
-      margin: 0 0 var(--space-md) 0;
-      max-width: 400px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .unsupported-link {
-      color: var(--color-sage);
-      font-weight: 500;
-      transition: color var(--transition-fast);
-    }
-
-    .unsupported-link:hover {
-      color: var(--color-bay-deep);
-    }
-
-    /* ==========================================================================
-       Footer
-       ========================================================================== */
-    .site-footer {
-      padding: var(--space-lg) var(--space-md);
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--color-text-tertiary);
-      border-top: 1px solid var(--color-border);
-    }
-
-    .footer-content {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .privacy-note {
-      margin: 0 0 0.375rem 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.375rem;
-    }
-
-    .privacy-note svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .data-source {
-      margin: 0;
-    }
-
-    .data-source a {
-      color: var(--color-text-secondary);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-    }
-
-    .data-source a:hover {
-      color: var(--color-text);
-    }
-
-    /* ==========================================================================
-       Animations & Microinteractions
-       ========================================================================== */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .animate-fade-in {
-      animation: fadeInUp 0.3s ease forwards;
-      opacity: 0;
-    }
-
-    .animate-stagger-1 { animation-delay: 0.03s; }
-    .animate-stagger-2 { animation-delay: 0.06s; }
-    .animate-stagger-3 { animation-delay: 0.09s; }
-    .animate-stagger-4 { animation-delay: 0.12s; }
-    .animate-stagger-5 { animation-delay: 0.15s; }
-
-    /* Button press effect */
-    .find-btn:active,
-    .export-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Focus states for accessibility */
-    .find-btn:focus-visible,
-    .export-btn:focus-visible,
-    .filter-pill:focus-visible,
-    .plant-card:focus-visible,
-    .layer-row:focus-visible {
-      outline: 2px solid var(--color-accent-primary);
-      outline-offset: 2px;
-    }
-
-    /* Smooth transitions for interactive elements */
-    .plant-card,
-    .filter-pill,
-    .layer-row,
-    .nursery-item {
-      transition: background-color var(--transition-fast),
-                  border-color var(--transition-fast),
-                  transform var(--transition-fast);
-    }
-
-    /* ==========================================================================
-       Responsive Adjustments
-       ========================================================================== */
-    @media (max-width: 640px) {
-      .input-title {
-        font-size: 2.25rem;
-      }
-
-      .input-tagline {
-        font-size: 1.125rem;
-      }
-
-      .filter-groups {
-        flex-direction: column;
-        gap: var(--space-sm);
-      }
-
-      .layers-stack {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 0.5rem;
-      }
-
-      .layer-row {
-        flex-shrink: 0;
-      }
-
-      .sticky-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 0.375rem;
-      }
-
-      .sticky-actions-primary,
-      .sticky-actions-secondary {
-        width: auto;
-        justify-content: flex-start;
-      }
-
-      .sticky-actions-secondary {
-        margin-left: auto;
-      }
-
-      .export-btn {
-        font-size: 0.6875rem;
-        padding: 0.375rem 0.5rem;
-        height: 26px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .site-header {
-        padding: 0.75rem var(--space-sm);
-      }
-
-      main {
-        padding: var(--space-md) var(--space-sm);
-      }
-
-      .input-section {
-        padding: var(--space-lg) 0 var(--space-md);
-      }
-
-      .input-title {
-        font-size: 2rem;
-      }
-
-      .input-grid {
-        gap: var(--space-sm);
-      }
-
-      .results-title {
-        font-size: 1.5rem;
-      }
-
-      .category-title {
-        font-size: 1.25rem;
-      }
-
-      .plant-content {
-        padding: var(--space-xs) var(--space-sm);
-      }
-
-      .plant-name {
-        font-size: 1rem;
-      }
-    }
-
-    /* Mobile sticky CTA */
-    @media (max-width: 640px) {
-      .mobile-sticky-cta {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        padding: var(--space-sm);
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid var(--color-border);
-        z-index: 100;
-        display: none;
-      }
-
-      .mobile-sticky-cta.is-visible {
-        display: block;
-      }
-
-      .mobile-sticky-cta .export-btn {
-        width: 100%;
-      }
-
-      /* Add bottom padding to prevent content from being hidden by sticky CTA */
-      .results-section {
-        padding-bottom: 80px;
-      }
-    }
-
-    /* ==========================================================================
-       Reduced Motion
-       ========================================================================== */
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .animate-fade-in {
-        animation: none;
-        opacity: 1;
-      }
-
-      .plant-card:hover,
-      .find-btn:hover,
-      .find-btn:active,
-      .export-btn:hover,
-      .export-btn:active {
-        transform: none;
-      }
-    }
-
-    /* ==========================================================================
-       Print Styles
-       ========================================================================== */
+    /* Native Plant Finder: the search in the opener, and the catalogue the
+       script renders into #results-section. The opener, field, slider, chips
+       and buttons are site.css's; these rules are this page's own. */
+    .is-hidden { display: none; }
+
+    /* ---------- The search ----------
+       Location and sun side by side: a label, the answer in the display face,
+       a line, a small line under it. --sun (0 to 1) places the slider's handle
+       and lights the picture, whose black stays the page's black throughout. */
+    .tool { --title: max(min(11.2vw, 2.75rem), min(6.4vw, 5.25rem)); --deck: block; --art: minmax(0, 5fr); --head: var(--space-7); --gap: var(--space-4); --foot: var(--space-8); }
+    .input-section { padding-block: 0 var(--foot); }
+    .input-section .opener-title { font-size: var(--title); }
+    .input-section .t-deck { display: var(--deck); }
+    .input-section .btn { margin-top: 0; }
+    .opener-art img { opacity: calc(0.4 + 0.9 * var(--sun)); filter: brightness(max(1, 0.6 + 0.6 * var(--sun))) contrast(max(1, 0.95 + 0.075 * var(--sun))); mix-blend-mode: lighten; mask-image: linear-gradient(var(--art-ground) 80%, transparent); transition: opacity var(--motion-duration-long), filter var(--motion-duration-long); }
+    .opener { --opener-needs: 37rem; }
+    @media (max-width: 839px) { .opener-art .pic { aspect-ratio: 2 / 1; } .opener-art img { object-position: 50% 41%; } }
+    .finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); width: 100%; max-width: 48rem; margin-top: var(--gap); }
+    .finder .field { max-width: none; align-content: start; }
+    .finder label { padding-top: 0.9rem; }
+    .finder .field input, .sun-value { font: 340 1.75rem / 1.2 var(--font-display); font-feature-settings: 'lnum' 1; letter-spacing: -0.012em; }
+    .finder .field input { width: 100%; padding-block: 0.25rem 1.2rem; }
+    .field-box:has(.is-invalid) { box-shadow: inset 0 -2px 0 var(--spot-large); }
+    .field-error:not(.is-visible) { display: none; }
+    .sun { --p: var(--sun); gap: 0; align-content: start; }
+    .sun label, .sun-value { margin-inline: -0.75rem; }
+    .sun label { font: 500 0.75rem / 1.2 var(--font-label); color: var(--ink-quiet); }
+    .sun input { margin-top: -0.3rem; }
+    .sun-value { padding-top: 0.25rem; }
+    .sun .slider-ticks { height: 0.75rem; }
+    .finder-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
+    .zip-examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-2); }
+    .zip-examples-label { margin-right: var(--space-1); }
+    .location-display { display: none; }
+    .location-display.is-visible { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-4); padding-inline: 1rem; }
+    .location-display span { flex: 1 1 12rem; }
+    .location-display .btn { flex: none; }
+    #zip-help:has(~ .is-visible) { display: none; }
+    @media (min-width: 600px) { .finder { grid-template-columns: repeat(2, minmax(0, 1fr)); } .finder-go { grid-column: 1 / -1; } }
+    @media (min-width: 840px) { .input-section { grid-template-columns: minmax(0, 7fr) var(--art); padding-block: var(--head) var(--foot); } }
+
+    /* Forced colors: a bloom color is a swatch, so it stays; the picture ends square. */
+    .stem::after, .plant-bloom-dot { forced-color-adjust: none; }
+    @media (forced-colors: active) { .opener-art img { mask-image: none; mix-blend-mode: normal; } }
+
+    /* Once a search has run the opener steps back, so its results start on the
+       first screen. data-linked covers a shared link's first paint, before the
+       page's script has run. */
+    .tool:is([data-linked], :has(.results-section:is([aria-busy], :not(.is-hidden)))) { --title: clamp(1.75rem, 2.6vw, 2.25rem); --deck: none; --art: 13rem; --head: var(--space-4); --gap: 0; --foot: var(--space-5); }
+    @media (max-width: 839px) {
+      .tool:is([data-linked], :has(.results-section:is([aria-busy], :not(.is-hidden)))) .opener { position: relative; }
+      .tool:is([data-linked], :has(.results-section:is([aria-busy], :not(.is-hidden)))) .opener-title { display: grid; align-items: center; min-height: 6rem; padding-right: 7rem; }
+      .tool:is([data-linked], :has(.results-section:is([aria-busy], :not(.is-hidden)))) .opener-art { position: absolute; right: 0; top: 0; width: 6rem; margin: 0; }
+      .tool:is([data-linked], :has(.results-section:is([aria-busy], :not(.is-hidden)))) .opener-art .pic { aspect-ratio: 1; }
+      .tool:is([data-linked], :has(.results-section:is([aria-busy], :not(.is-hidden)))) .opener-art img { width: 100%; }
+    }
+
+    /* ---------- The results ----------
+       While they load they hold a screen's height, so nothing under them
+       shows and then jumps away. */
+    .results-section { border-top: 1px solid var(--ink-quiet); }
+    .results-section.is-hidden[aria-busy], .tool[data-linked] .results-section.is-hidden { display: block; min-height: 100svh; }
+    .results-header { display: grid; gap: var(--space-3); padding-block: var(--space-6) var(--space-5); }
+    .results-title { font: 320 clamp(2.5rem, 6vw, 4.5rem) / 0.95 var(--font-display); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.035em; text-wrap: balance; }
+    .results-meta { color: var(--ink-quiet); text-wrap: balance; }
+    .results-none { max-width: 34em; padding-bottom: var(--space-7); }
+    .sticky-actions { position: sticky; top: 3.5rem; z-index: 30; display: flex; align-items: center; gap: clamp(0.5rem, 3vw, 1.5rem); min-height: 4rem; border-block: var(--rule-hairline) solid var(--rule); background: var(--ground); }
+    /* The bar sits inside the space kept above (scroll-padding), so tabbing along it must not scroll the page. */
+    .sticky-actions .btn { flex: none; scroll-margin-top: -4rem; }
+    .sticky-actions svg { flex: none; width: 1.125rem; height: 1.125rem; }
+    @media (max-width: 479px) { .sticky-actions .btn--text svg { display: none; } }
+    /* On a phone held sideways, or zoomed in, two bars would leave no room for one whole plant. */
+    @media (max-height: 479px) { .sticky-actions { position: static; } }
+
+    /* My Garden: the plants marked with a heart */
+    .my-garden-section:not(.is-hidden) { display: grid; gap: var(--space-4) var(--space-7); align-items: center; margin-top: var(--space-5); padding: var(--space-5); border: var(--rule-hairline) solid var(--rule); background: var(--raised); }
+    .my-garden-title { margin-bottom: var(--space-1); }
+    .my-garden-plants { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; }
+    .my-garden-plant { display: inline-flex; align-items: center; padding-left: 1rem; border: 1px solid var(--outline); border-radius: var(--chip-shape); font: 500 0.875rem / 1.2 var(--font-label); }
+    .my-garden-plant-remove svg { width: 1rem; height: 1rem; }
+    @media (min-width: 720px) { .my-garden-section:not(.is-hidden) { grid-template-columns: max-content minmax(0, 1fr); } }
+
+    /* ---------- Filters ---------- */
+    .filter-section { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4) var(--space-6); padding-block: var(--space-6) var(--space-5); }
+    .filter-groups { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+    .filter-group { display: grid; gap: var(--space-2); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); }
+    .filter-summary { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-4); min-height: var(--chip-height); }
+    .filter-summary .btn { margin-block: -0.4rem; }
+    .filter-count { font-size: var(--type-label-size); }
+    .filter-count strong { font-weight: 600; color: var(--ink); }
+
+    /* ---------- The layers ----------
+       The garden from the side: a stem for each plant, as tall as it grows,
+       headed in its bloom color. A layer is a button down to its plants. */
+    .layers-stack { --foot-of-height: 2.2px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); padding-top: var(--space-2); }
+    .layer-row { display: grid; align-content: start; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+    .layer-stems { display: flex; align-items: flex-end; height: calc(var(--tallest) * var(--foot-of-height) + 0.3rem); gap: clamp(0.125rem, 1.6vw - 0.125rem, 1.25rem); padding-inline: 0.3rem; border-bottom: 1px solid var(--ink-quiet); }
+    .stem { position: relative; width: 0.5rem; height: calc(var(--ft) * var(--foot-of-height)); }
+    .stem::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--ink-quiet); }
+    .stem::after { content: ""; position: absolute; left: 50%; top: 0; width: 0.5rem; height: 0.5rem; translate: calc(-50% + 0.5px) -50%; border: 1px solid var(--outline); border-radius: 50%; background: var(--bloom); }
+    .layer-label { min-height: 2.75rem; padding: var(--space-3) var(--space-1) var(--space-2) 0; font: 500 clamp(0.75rem, 0.6rem + 1vw, 0.875rem) / 1.25 var(--font-label); }
+    .layer-count { margin-left: 0.15em; color: var(--ink-quiet); }
+    .layer-row:hover .layer-name { text-decoration: underline; text-decoration-color: var(--spot-large); text-underline-offset: 0.3em; }
+    @media (min-width: 840px) { .layers-stack { --foot-of-height: 3px; } }
+
+    /* ---------- The catalogue ----------
+       A layer's name at the edge, its plants beside it: name, Latin name, and
+       the facts as lines between hairlines, level across a row. */
+    .plants-section { margin-top: var(--space-7); }
+    .plants-category, .nurseries-section { display: grid; gap: var(--space-5) var(--layout-column-gap); }
+    /* What the keyboard reaches stops clear of the masthead and of the bar that sticks under it */
+    html { scroll-padding-top: 8rem; }
+    .plants-category { scroll-margin-top: calc(-0.5rem - 1px); }
+    .category-header { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; align-content: start; gap: var(--space-2); }
+    .category-header > .t-kicker, .category-title, .category-tooltip { grid-column: 1 / -1; }
+    .category-title, .nurseries-title { margin-bottom: 0; text-wrap: balance; }
+    .category-info-btn { order: 1; margin: -0.9rem -0.5rem; color: var(--ink-quiet); }
+    .category-tooltip { display: none; order: 2; margin-top: var(--space-2); padding: var(--space-4); border: var(--rule-hairline) solid var(--rule); background: var(--raised); }
+    .category-tooltip.is-visible { display: block; }
+    .category-tooltip-heading { margin-bottom: var(--space-1); font: 600 0.875rem / 1.3 var(--font-label); }
+    .plants-grid, .nurseries-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); column-gap: var(--layout-column-gap); }
+    .plant-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding-bottom: var(--space-6); cursor: pointer; }
+    .plant-card-header { position: relative; padding: 0 2.75rem var(--space-3) 0; }
+    .plant-name { font: 400 1.5rem / 1.1 var(--font-display); letter-spacing: -0.015em; }
+    .plant-toggle { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+    .plant-toggle::after { content: ""; position: absolute; inset: 0; }
+    .plant-card:hover .plant-toggle { text-decoration: underline; text-decoration-color: var(--spot-large); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+    .plant-scientific { margin-top: var(--space-1); color: var(--ink-quiet); font-size: 1rem; font-style: italic; line-height: 1.3; }
+    .plant-favorite { position: absolute; z-index: 1; right: -0.75rem; top: -0.75rem; color: var(--ink-quiet); }
+    .plant-favorite.is-favorited { color: var(--spot-large); }
+    .plant-fact { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-2); padding-block: 0.5rem; border-top: var(--rule-hairline) solid var(--rule); font: 400 0.875rem / 1.4 var(--font-label); }
+    .plant-fact dt { color: var(--ink-quiet); }
+    .plant-bloom { border-bottom: var(--rule-hairline) solid var(--rule); }
+    .plant-bloom-dot { display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: 0.5em; border: 1px solid var(--outline); border-radius: 50%; }
+    .plant-bloom dd { display: flex; align-items: center; }
+    .plant-chev { width: 1.375rem; height: 1.375rem; margin: -0.25rem 0 -0.25rem auto; color: var(--ink-quiet); transition: rotate var(--motion-duration-medium) var(--motion-easing-standard); }
+    .is-expanded .plant-chev { rotate: 180deg; }
+    .plant-details { display: none; }
+    .is-expanded .plant-details { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-4); border: var(--rule-hairline) solid var(--rule); border-top: 0; background: var(--raised); }
+    .plant-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); width: 100%; }
+    .plant-stat { display: grid; align-content: start; gap: 0.1rem; }
+    .stat-value { font: 500 0.9375rem / 1.3 var(--font-label); text-wrap: balance; }
+    .plant-link { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; }
+    .plant-link { margin-block: -0.5rem; font: var(--type-label-weight) var(--type-label-size) / 1.2 var(--font-label); }
+    .plant-link svg, .nursery-name svg { flex: none; width: 0.875rem; height: 0.875rem; color: var(--ink-quiet); }
+    @media (min-width: 900px) {
+      .plants-category, .nurseries-section { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .category-header, .nurseries-header { grid-column: 1 / span 3; align-self: start; }
+      .category-header { position: sticky; top: 9.5rem; }
+      .plants-grid, .nurseries-list { grid-column: 4 / -1; }
+    }
+
+    /* ---------- Where to buy ---------- */
+    .nurseries-header { display: grid; align-content: start; gap: var(--space-2); }
+    .nurseries-list { list-style: none; row-gap: var(--space-5); }
+    .nursery-name { margin-top: -0.75rem; font: 420 1.25rem / 1.15 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+    /* The same space above every name, so a long one starts level with its neighbors */
+    .nursery-name a { display: inline-block; padding-block: 0.65rem; }
+    .nursery-name svg { display: inline; margin-left: 0.4em; vertical-align: -0.06em; }
+    .nursery-note { margin-top: var(--space-1); }
+
+    /* ---------- A ZIP code it cannot answer ---------- */
+    .unsupported-message { display: grid; justify-items: start; gap: var(--space-4); padding-block: var(--space-7); }
+    .unsupported-message p { max-width: 34em; text-wrap: pretty; }
+
+    /* ---------- Paper ----------
+       The list alone, between hairlines as on the page: every plant with its
+       details open, a layer kept together where it fits, the nurseries on a
+       sheet of their own. Water is in the details, so it is said once. */
     @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        color-adjust: exact !important;
-      }
-
-      body {
-        background: white;
-        font-size: 11pt;
-        line-height: 1.4;
-      }
-
-      .site-header,
-      .site-footer,
-      .export-section,
-      .sticky-actions,
-      .reset-link,
-      .find-btn,
-      .input-section,
-      .filter-section,
-      .my-garden-section,
-      .plant-favorite,
-      .layers-overview,
-      .mobile-sticky-cta {
-        display: none !important;
-      }
-
-      main {
-        max-width: 100%;
-        padding: 0;
-        margin: 0;
-      }
-
-      .results-section {
-        padding: 0.5in !important;
-        padding-bottom: 0 !important;
-      }
-
-      .results-header {
-        margin-bottom: 0.3in;
-        border-bottom: 2pt solid #1E3A2F;
-        padding-bottom: 0.15in;
-      }
-
-      .results-title {
-        font-size: 24pt;
-        line-height: 1.2;
-        margin-bottom: 0.1in;
-        color: #1E3A2F;
-      }
-
-      .results-meta {
-        font-size: 11pt;
-        color: #666;
-      }
-
-      .plants-section {
-        margin-top: 0;
-      }
-
-      .plants-category {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        margin-bottom: 0.3in;
-      }
-
-      .category-header {
-        position: static;
-        border-top: 2pt solid #1E3A2F;
-        border-bottom: 1pt solid #ddd;
-        padding: 0.15in 0 0.1in 0;
-        margin-bottom: 0.15in;
-        background: #f8f8f8 !important;
-      }
-
-      .category-header-content {
-        padding: 0.1in;
-      }
-
-      .category-label {
-        font-size: 9pt;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        color: #1E3A2F;
-      }
-
-      .category-title {
-        font-size: 16pt;
-        line-height: 1.3;
-        margin: 0.05in 0;
-        color: #1E3A2F;
-      }
-
-      .category-meta {
-        font-size: 10pt;
-        color: #666;
-      }
-
-      .plants-grid {
-        background: transparent;
-        gap: 0.15in;
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .plant-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        background: white !important;
-        border: 1pt solid #ddd !important;
-        padding: 0.15in;
-        margin-bottom: 0;
-        display: block;
-        cursor: default;
-      }
-
-      .plant-card:hover {
-        transform: none;
-        background: white !important;
-      }
-
-      .plant-image-container {
-        display: none;
-      }
-
-      .plant-content {
-        width: 100%;
-        padding: 0;
-      }
-
-      .plant-card-header {
-        margin-bottom: 0.1in;
-      }
-
-      .plant-name {
-        font-size: 13pt;
-        font-weight: 700;
-        color: #1E3A2F;
-        margin-bottom: 0.05in;
-      }
-
-      .plant-scientific {
-        font-size: 11pt;
-        font-style: italic;
-        color: #666;
-      }
-
-      .plant-tags-grouped {
-        margin-bottom: 0.1in;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.08in;
-      }
-
-      .plant-tag {
-        font-size: 9pt;
-        padding: 0.04in 0.08in;
-        border: 1pt solid #ddd;
-        background: white !important;
-        color: #333 !important;
-      }
-
-      .plant-tag svg {
-        display: none;
-      }
-
-      /* Show plant details in print */
-      .plant-details {
-        display: block !important;
-        padding-top: 0.1in;
-        border-top: 1pt solid #ddd;
-        margin-top: 0.1in;
-      }
-
-      .plant-description {
-        font-size: 10pt;
-        line-height: 1.5;
-        margin-bottom: 0.1in;
-        color: #333;
-      }
-
-      .plant-stats {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 0.1in;
-      }
-
-      .plant-stat {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .stat-label {
-        font-size: 8pt;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-        color: #666;
-        margin-bottom: 0.03in;
-      }
-
-      .stat-value {
-        font-size: 10pt;
-        font-weight: 600;
-        color: #1E3A2F;
-      }
-
-      .nurseries-section {
-        border-top: 2pt solid #1E3A2F;
-        padding-top: 0.15in;
-        margin-top: 0.3in;
-        break-before: page;
-      }
-
-      .nurseries-title {
-        font-size: 18pt;
-        margin-bottom: 0.15in;
-        color: #1E3A2F;
-      }
-
-      .nursery-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        margin-bottom: 0.15in;
-        border: 1pt solid #ddd;
-        padding: 0.12in;
-      }
-
-      .nursery-name {
-        font-size: 12pt;
-        font-weight: 700;
-        color: #1E3A2F;
-      }
-
-      .nursery-address {
-        font-size: 10pt;
-        color: #666;
-      }
-
-      /* Remove animations for print */
-      .animate-fade-in,
-      .animate-stagger-1,
-      .animate-stagger-2,
-      .animate-stagger-3,
-      .animate-stagger-4,
-      .animate-stagger-5 {
-        animation: none !important;
-        opacity: 1 !important;
-      }
+      .bench .wrap { width: auto; }
+      .input-section, .sticky-actions, .my-garden-section, .filter-section, .layers-overview, .category-info-btn, .plant-favorite, .plant-fact:first-child, .plant-bloom, #try-again-btn { display: none !important; }
+      .results-section { padding: 0; border: 0; print-color-adjust: exact; }
+      .results-section a { text-decoration: none; }
+      .results-header { display: block; margin-bottom: 0.2in; padding: 0; }
+      .results-title { margin-bottom: 0.1in; font-size: 24pt; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+      .results-meta { font-size: 11pt; line-height: 1.4; }
+      .plants-section { margin-top: 0; }
+      .plants-category, .nurseries-section { display: block; padding: 0.15in 0 0; border-top: 2pt solid var(--ink); }
+      .plants-category { margin-bottom: 0.3in; break-inside: avoid; }
+      .category-header, .nurseries-header { display: block; position: static; margin-bottom: 0.15in; }
+      .category-header > .t-kicker, .nurseries-label { font-size: 9pt; line-height: 1.4; }
+      .category-title, .nurseries-title { margin-block: 0.04in; font-size: 16pt; line-height: 1.3; }
+      .category-header > .t-folio, .nurseries-subtitle { font-size: 10pt; line-height: 1.4; }
+      .plants-grid, .nurseries-list { grid-template-columns: 1fr 1fr; gap: 0.2in 0.35in; }
+      .plant-card, .nursery-item { display: block; padding: 0.1in 0 0; border-top: 1pt solid var(--rule); break-inside: avoid; }
+      .plant-card-header { padding: 0; }
+      .plant-name { font-size: 13pt; font-weight: 500; line-height: 1.3; }
+      .plant-scientific { margin-top: 0.02in; font-size: 11pt; line-height: 1.4; }
+      .plant-facts { margin-block: 0.08in; }
+      .plant-fact { grid-template-columns: 0.75in minmax(0, 1fr); padding-block: 0.03in; font-size: 9pt; }
+      .plant-card .plant-details { display: block; padding: 0; border: 0; background: none; }
+      .plant-description { margin-bottom: 0.08in; font-size: 10pt; line-height: 1.4; }
+      .plant-stats { gap: 0.06in 0.1in; }
+      .stat-label { font-size: 8pt; line-height: 1.4; }
+      .stat-value { font: 600 10pt / 1.4 var(--font-label); }
+      .plant-link { display: flex; min-height: 0; margin: 0.06in 0 0; font-size: 9pt; line-height: 1.4; }
+      .unsupported-message { padding-block: 0; }
+      .nurseries-section { break-before: page; }
+      .nursery-name { margin: 0; font-size: 12pt; font-weight: 500; line-height: 1.4; }
+      .nursery-name a { padding: 0; }
+      .nursery-address { font-size: 10pt; line-height: 1.4; }
+      .nursery-note { font-size: 8.5pt; line-height: 1.4; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="site-brand" aria-label="Return to home">BS.</a>
-    <div class="header-meta">
-      <span class="tool-label">Native Plant Finder</span>
-      <button class="reset-link" id="header-reset" type="button">Start over</button>
+  <!-- chrome:top {"dept":"tools"} -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 22 22"><path d="M3 7h16M3 11h16M3 15h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 22 22"><path d="M6 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="index.html"><span class="visually-hidden">Ben Siverly</span><b aria-hidden="true">Ben Siverly</b><span class="t-folio">Winter 2026<span class="folio-issue">, issue 02</span></span></a>
+      <nav class="masthead-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#tools" aria-current="true">Tools</a></li>
+          <li><a href="writings.html">Writing</a></li>
+          <li><a href="index.html#back-issues">Back issues</a></li>
+          <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li>
+          <li><a href="#email">Email</a></li>
+        </ul>
+      </nav>
+      <div class="masthead-actions">
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+        <button class="btn menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+      </div>
     </div>
   </header>
-
-  <a class="skip-link" href="#main">Skip to content</a>
-<main id="main">
-    <div class="tool" id="tool">
-      <!-- Input Section -->
-      <section class="input-section" id="input-section">
-        <div class="input-header">
-          <h1 class="input-title">Native Plant Finder</h1>
-          <p class="input-tagline">Discover what grows here</p>
-          <p class="input-subtitle">Find California native plants that thrive in your specific conditions. Support local pollinators, birds, and beneficial insects while reducing water and maintenance.</p>
+  <dialog class="menu-sheet" id="menu" aria-label="Menu">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="t-folio">Winter 2026, issue 02</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="sheet-list">
+        <li><a href="housing-as-an-api-call.html"><span class="name">Cover story</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#tools" aria-current="true"><span class="name">Tools</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="writings.html"><span class="name">Writing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#back-issues"><span class="name">Back issues</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener"><span class="name">LinkedIn</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#email"><span class="name">Email</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <div class="sheet-edition">
+        <span class="t-folio" aria-hidden="true">Edition</span>
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+  <!-- /chrome:top -->
 
-        <div class="input-grid">
-          <div class="input-group">
-            <label class="input-label" for="zip-input">
-              <svg aria-hidden="true" class="input-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              Your Location
-            </label>
-            <input
-              type="text"
-              class="input-text"
-              id="zip-input"
-              placeholder="Enter zip code"
-              maxlength="5"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              aria-describedby="zip-help zip-error"
-            >
-            <span class="input-help" id="zip-help">California ZIP codes supported</span>
-            <div class="zip-examples" aria-label="Example locations">
-              <span class="zip-examples-label">Try:</span>
-              <button type="button" class="zip-example-btn" data-zip="94110">San Francisco</button>
-              <button type="button" class="zip-example-btn" data-zip="90210">Los Angeles</button>
-              <button type="button" class="zip-example-btn" data-zip="95814">Sacramento</button>
-            </div>
-            <span class="input-error" id="zip-error" role="alert">Please enter a valid 5-digit zip code</span>
-            <div class="location-display" id="location-display" aria-live="polite" aria-label="Selected location">
-              <span class="location-name" id="location-name"></span>
-              <button class="location-change" id="location-change" type="button">Change location</button>
-            </div>
-          </div>
+  <main id="main" class="bench">
+    <div class="wrap">
+      <div class="rh toolbar t-folio">
+        <span class="rh-title"><a href="index.html#tools">Tools</a><span aria-hidden="true"> / </span><span class="tool-label">Native Plant Finder</span></span>
+        <button class="btn btn--text toolbar-reset" id="header-reset" type="button">Start over</button>
+      </div>
 
-          <div class="input-group">
-            <label class="input-label" for="sun-input">
-              <svg aria-hidden="true" class="input-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              Sun Exposure
-            </label>
-            <div class="sun-slider-container">
-              <div class="sun-slider-value" id="sun-value">Part Sun (4-6 hrs)</div>
-              <div class="sun-slider-track">
+      <div class="tool" id="tool">
+        <script>if (/^\d{5}$/.test(new URLSearchParams(location.search).get('zip') || '')) document.currentScript.parentElement.setAttribute('data-linked', '');</script>
+        <!-- Input Section -->
+        <section class="input-section opener" id="input-section" style="--sun: 0.6667">
+          <div class="opener-copy">
+            <h1 class="opener-title">Native Plant Finder</h1>
+            <p class="t-deck">Discover what grows here</p>
+
+            <div class="finder">
+              <div class="field">
+                <div class="field-box">
+                  <label for="zip-input">Your location</label>
+                  <input
+                    type="text"
+                    id="zip-input"
+                    placeholder="Enter ZIP code"
+                    maxlength="5"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    aria-describedby="zip-help"
+                  >
+                </div>
+                <small id="zip-help">California ZIP codes supported</small>
+                <small class="field-error" id="zip-error" role="alert">Please enter a valid 5-digit ZIP code</small>
+                <div class="location-display" id="location-display" role="group" aria-live="polite" aria-label="Selected location">
+                  <span class="t-note" id="location-name"></span>
+                  <button class="btn btn--text" id="location-change" type="button">Change location</button>
+                </div>
+              </div>
+
+              <div class="slider sun">
+                <label for="sun-input">Sun exposure</label>
+                <div class="sun-value" id="sun-value">Part sun (4-6 hrs)</div>
                 <input
                   type="range"
-                  class="sun-slider-input"
                   id="sun-input"
                   min="1"
                   max="4"
@@ -2264,67 +402,54 @@
                   aria-valuenow="3"
                   aria-valuetext="Part Sun, 4 to 6 hours"
                 >
+                <div class="slider-ticks" style="--n: 3" aria-hidden="true"><i class="slider-tick" style="--i: 0"></i><i class="slider-tick" style="--i: 1"></i><i class="slider-tick" style="--i: 2"></i><i class="slider-tick" style="--i: 3"></i></div>
+                <div class="slider-scale"><span>Shade</span><span>Full sun</span></div>
               </div>
-              <div class="sun-slider-labels">
-                <span class="sun-slider-label">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M17 18a5 5 0 0 0-10 0"></path>
-                    <line x1="12" y1="9" x2="12" y2="2"></line>
-                    <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
-                    <line x1="1" y1="18" x2="3" y2="18"></line>
-                    <line x1="21" y1="18" x2="23" y2="18"></line>
-                    <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
-                  </svg>
-                  Shade
-                </span>
-                <span class="sun-slider-label">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                  </svg>
-                  Full Sun
-                </span>
+
+              <div class="finder-go">
+                <button type="button" class="btn btn--spot" id="find-btn">Find plants <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <div class="zip-examples" role="group" aria-label="Example locations">
+                  <span class="zip-examples-label t-folio">Try:</span>
+                  <button type="button" class="chip zip-example-btn" data-zip="94110">San Francisco</button>
+                  <button type="button" class="chip zip-example-btn" data-zip="90210">Los Angeles</button>
+                  <button type="button" class="chip zip-example-btn" data-zip="95814">Sacramento</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <button type="button" class="find-btn" id="find-btn">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          Find Plants
-        </button>
-      </section>
+          <div class="opener-art"><picture class="pic"><source type="image/avif" srcset="images/winter-2026/poppy-480.avif 480w, images/winter-2026/poppy-960.avif 960w" sizes="(min-width: 840px) 34rem, 100vw"><img src="images/winter-2026/poppy.jpg" width="960" height="960" alt=""></picture></div>
+        </section>
 
-      <!-- Results Section (hidden initially) -->
-      <section class="results-section is-hidden" id="results-section">
-        <!-- Populated by JavaScript -->
-      </section>
-      <div id="results-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"></div>
+        <!-- Results Section (hidden initially) -->
+        <section class="results-section is-hidden" id="results-section">
+          <!-- Populated by JavaScript -->
+        </section>
+        <div class="visually-hidden" id="results-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <p class="tool-note t-note">Nothing leaves your browser. Saved plants stay on this device.<br>Plant data sourced from <a href="https://calscape.org" target="_blank" rel="noopener">Calscape.org</a> / California Native Plant Society</p>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-content">
-      <p class="privacy-note">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        Nothing leaves your browser. Saved plants stay on this device.
-      </p>
-      <p class="data-source">Plant data sourced from <a href="https://calscape.org" target="_blank" rel="noopener">Calscape.org</a> / California Native Plant Society</p>
+  <!-- chrome:colophon -->
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <h2>Ben Siverly</h2>
+        <p class="t-small t-quiet">Winter 2026, issue 02. Set in Newsreader and Instrument Sans.</p>
+      </div>
+      <div class="write" id="email">
+        <span class="t-folio">Write to me</span>
+        <button class="btn btn--outlined btn--sm" type="button" data-email="YmVuamFtaW5zaXZlcmx5QGdtYWlsLmNvbQ==" data-copy-email><span data-copy-label>Copy my email</span></button>
+        <a class="nojs-only btn btn--outlined btn--sm" href="https://www.linkedin.com/in/be-ns/" rel="noopener">Message me on LinkedIn</a>
+        <span class="copy-status t-note" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div><span class="t-folio">Elsewhere</span><ul class="t-small"><li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/be-ns" rel="noopener">GitHub</a></li><li><a href="resume.html">Résumé</a></li><li><a href="llms.txt">For agents: llms.txt</a></li></ul></div>
+      <div><span class="t-folio">In every issue</span><ul class="t-small"><li><a href="index.html#tools" aria-current="true">Tools</a></li><li><a href="writings.html">Writing</a></li><li><a href="index.html#back-issues">Back issues</a></li><li><a href="kit.html">How this issue is made</a></li></ul></div>
     </div>
   </footer>
+  <!-- /chrome:colophon -->
 
   <script>
     (function() {
@@ -2485,28 +610,15 @@
 
       // Icons SVG paths
       const ICONS = {
-        heart: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
-        heartFilled: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
-        droplet: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>',
-        bird: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7h.01M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.28L2 20"></path></svg>',
-        hummingbird: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-2 0-4 1-5 3l-4 1 2 2-3 5 5-3 2 2 1-4c2-1 3-3 3-5 0-1.5-1-2-1-2"/><path d="M16 6c1-1 3-2 5-1-1 2-2 4-3 5"/><circle cx="13" cy="9" r="0.5" fill="currentColor"/></svg>',
-        butterfly: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M4.5 8.5c-2-2-2-5 1-6s5 2 6.5 5.5c-1.5 3.5-3.5 6.5-6.5 5.5s-3-4-1-6"/><path d="M19.5 8.5c2-2 2-5-1-6s-5 2-6.5 5.5c1.5 3.5 3.5 6.5 6.5 5.5s3-4 1-6"/></svg>',
-        feather: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>',
-        bee: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8V6M9 7l-1-2M15 7l1-2"/><path d="M8 12h8M8 15h8"/><path d="M7 13c-2-1-4 0-4 2s2 2 3 1M17 13c2-1 4 0 4 2s-2 2-3 1"/></svg>',
-        bug: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M19 8l-3 1M5 8l3 1M19 16l-3-1M5 16l3-1M19 12h-3M5 12h3"/><path d="M10 3l1 3M14 3l-1 3"/></svg>',
-        leaf: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 21c3-3 6-6 6-12 0-4 3-6 8.5-6-1 5.5-3 8.5-7 8.5-6 0-9 3-9 6"/><path d="M6.5 21c3-6 9-9 14.5-9"/></svg>',
-        check: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>',
-        deer: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="14" rx="4" ry="5"/><circle cx="12" cy="7" r="3"/><path d="M9 5V3L7 1M15 5V3l2-2"/><path d="M8 19v2M16 19v2"/></svg>',
-        plant: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M10 20c0-3.37 2-6 2-8s-2-4.5-2-6.5c0 2 2 4.5 2 6.5s-2 4.63-2 8zM12 14c1.5 0 4.5-1.5 4.5-5.5 0 4-3 5.5-4.5 5.5zm0 0c-1.5 0-4.5-1.5-4.5-5.5 0 4 3 5.5 4.5 5.5z"></path></svg>',
-        layers: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
-        download: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
-        printer: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
-        share: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>',
-        store: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
-        external: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
-        x: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
-        mapPin: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
-        info: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>'
+        heart: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+        heartFilled: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+        check: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+        download: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
+        printer: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
+        share: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>',
+        external: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
+        x: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+        info: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>'
       };
 
       const dataReadyPromise = initializeData();
@@ -2554,7 +666,8 @@
         }
 
         const prefix = getZipPrefix(zip);
-        const isCAPrefix = DATA_CACHE.meta.zipPrefixes.indexOf(prefix) !== -1;
+        // California's ZIP codes stop at 96162. The rest of 96 is Hawaii, Guam and the Pacific bases.
+        const isCAPrefix = DATA_CACHE.meta.zipPrefixes.indexOf(prefix) !== -1 && zip <= '96162';
         if (!isCAPrefix) {
           return Promise.resolve({
             isCAZip: false,
@@ -2579,13 +692,15 @@
             };
           }
 
-          if (indexData.defaultRegionKey) {
+          // An unlisted ZIP goes by its first three digits, one mail center's area
+          const areaRegionKey = (indexData.areas || {})[zip.slice(0, 3)] || indexData.defaultRegionKey;
+          if (areaRegionKey) {
             return {
               isCAZip: true,
-              displayName: indexData.defaultDisplayName || ('California ' + prefix + 'xxx'),
+              displayName: '',
               city: '',
               county: '',
-              regionKey: indexData.defaultRegionKey,
+              regionKey: areaRegionKey,
               error: null
             };
           }
@@ -2719,12 +834,21 @@
         }).join(', ');
       }
 
+      function plantCount(n) {
+        return n + (n === 1 ? ' plant' : ' plants');
+      }
+
+      // The data's labels are Title Case, as agents receive them. The page shows them in sentence case.
+      function sentence(label) {
+        return label.charAt(0) + label.slice(1).toLowerCase();
+      }
+
       function getSunLabel(level) {
         const labels = {
-          1: "Full Shade (< 2 hrs)",
-          2: "Part Shade (2-4 hrs)",
-          3: "Part Sun (4-6 hrs)",
-          4: "Full Sun (6+ hrs)"
+          1: "Full shade (< 2 hrs)",
+          2: "Part shade (2-4 hrs)",
+          3: "Part sun (4-6 hrs)",
+          4: "Full sun (6+ hrs)"
         };
         return labels[level] || '';
       }
@@ -2738,11 +862,25 @@
         sunValue.textContent = label;
         sunInput.setAttribute('aria-valuenow', state.sunLevel);
         sunInput.setAttribute('aria-valuetext', label);
+        placeSun();
       });
+
+      // The slider's handle and the light in the picture follow the sun
+      function placeSun() {
+        inputSection.style.setProperty('--sun', (state.sunLevel - 1) / 3);
+      }
 
       // ==========================================================================
       // Zip Input
       // ==========================================================================
+      // The field shows its error, says it, and is described by it, all at once
+      function markZip(bad) {
+        zipInput.classList.toggle('is-invalid', bad);
+        zipError.classList.toggle('is-visible', bad);
+        zipInput.setAttribute('aria-invalid', String(bad));
+        zipInput.setAttribute('aria-describedby', bad ? 'zip-error' : 'zip-help');
+      }
+
       zipInput.addEventListener('input', function() {
         const value = zipInput.value.replace(/\D/g, '').slice(0, 5);
         zipInput.value = value;
@@ -2752,9 +890,13 @@
         locationDisplay.classList.remove('is-visible');
         locationName.textContent = '';
 
-        // Clear error state
-        zipInput.classList.remove('is-invalid');
-        zipError.classList.remove('is-visible');
+        markZip(false);
+      });
+
+      // Back, or a tab the browser reopens, puts the ZIP and the slider back after this script has run
+      window.addEventListener('pageshow', function() {
+        if (zipInput.value !== state.zipCode) zipInput.dispatchEvent(new Event('input'));
+        if (Number(sunInput.value) !== state.sunLevel) sunInput.dispatchEvent(new Event('input'));
       });
 
       zipInput.addEventListener('keydown', function(e) {
@@ -2775,8 +917,7 @@
           const zip = btn.getAttribute('data-zip');
           zipInput.value = zip;
           state.zipCode = zip;
-          zipInput.classList.remove('is-invalid');
-          zipError.classList.remove('is-visible');
+          markZip(false);
           handleFind();
         });
       });
@@ -2793,12 +934,12 @@
 
         // Validate
         if (!validateZip(zip)) {
-          zipInput.classList.add('is-invalid');
-          zipError.classList.add('is-visible');
+          markZip(true);
           zipInput.focus();
           return Promise.resolve(false);
         }
 
+        const fromButton = document.activeElement === findBtn;
         findBtn.setAttribute('disabled', 'true');
         resultsSection.setAttribute('aria-busy', 'true');
 
@@ -2810,20 +951,25 @@
           state.filteredPlants = resolved.regionKey
             ? filterPlantsByRegionAndSun(resolved.regionKey, state.sunLevel)
             : [];
+          // What this list answers; the ZIP and the slider can move on before the next Find
+          state.shown = { zipCode: zip, sunLevel: state.sunLevel, zipResolved: resolved, regionProfile: state.regionProfile };
           updateLocationDisplay();
           showResults();
           const status = document.getElementById('results-status');
           if (status) {
             if (state.zipResolved && state.zipResolved.regionKey) {
               const sun = getSunLabel(state.sunLevel).toLowerCase().replace(/\(.*\)/, '').trim();
-              status.textContent = 'Found ' + state.filteredPlants.length + ' plants for ' + sun + ' in ' + getLocationLabel() + '.';
+              status.textContent = 'Found ' + plantCount(state.filteredPlants.length) + ' for ' + sun + ' in ' + getLocationLabel() + '.';
             } else {
               status.textContent = 'No plant matches for that location. See the suggestions below.';
             }
           }
         }).finally(function() {
           findBtn.removeAttribute('disabled');
+          // Disabling it dropped the keyboard's place
+          if (fromButton && document.activeElement === document.body) findBtn.focus({ preventScroll: true });
           resultsSection.removeAttribute('aria-busy');
+          resultsSection.parentElement.removeAttribute('data-linked');
         }).then(function() {
           return true;
         });
@@ -2833,7 +979,10 @@
       // Header Reset
       // ==========================================================================
       headerReset.addEventListener('click', function() {
+        const byKeyboard = headerReset.matches(':focus-visible');
         resetTool();
+        // The button hides itself, so the keyboard goes back to the first field
+        if (byKeyboard) zipInput.focus();
       });
 
       function resetTool() {
@@ -2851,19 +1000,21 @@
         sunValue.textContent = getSunLabel(3);
         sunInput.setAttribute('aria-valuenow', 3);
         sunInput.setAttribute('aria-valuetext', 'Part Sun, 4 to 6 hours');
-        zipInput.classList.remove('is-invalid');
-        zipError.classList.remove('is-visible');
+        placeSun();
+        markZip(false);
         locationDisplay.classList.remove('is-visible');
         locationName.textContent = '';
 
         resultsSection.classList.add('is-hidden');
+        document.getElementById('results-status').textContent = '';
         inputSection.style.display = '';
         headerReset.classList.remove('is-visible');
       }
 
       function updateLocationDisplay() {
         if (state.zipResolved && state.zipResolved.regionKey) {
-          locationName.textContent = getLocationLabel();
+          // A dot ends its line and never starts one
+          locationName.textContent = getLocationLabel().replace(/ ·/g, '\u00a0·');
           locationDisplay.classList.add('is-visible');
         } else {
           locationName.textContent = '';
@@ -2891,35 +1042,27 @@
       // ==========================================================================
       function renderUnsupportedRegion() {
         const isCAOnly = state.zipResolved && state.zipResolved.error === 'non_ca';
-        const isMissingIndex = state.zipResolved && state.zipResolved.error === 'missing_index';
         const isMissingData = !state.zipResolved || state.zipResolved.error === 'missing_meta';
-        let title = 'ZIP Not In Offline Index';
-        let message = 'That California ZIP code is not in this version’s offline index. Update data assets to include it.';
+        let title = 'The ZIP code list didn’t load';
+        let message = 'Check your connection and try again.';
 
         if (isCAOnly) {
-          title = 'California ZIPs Only';
-          message = 'This tool currently supports California ZIP codes only.';
+          title = 'California ZIP codes only';
+          message = 'Every plant on this list is native to California, so it can’t help with ' + state.zipCode + '.';
         } else if (isMissingData) {
-          title = 'Data Unavailable';
-          message = 'Plant data failed to load. Please refresh and try again.';
-        } else if (isMissingIndex) {
-          title = 'ZIP Not In Offline Index';
-          message = 'That California ZIP code is not in this version’s offline index. Update data assets to include it.';
+          title = 'The plant list didn’t load';
+          message = 'Refresh the page and try again.';
         }
 
         const html = '' +
           '<div class="unsupported-message">' +
-            '<div class="unsupported-icon">' + ICONS.mapPin + '</div>' +
-            '<h2 class="unsupported-title">' + title + '</h2>' +
-            '<p class="unsupported-text">' + message + '</p>' +
-            '<p class="unsupported-text">' +
-              'In the meantime, try <a href="https://calscape.org" target="_blank" rel="noopener" class="unsupported-link">Calscape.org</a> ' +
+            '<h2 class="results-title">' + title + '</h2>' +
+            '<p class="t-deck">' + message + '</p>' +
+            (isCAOnly ? '' : '<p>' +
+              'In the meantime, try <a href="https://calscape.org" target="_blank" rel="noopener">Calscape.org</a> ' +
               'to find native plants for your California location.' +
-            '</p>' +
-            '<button type="button" class="find-btn" id="try-again-btn">' +
-              '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>' +
-              'Try Another Zip' +
-            '</button>' +
+            '</p>') +
+            '<button type="button" class="btn btn--outlined" id="try-again-btn">Try another ZIP code</button>' +
           '</div>';
 
         resultsSection.innerHTML = html;
@@ -2942,7 +1085,6 @@
         const regionName = region ? region.name : 'California';
         const zoneLabel = region && region.usdaZone ? ('Zone ' + region.usdaZone) : '';
         const metaParts = [
-          getSunLabel(state.sunLevel).toLowerCase().replace(/\(.*\)/, '').trim(),
           locationName,
           regionName,
           zoneLabel
@@ -2950,26 +1092,35 @@
 
         let html = '' +
           '<div class="results-header">' +
-            '<h2 class="results-title">' + state.filteredPlants.length + ' plants for ' + getSunLabel(state.sunLevel).toLowerCase().replace(/\(.*\)/, '').trim() + '</h2>' +
-            '<p class="results-meta">' + metaParts.join(' · ') + '</p>' +
+            '<h2 class="results-title">' + (state.filteredPlants.length ? plantCount(state.filteredPlants.length) : 'No plants') + ' for ' + getSunLabel(state.sunLevel).toLowerCase().replace(/\(.*\)/, '').trim() + '</h2>' +
+            '<p class="results-meta t-deck">' + metaParts.join('&nbsp;· ') + '</p>' +
+            // Only a listed ZIP has a city. The rest are placed by area, which can miss near an edge.
+            (region && !state.zipResolved.city ? '<p class="t-note">The region is a best guess from the ZIP code. If it isn’t yours, try <a href="https://calscape.org" target="_blank" rel="noopener">Calscape.org</a>.</p>' : '') +
           '</div>';
+
+        // Nothing on the list takes this light here: say so, and leave out what needs a list
+        if (state.filteredPlants.length === 0) {
+          resultsSection.innerHTML = html +
+            '<p class="results-none t-deck">' +
+              'Nothing on this list grows in ' + getSunLabel(state.sunLevel).toLowerCase().replace(/\(.*\)/, '').trim() + ' in ' + (region ? 'the ' + region.name : 'California') + '. ' +
+              'Try a step more sun, or look on <a href="https://calscape.org" target="_blank" rel="noopener">Calscape.org</a>, which lists many more plants.' +
+            '</p>' + renderMyGarden() + renderNurseries();
+          attachMyGardenListeners();
+          return;
+        }
 
         // Sticky Actions Bar
         html += '' +
           '<div class="sticky-actions">' +
-            '<div class="sticky-actions-primary">' +
-              '<button type="button" class="export-btn" id="export-pdf-btn">' +
-                ICONS.download + ' Download PDF' +
-              '</button>' +
-            '</div>' +
-            '<div class="sticky-actions-secondary">' +
-              '<button type="button" class="export-btn export-btn--secondary" id="share-btn">' +
-                ICONS.share + ' Share' +
-              '</button>' +
-              '<button type="button" class="export-btn export-btn--secondary" id="print-btn">' +
-                ICONS.printer + ' Print' +
-              '</button>' +
-            '</div>' +
+            '<button type="button" class="btn btn--outlined btn--sm" id="export-pdf-btn">' +
+              ICONS.download + ' Download PDF' +
+            '</button>' +
+            '<button type="button" class="btn btn--text" id="share-btn">' +
+              ICONS.share + ' Share' +
+            '</button>' +
+            '<button type="button" class="btn btn--text" id="print-btn">' +
+              ICONS.printer + ' Print' +
+            '</button>' +
           '</div>';
 
         // My Garden Section (favorites)
@@ -3040,6 +1191,10 @@
           attachLayerListeners();
         }
 
+        document.getElementById('results-status').textContent = state.displayedPlants.length
+          ? 'Showing ' + state.displayedPlants.length + ' of ' + plantCount(state.filteredPlants.length) + '.'
+          : 'No plants match your current filters.';
+
         // Re-attach listeners
         attachPlantCardListeners();
         attachFavoriteListeners();
@@ -3060,23 +1215,23 @@
 
         let html = '' +
           '<div class="my-garden-section" id="my-garden-section">' +
-            '<div class="my-garden-header">' +
-              '<h3 class="my-garden-title">' + ICONS.heartFilled + ' My Garden</h3>' +
-              '<span class="my-garden-count">' + favoritedPlants.length + ' plant' + (favoritedPlants.length !== 1 ? 's' : '') + ' selected</span>' +
+            '<div>' +
+              '<h3 class="my-garden-title tool-h">My Garden</h3>' +
+              '<p class="t-folio">' + favoritedPlants.length + ' plant' + (favoritedPlants.length !== 1 ? 's' : '') + ' selected</p>' +
             '</div>' +
-            '<div class="my-garden-plants">';
+            '<ul class="my-garden-plants">';
 
         favoritedPlants.forEach(function(plant) {
           html += '' +
-            '<div class="my-garden-plant" data-plant-id="' + plant.id + '">' +
+            '<li class="my-garden-plant" data-plant-id="' + plant.id + '">' +
               '<span>' + plant.commonName + '</span>' +
-              '<button type="button" class="my-garden-plant-remove" data-plant-id="' + plant.id + '" aria-label="Remove ' + plant.commonName + ' from My Garden">' +
+              '<button type="button" class="icon-btn my-garden-plant-remove" data-plant-id="' + plant.id + '" aria-label="Remove ' + plant.commonName + ' from My Garden">' +
                 ICONS.x +
               '</button>' +
-            '</div>';
+            '</li>';
         });
 
-        html += '</div></div>';
+        html += '</ul></div>';
         return html;
       }
 
@@ -3089,11 +1244,14 @@
       }
 
       function attachMyGardenListeners() {
-        document.querySelectorAll('.my-garden-plant-remove').forEach(function(btn) {
+        document.querySelectorAll('.my-garden-plant-remove').forEach(function(btn, i) {
           btn.addEventListener('click', function(e) {
             e.stopPropagation();
             const plantId = btn.getAttribute('data-plant-id');
             toggleFavorite(plantId);
+            // The list was drawn again: the keyboard goes to the next plant in it, or on past it
+            const left = document.querySelectorAll('.my-garden-plant-remove');
+            (left[Math.min(i, left.length - 1)] || document.querySelector('.filter-pill, .nursery-name a')).focus();
           });
         });
       }
@@ -3110,51 +1268,35 @@
           '<div class="filter-section">' +
             '<div class="filter-groups">' +
               // Water filters
-              '<div class="filter-group">' +
-                '<span class="filter-group-label">Water Needs</span>' +
+              '<div class="filter-group" role="group" aria-label="Water needs">' +
+                '<span class="t-folio" aria-hidden="true">Water needs</span>' +
                 '<div class="filter-pills">' +
-                  '<button type="button" class="filter-pill' + (state.filters.water.indexOf('very_low') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.water.indexOf('very_low') !== -1) + '" data-filter="water" data-value="very_low">' +
-                    ICONS.droplet + ' Very Low' +
-                  '</button>' +
-                  '<button type="button" class="filter-pill' + (state.filters.water.indexOf('low') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.water.indexOf('low') !== -1) + '" data-filter="water" data-value="low">' +
-                    ICONS.droplet + ' Low' +
-                  '</button>' +
-                  '<button type="button" class="filter-pill' + (state.filters.water.indexOf('moderate') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.water.indexOf('moderate') !== -1) + '" data-filter="water" data-value="moderate">' +
-                    ICONS.droplet + ' Moderate' +
-                  '</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.water.indexOf('very_low') !== -1) + '" data-filter="water" data-value="very_low">Very low</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.water.indexOf('low') !== -1) + '" data-filter="water" data-value="low">Low</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.water.indexOf('moderate') !== -1) + '" data-filter="water" data-value="moderate">Moderate</button>' +
                 '</div>' +
               '</div>' +
               // Wildlife filters
-              '<div class="filter-group">' +
-                '<span class="filter-group-label">Wildlife</span>' +
+              '<div class="filter-group" role="group" aria-label="Wildlife">' +
+                '<span class="t-folio" aria-hidden="true">Wildlife</span>' +
                 '<div class="filter-pills">' +
-                  '<button type="button" class="filter-pill' + (state.filters.wildlife.indexOf('hummingbirds') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.wildlife.indexOf('hummingbirds') !== -1) + '" data-filter="wildlife" data-value="hummingbirds">' +
-                    ICONS.hummingbird + ' Hummingbirds' +
-                  '</button>' +
-                  '<button type="button" class="filter-pill' + (state.filters.wildlife.indexOf('butterflies') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.wildlife.indexOf('butterflies') !== -1) + '" data-filter="wildlife" data-value="butterflies">' +
-                    ICONS.butterfly + ' Butterflies' +
-                  '</button>' +
-                  '<button type="button" class="filter-pill' + (state.filters.wildlife.indexOf('birds') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.wildlife.indexOf('birds') !== -1) + '" data-filter="wildlife" data-value="birds">' +
-                    ICONS.feather + ' Birds' +
-                  '</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.wildlife.indexOf('hummingbirds') !== -1) + '" data-filter="wildlife" data-value="hummingbirds">Hummingbirds</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.wildlife.indexOf('butterflies') !== -1) + '" data-filter="wildlife" data-value="butterflies">Butterflies</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.wildlife.indexOf('birds') !== -1) + '" data-filter="wildlife" data-value="birds">Birds</button>' +
                 '</div>' +
               '</div>' +
               // Care filters
-              '<div class="filter-group">' +
-                '<span class="filter-group-label">Care</span>' +
+              '<div class="filter-group" role="group" aria-label="Care">' +
+                '<span class="t-folio" aria-hidden="true">Care</span>' +
                 '<div class="filter-pills">' +
-                  '<button type="button" class="filter-pill' + (state.filters.care.indexOf('easy') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.care.indexOf('easy') !== -1) + '" data-filter="care" data-value="easy">' +
-                    ICONS.check + ' Easy' +
-                  '</button>' +
-                  '<button type="button" class="filter-pill' + (state.filters.care.indexOf('deer') !== -1 ? ' is-active' : '') + '" aria-pressed="' + (state.filters.care.indexOf('deer') !== -1) + '" data-filter="care" data-value="deer">' +
-                    ICONS.deer + ' Deer Resistant' +
-                  '</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.care.indexOf('easy') !== -1) + '" data-filter="care" data-value="easy">Easy</button>' +
+                  '<button type="button" class="chip filter-pill" aria-pressed="' + (state.filters.care.indexOf('deer') !== -1) + '" data-filter="care" data-value="deer">Deer resistant</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
             '<div class="filter-summary">' +
-              '<span class="filter-count">Showing <strong>' + state.displayedPlants.length + '</strong> of ' + state.filteredPlants.length + ' plants</span>' +
-              (hasActiveFilters ? '<button type="button" class="filter-clear" id="filter-clear">Clear filters</button>' : '') +
+              '<span class="filter-count t-folio">Showing <strong>' + state.displayedPlants.length + '</strong> of ' + plantCount(state.filteredPlants.length) + '</span>' +
+              (hasActiveFilters ? '<button type="button" class="btn btn--text" id="filter-clear">Clear filters</button>' : '') +
             '</div>' +
           '</div>';
 
@@ -3186,42 +1328,53 @@
           clearBtn.addEventListener('click', function() {
             state.filters = { water: [], wildlife: [], care: [] };
             updatePlantsDisplay();
+            // This button is gone now, so the keyboard goes to the chip before it
+            Array.from(document.querySelectorAll('.filter-pill')).pop().focus();
           });
         }
       }
 
       // ==========================================================================
-      // Layers Overview (Horizontal Tabs)
+      // Layers Overview
       // ==========================================================================
       function renderLayersOverview(grouped) {
         const categoryOrder = ['canopy_tree', 'small_tree', 'tall_shrub', 'low_shrub', 'ground_cover'];
         const hasPlants = categoryOrder.some(function(cat) { return grouped[cat] && grouped[cat].length > 0; });
 
         if (!hasPlants) {
-          return '<div class="layers-overview"><p style="text-align:center;color:var(--color-text-tertiary);font-size:0.875rem;">No plants match your current filters</p></div>';
+          return '<div class="layers-overview"><p class="t-deck">No plants match your current filters</p></div>';
         }
 
-        let html = '<div class="layers-overview"><div class="layers-stack">';
+        const tallest = Math.max.apply(null, state.displayedPlants.map(feetTall));
+        let html = '<div class="layers-overview"><div class="layers-stack" style="--tallest: ' + tallest + '">';
 
         categoryOrder.forEach(function(catKey) {
           const category = PLANT_DATA.heightCategories[catKey];
           const plants = grouped[catKey] || [];
           if (plants.length === 0) return;
 
-          const indicatorClass = catKey.replace('_', '-');
-
           html += '' +
-            '<div class="layer-row" data-category="' + catKey + '" role="button" tabindex="0" aria-label="Jump to ' + category.label + '">' +
-              '<div class="layer-indicator layer-indicator--' + indicatorClass + '"></div>' +
-              '<div class="layer-info">' +
-                '<span class="layer-name">' + category.label + '</span>' +
+            '<button type="button" class="layer-row" data-category="' + catKey + '" aria-label="Jump to ' + category.label + '">' +
+              '<span class="layer-stems">' + plants.map(renderStem).join('') + '</span>' +
+              '<span class="layer-label">' +
+                '<span class="layer-name">' + sentence(category.label) + '</span>&nbsp;' +
                 '<span class="layer-count">' + plants.length + '</span>' +
-              '</div>' +
-            '</div>';
+              '</span>' +
+            '</button>';
         });
 
         html += '</div></div>';
         return html;
+      }
+
+      // One plant from the side, to scale: as tall as it grows, headed in its bloom color
+      function renderStem(plant) {
+        const bloomColor = PLANT_DATA.bloomColors[plant.bloomColor] || 'var(--outline)';
+        return '<span class="stem" style="--ft: ' + feetTall(plant) + '; --bloom: ' + bloomColor + '"></span>';
+      }
+
+      function feetTall(plant) {
+        return Math.round(plant.heightInches.max / 1.2) / 10;
       }
 
       function attachLayerListeners() {
@@ -3229,13 +1382,6 @@
           row.addEventListener('click', function() {
             const category = row.getAttribute('data-category');
             scrollToCategory(category);
-          });
-          row.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              const category = row.getAttribute('data-category');
-              scrollToCategory(category);
-            }
           });
         });
       }
@@ -3295,19 +1441,12 @@
       function scrollToCategory(categoryKey) {
         const section = document.querySelector('.plants-category[data-category="' + categoryKey + '"]');
         if (section) {
-          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      function scrollToPlantCard(plantId) {
-        const card = document.querySelector('.plant-card[data-plant-id="' + plantId + '"]');
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          togglePlantCard(card);
-          card.style.boxShadow = '0 0 0 3px var(--color-poppy)';
-          setTimeout(function() {
-            card.style.boxShadow = '';
-          }, 1500);
+          const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          section.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+          // The keyboard goes along, or the next Tab would scroll straight back
+          const title = section.querySelector('.category-title');
+          title.tabIndex = -1;
+          title.focus({ preventScroll: true });
         }
       }
 
@@ -3319,32 +1458,23 @@
         const tooltipId = 'tooltip-' + categoryKey;
 
         let html = '' +
-          '<div class="plants-category" data-category="' + categoryKey + '">' +
+          '<div class="plants-category tool-section" data-category="' + categoryKey + '">' +
             '<div class="category-header">' +
-              '<div class="category-header-content">' +
-                '<span class="category-label">' + category.label.toUpperCase() + '</span>' +
-                '<div class="category-title-row">' +
-                  '<h3 class="category-title">' + categoryDescriptions[categoryKey] + '</h3>' +
-                  '<button type="button" class="category-info-btn" aria-expanded="false" aria-controls="' + tooltipId + '" aria-label="Learn more about ' + category.label.toLowerCase() + '">' +
-                    ICONS.info +
-                  '</button>' +
-                '</div>' +
-                '<span class="category-meta">' + plants.length + ' plant' + (plants.length !== 1 ? 's' : '') + ' · ' + category.range + '</span>' +
-                '<div id="' + tooltipId + '" class="category-tooltip" role="tooltip">' +
-                  '<div class="category-tooltip-content">' +
-                    '<div class="category-tooltip-icon">' + ICONS.layers + '</div>' +
-                    '<div class="category-tooltip-text">' +
-                      '<p class="category-tooltip-heading">Why ' + category.label.toLowerCase() + '?</p>' +
-                      '<p class="category-tooltip-description">' + categoryExplanations[categoryKey] + '</p>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
+              '<p class="t-kicker">' + sentence(category.label) + '</p>' +
+              '<h3 class="category-title tool-h">' + categoryDescriptions[categoryKey] + '</h3>' +
+              '<button type="button" class="icon-btn category-info-btn" aria-expanded="false" aria-controls="' + tooltipId + '" aria-label="Learn more about ' + category.label.toLowerCase() + '">' +
+                ICONS.info +
+              '</button>' +
+              '<p class="t-folio">' + plants.length + ' plant' + (plants.length !== 1 ? 's' : '') + ' · ' + category.range + '</p>' +
+              '<div id="' + tooltipId + '" class="category-tooltip">' +
+                '<p class="category-tooltip-heading">Why ' + category.label.toLowerCase() + '?</p>' +
+                '<p class="t-small">' + categoryExplanations[categoryKey] + '</p>' +
               '</div>' +
             '</div>' +
             '<div class="plants-grid">';
 
-        plants.forEach(function(plant, index) {
-          html += renderPlantCard(plant, index);
+        plants.forEach(function(plant) {
+          html += renderPlantCard(plant);
         });
 
         html += '</div></div>';
@@ -3354,99 +1484,75 @@
       // ==========================================================================
       // Render Plant Card
       // ==========================================================================
-      function renderPlantCard(plant, index) {
-        const bloomColor = PLANT_DATA.bloomColors[plant.bloomColor] || '#ccc';
+      function renderPlantCard(plant) {
+        const bloomColor = PLANT_DATA.bloomColors[plant.bloomColor] || 'var(--outline)';
         const isFav = isFavorited(plant.id);
-        const staggerClass = index < 5 ? ' animate-fade-in animate-stagger-' + (index + 1) : ' animate-fade-in';
+        const detailsId = 'details-' + plant.id;
 
-        // Water tag class
-        const waterTagClass = 'plant-tag--water-' + plant.waterNeeds.replace('_', '-');
-
-        let html = '' +
-          '<div class="plant-card' + staggerClass + '" data-plant-id="' + plant.id + '" tabindex="0" role="button" aria-expanded="false">' +
-            // Plant image placeholder
-            '<div class="plant-image-container">' +
-              '<div class="plant-placeholder plant-placeholder--' + plant.heightCategory + '">' +
-                '<div class="plant-placeholder-icon">' + ICONS.plant + '</div>' +
-                '<div class="plant-bloom-badge">' +
-                  '<span class="plant-bloom-dot" style="background: ' + bloomColor + ';"></span>' +
-                  formatSeason(plant.bloomSeason) +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            // Plant content
-            '<div class="plant-content">' +
-              '<div class="plant-card-header">' +
-                '<div class="plant-name-group">' +
-                  '<h4 class="plant-name">' + plant.commonName + '</h4>' +
-                  '<p class="plant-scientific">' + plant.scientificName + '</p>' +
-                '</div>' +
-                '<button type="button" class="plant-favorite' + (isFav ? ' is-favorited' : '') + '" data-plant-id="' + plant.id + '" aria-label="' + (isFav ? 'Remove from' : 'Add to') + ' My Garden">' +
-                  (isFav ? ICONS.heartFilled : ICONS.heart) +
-                '</button>' +
-              '</div>' +
-              // Tags grouped by type
-              '<div class="plant-tags-grouped">' +
-                // Water tag
-                '<span class="plant-tag ' + waterTagClass + '">' +
-                  ICONS.droplet +
-                  PLANT_DATA.waterNeeds[plant.waterNeeds] +
-                '</span>';
-
-        // Wildlife tags (show up to 2)
-        const wildlifeTags = plant.ecologicalValue.slice(0, 2);
-        const wildlifeIconMap = {
-          pollinators: ICONS.bee,
-          hummingbirds: ICONS.hummingbird,
-          butterflies: ICONS.butterfly,
-          birds: ICONS.feather,
-          beneficial_insects: ICONS.bug,
-          erosion_control: ICONS.leaf
-        };
-        wildlifeTags.forEach(function(val) {
-          const label = PLANT_DATA.ecologicalIcons[val] || val;
-          const icon = wildlifeIconMap[val] || '';
-          html += '<span class="plant-tag plant-tag--wildlife">' + icon + (icon ? ' ' : '') + label + '</span>';
+        // Wildlife (show up to 2)
+        const wildlife = plant.ecologicalValue.slice(0, 2).map(function(val) {
+          return PLANT_DATA.ecologicalIcons[val] || val;
         });
 
-        // Care tags
-        if (plant.difficulty === 'easy') {
-          html += '<span class="plant-tag plant-tag--easy">' + ICONS.check + ' Easy</span>';
-        }
-        if (plant.deerResistant) {
-          html += '<span class="plant-tag plant-tag--deer">' + ICONS.deer + ' Deer Resistant</span>';
-        }
+        // Care
+        const care = [];
+        if (plant.difficulty === 'easy') care.push('Easy');
+        if (plant.deerResistant) care.push('Deer Resistant');
 
-        html += '</div>' +
-              // Details (expanded)
-              '<div class="plant-details">' +
-                '<p class="plant-description">' + plant.description + '</p>' +
-                '<div class="plant-stats">' +
-                  '<div class="plant-stat">' +
-                    '<span class="stat-label">Height</span>' +
-                    '<span class="stat-value">' + formatHeight(plant.heightInches) + '</span>' +
-                  '</div>' +
-                  '<div class="plant-stat">' +
-                    '<span class="stat-label">Spread</span>' +
-                    '<span class="stat-value">' + Math.round(plant.spreadInches / 12) + ' ft</span>' +
-                  '</div>' +
-                  '<div class="plant-stat">' +
-                    '<span class="stat-label">Sun</span>' +
-                    '<span class="stat-value">' + formatSunRange(plant.sunMin, plant.sunMax) + '</span>' +
-                  '</div>' +
-                  '<div class="plant-stat">' +
-                    '<span class="stat-label">Water</span>' +
-                    '<span class="stat-value">' + PLANT_DATA.waterNeeds[plant.waterNeeds] + '</span>' +
-                  '</div>' +
-                '</div>' +
-                '<a href="https://calscape.org/loc-California/cat-All/ord-popular/vw-list/np-1?srch=' + encodeURIComponent(plant.scientificName) + '" target="_blank" rel="noopener" class="plant-link">' +
-                  'View on Calscape ' + ICONS.external +
-                '</a>' +
+        return '' +
+          '<div class="plant-card" data-plant-id="' + plant.id + '">' +
+            '<div class="plant-card-header">' +
+              '<h4 class="plant-name"><button type="button" class="plant-toggle" aria-expanded="false" aria-controls="' + detailsId + '">' + plant.commonName + '</button></h4>' +
+              '<p class="plant-scientific">' + plant.scientificName + '</p>' +
+              '<button type="button" class="icon-btn plant-favorite' + (isFav ? ' is-favorited' : '') + '" data-plant-id="' + plant.id + '" aria-label="' + (isFav ? 'Remove ' + plant.commonName + ' from' : 'Add ' + plant.commonName + ' to') + ' My Garden">' +
+                (isFav ? ICONS.heartFilled : ICONS.heart) +
+              '</button>' +
+            '</div>' +
+            '<dl class="plant-facts">' +
+              renderFact('Water', [PLANT_DATA.waterNeeds[plant.waterNeeds]]) +
+              renderFact('Wildlife', wildlife) +
+              renderFact('Care', care) +
+              '<div class="plant-fact plant-bloom">' +
+                '<dt>Blooms</dt>' +
+                '<dd><span class="plant-bloom-dot" style="background: ' + bloomColor + ';"></span>' + formatSeason([plant.bloomColor].concat(plant.bloomSeason)) +
+                  '<svg class="plant-chev" aria-hidden="true"><use href="#i-chev"/></svg>' +
+                '</dd>' +
               '</div>' +
+            '</dl>' +
+            // Details (expanded)
+            '<div class="plant-details" id="' + detailsId + '">' +
+              '<p class="plant-description t-small">' + plant.description + '</p>' +
+              '<div class="plant-stats">' +
+                '<div class="plant-stat">' +
+                  '<span class="stat-label t-folio">Height</span>' +
+                  '<span class="stat-value">' + formatHeight(plant.heightInches) + '</span>' +
+                '</div>' +
+                '<div class="plant-stat">' +
+                  '<span class="stat-label t-folio">Spread</span>' +
+                  '<span class="stat-value">' + Math.round(plant.spreadInches / 12) + ' ft</span>' +
+                '</div>' +
+                '<div class="plant-stat">' +
+                  '<span class="stat-label t-folio">Sun</span>' +
+                  '<span class="stat-value">' + sentence(formatSunRange(plant.sunMin, plant.sunMax)) + '</span>' +
+                '</div>' +
+                '<div class="plant-stat">' +
+                  '<span class="stat-label t-folio">Water</span>' +
+                  '<span class="stat-value">' + sentence(PLANT_DATA.waterNeeds[plant.waterNeeds]) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<a href="https://calscape.org/loc-California/cat-All/ord-popular/vw-list/np-1?srch=' + encodeURIComponent(plant.scientificName) + '" target="_blank" rel="noopener" class="plant-link">' +
+                'View on Calscape ' + ICONS.external +
+              '</a>' +
             '</div>' +
           '</div>';
+      }
 
-        return html;
+      // One labelled line of a card; print sets the values alone, as tags
+      function renderFact(label, values) {
+        if (!values.length) return '';
+        return '<div class="plant-fact"><dt>' + label + '</dt><dd>' + values.map(function(value) {
+          return '<span class="plant-tag">' + sentence(value) + '</span>';
+        }).join('<span class="plant-sep">, </span>') + '</dd></div>';
       }
 
       // Attach favorite button listeners
@@ -3455,7 +1561,7 @@
           btn.addEventListener('click', function(e) {
             e.stopPropagation();
             const plantId = btn.getAttribute('data-plant-id');
-            toggleFavorite(plantId);
+            holdStill(btn, function() { toggleFavorite(plantId); });
           });
         });
       }
@@ -3467,7 +1573,8 @@
           const isFav = isFavorited(plantId);
           btn.classList.toggle('is-favorited', isFav);
           btn.innerHTML = isFav ? ICONS.heartFilled : ICONS.heart;
-          btn.setAttribute('aria-label', (isFav ? 'Remove from' : 'Add to') + ' My Garden');
+          const name = btn.closest('.plant-card').querySelector('.plant-toggle').textContent;
+          btn.setAttribute('aria-label', (isFav ? 'Remove ' + name + ' from' : 'Add ' + name + ' to') + ' My Garden');
         });
       }
 
@@ -3475,16 +1582,7 @@
         if (min === max) {
           return PLANT_DATA.sunLevels[min].label;
         }
-        return PLANT_DATA.sunLevels[min].label.split(' ')[0] + ' to ' + PLANT_DATA.sunLevels[max].label.split(' ')[0];
-      }
-
-      function getContrastColor(hex) {
-        // Simple contrast calculation
-        const r = parseInt(hex.slice(1, 3), 16);
-        const g = parseInt(hex.slice(3, 5), 16);
-        const b = parseInt(hex.slice(5, 7), 16);
-        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-        return brightness > 128 ? '#1A1A1A' : '#FFFFFF';
+        return PLANT_DATA.sunLevels[min].label + ' to ' + PLANT_DATA.sunLevels[max].label;
       }
 
       // ==========================================================================
@@ -3493,16 +1591,20 @@
       function attachPlantCardListeners() {
         const cards = document.querySelectorAll('.plant-card');
         cards.forEach(function(card) {
-          card.addEventListener('click', function() {
-            togglePlantCard(card);
-          });
-          card.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              togglePlantCard(card);
-            }
+          // The name is the button; a click anywhere on the card does the same
+          card.addEventListener('click', function(e) {
+            if (e.target.closest('a')) return;
+            holdStill(card, function() { togglePlantCard(card); });
           });
         });
+      }
+
+      // Opening one card closes another, and the first heart adds My Garden, all
+      // above what was pressed: scroll by as much, so it stays under the finger.
+      function holdStill(el, change) {
+        const top = el.getBoundingClientRect().top;
+        change();
+        window.scrollBy(0, el.getBoundingClientRect().top - top);
       }
 
       function togglePlantCard(card) {
@@ -3511,13 +1613,13 @@
         // Collapse all other cards
         document.querySelectorAll('.plant-card.is-expanded').forEach(function(c) {
           c.classList.remove('is-expanded');
-          c.setAttribute('aria-expanded', 'false');
+          c.querySelector('.plant-toggle').setAttribute('aria-expanded', 'false');
         });
 
         // Toggle this card
         if (!wasExpanded) {
           card.classList.add('is-expanded');
-          card.setAttribute('aria-expanded', 'true');
+          card.querySelector('.plant-toggle').setAttribute('aria-expanded', 'true');
           state.expandedPlantId = card.getAttribute('data-plant-id');
         } else {
           state.expandedPlantId = null;
@@ -3533,12 +1635,12 @@
         const nurseryIds = regionNurseryIds.length > 0 ? regionNurseryIds : fallbackIds;
 
         let html = '' +
-          '<div class="nurseries-section">' +
+          '<div class="nurseries-section tool-section">' +
             '<div class="nurseries-header">' +
-              '<span class="nurseries-label">LOCAL NURSERIES</span>' +
-              '<h3 class="nurseries-title">Where to buy</h3>' +
+              '<p class="nurseries-label t-kicker">Local nurseries</p>' +
+              '<h3 class="nurseries-title tool-h">Where to buy</h3>' +
+              '<p class="nurseries-subtitle t-note">Call ahead to check availability</p>' +
             '</div>' +
-            '<p class="nurseries-subtitle">Call ahead to check availability</p>' +
             '<ul class="nurseries-list">';
 
         nurseryIds.forEach(function(id) {
@@ -3548,11 +1650,9 @@
           }
           html += '' +
             '<li class="nursery-item">' +
-              '<div class="nursery-content">' +
-                '<div class="nursery-name"><a href="' + nursery.url + '" target="_blank" rel="noopener">' + nursery.name + ICONS.external + '</a></div>' +
-                '<div class="nursery-address">' + nursery.address + '</div>' +
-                (nursery.notes ? '<div class="nursery-note">' + nursery.notes + '</div>' : '') +
-              '</div>' +
+              '<p class="nursery-name"><a href="' + nursery.url + '" target="_blank" rel="noopener">' + nursery.name + ICONS.external + '</a></p>' +
+              '<p class="nursery-address t-small">' + nursery.address + '</p>' +
+              (nursery.notes ? '<p class="nursery-note t-note">' + nursery.notes + '</p>' : '') +
             '</li>';
         });
 
@@ -3569,7 +1669,7 @@
         const shareBtn = document.getElementById('share-btn');
 
         if (pdfBtn) {
-          pdfBtn.addEventListener('click', generatePDF);
+          pdfBtn.addEventListener('click', asShown(generatePDF));
         }
         if (printBtn) {
           printBtn.addEventListener('click', function() {
@@ -3577,37 +1677,56 @@
           });
         }
         if (shareBtn) {
-          shareBtn.addEventListener('click', shareResults);
+          shareBtn.addEventListener('click', asShown(shareResults));
         }
       }
+
+      // A download or a link describes the list on the page, not what has been typed since
+      function asShown(fn) {
+        return function() {
+          const now = Object.assign({}, state);
+          Object.assign(state, state.shown);
+          try { fn(); } finally { Object.assign(state, now); }
+        };
+      }
+
+      let shareTimer;
 
       function shareResults() {
         const regionName = state.regionProfile ? state.regionProfile.name : 'California';
         const locationName = state.zipResolved && state.zipResolved.displayName ? state.zipResolved.displayName : state.zipCode;
         const shareData = {
           title: 'Native Plants for ' + locationName,
-          text: state.displayedPlants.length + ' California native plants for ' + getSunLabel(state.sunLevel).toLowerCase() + ' in ' + regionName + '.',
+          text: state.displayedPlants.length + ' California native plant' + (state.displayedPlants.length === 1 ? '' : 's') + ' for ' + getSunLabel(state.sunLevel).toLowerCase() + ' in ' + regionName + '.',
           url: buildResultUrl(window.location.origin + window.location.pathname)
         };
 
         if (navigator.share) {
           // Rejection usually means the user dismissed the share sheet
           navigator.share(shareData).catch(function() {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareData.url).then(function() {
+        } else {
+          const copying = navigator.clipboard ? navigator.clipboard.writeText(shareData.url) : Promise.reject();
+          copying.then(function() {
             const btn = document.getElementById('share-btn');
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = ICONS.check + ' Link Copied!';
-            setTimeout(function() {
-              btn.innerHTML = originalHTML;
+            const status = document.getElementById('results-status');
+            btn.innerHTML = ICONS.check + ' Copied';
+            status.textContent = 'Link copied.';
+            clearTimeout(shareTimer);
+            shareTimer = setTimeout(function() {
+              btn.innerHTML = ICONS.share + ' Share';
+              status.textContent = '';
             }, 2000);
-          }).catch(function(err) {
-            console.warn('Copy failed:', err);
+          }).catch(function() {
+            prompt('Copy this link:', shareData.url);
           });
         }
       }
 
       function generatePDF() {
+        if (!window.jspdf) {
+          alert('The PDF library could not load. Reload the page to try again, or use Print.');
+          return;
+        }
         const jsPDF = window.jspdf.jsPDF;
         const doc = new jsPDF({
           orientation: 'portrait',
@@ -3670,9 +1789,9 @@
             // Plant name
             doc.setFont('helvetica', 'bold');
             doc.text(plant.commonName, margin, y);
+            const nameWidth = doc.getTextWidth(plant.commonName + '  '); // measured while the type is still bold
             doc.setFont('helvetica', 'italic');
             doc.setTextColor(100);
-            const nameWidth = doc.getTextWidth(plant.commonName + '  ');
             doc.text(plant.scientificName, margin + nameWidth, y);
             doc.setTextColor(0);
             y += 14;
@@ -3921,5 +2040,140 @@
 
     })();
   </script>
+  <!-- chrome:script -->
+  <script>
+    // Chrome: the Night and Day words, the menu sheet, the phone disclosures,
+    // the copy-email button and the masthead wordmark. Stamped by build-pages.js.
+    (function () {
+      const root = document.documentElement;
+
+      // Edition.
+      const choices = document.querySelectorAll('[data-edition-choice]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const apply = (edition) => {
+        root.dataset.edition = edition;
+        choices.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.editionChoice === edition)));
+        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        if (themeColor && ground) themeColor.setAttribute('content', ground);
+      };
+      apply(root.dataset.edition === 'day' ? 'day' : 'night');
+      choices.forEach((b) => b.addEventListener('click', () => {
+        apply(b.dataset.editionChoice);
+        try { localStorage.setItem('edition', b.dataset.editionChoice); } catch (err) { /* storage blocked */ }
+      }));
+
+      // Menu sheet: a native modal dialog. Escape, the close button and a tap on
+      // the scrim close it, and focus goes back to Menu. A link closes it too;
+      // when the link is to a section of this page, focus moves to that section
+      // once the sheet has closed, so the next Tab carries on from there.
+      const sheet = document.getElementById('menu');
+      const opener = document.querySelector('[data-menu-open]');
+      if (sheet && opener && typeof sheet.showModal === 'function') {
+        let target = null;
+        // After a tap no ring on Menu or its X (site.css); Safari would draw one.
+        addEventListener('pointerdown', () => root.setAttribute('data-tap', ''), true);
+        addEventListener('keydown', () => root.removeAttribute('data-tap'), true);
+        opener.addEventListener('click', () => { sheet.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+        sheet.addEventListener('close', () => {
+          opener.setAttribute('aria-expanded', 'false');
+          const to = target;
+          target = null;
+          if (to) {
+            // Focusable for this one visit, without a ring around the section.
+            if (!to.hasAttribute('tabindex')) {
+              to.setAttribute('tabindex', '-1');
+              to.setAttribute('data-sheet-target', '');
+              to.addEventListener('blur', () => { to.removeAttribute('tabindex'); to.removeAttribute('data-sheet-target'); }, { once: true });
+            }
+            to.focus({ preventScroll: true });
+            return;
+          }
+          if (document.activeElement === document.body || sheet.contains(document.activeElement)) opener.focus({ preventScroll: true });
+        });
+        // A tap on the sheet's own padding lands on the dialog too, so test the point.
+        sheet.addEventListener('click', (e) => {
+          const r = sheet.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          const link = e.target.closest('a');
+          if (link && !e.defaultPrevented && (link.getAttribute('href') || '').startsWith('#')) target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          if ((e.target === sheet && outside) || link || e.target.closest('[data-menu-close]')) sheet.close();
+        });
+      }
+
+      // Phones: each [data-fold] block closes into a list row. Its title gets a
+      // disclosure button; from 600px up the button is taken out again.
+      const phone = window.matchMedia('(max-width: 599px)');
+      const folds = [...document.querySelectorAll('[data-fold]')];
+      const setOpen = (block, open) => {
+        block.querySelector('.fold-btn').setAttribute('aria-expanded', String(open));
+        block.classList.toggle('is-closed', !open);
+        block.querySelector('[data-fold-body]').hidden = !open;
+      };
+      const fold = () => folds.forEach((block, i) => {
+        const title = block.querySelector('.fold-head h3');
+        const body = block.querySelector('[data-fold-body]');
+        if (!title || !body) return;
+        let button = title.querySelector('.fold-btn');
+        if (phone.matches && !button) {
+          if (!body.id) body.id = `fold-${i + 1}`;
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'fold-btn';
+          button.setAttribute('aria-controls', body.id);
+          button.append(...title.childNodes);
+          button.insertAdjacentHTML('beforeend', '<svg class="fold-chev" aria-hidden="true"><use href="#i-chev"/></svg>');
+          button.addEventListener('click', () => setOpen(block, button.getAttribute('aria-expanded') !== 'true'));
+          title.append(button);
+          setOpen(block, false);
+        } else if (!phone.matches && button) {
+          button.querySelector('.fold-chev').remove();
+          title.append(...button.childNodes);
+          button.remove();
+          block.classList.remove('is-closed');
+          body.hidden = false;
+        }
+      });
+      fold();
+      phone.addEventListener('change', fold);
+
+      // Copy email: the address sits base64-encoded in data-email, and the
+      // status line beside the button reports.
+      document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+        const label = copyButton.querySelector('[data-copy-label]');
+        const original = label.textContent;
+        const status = copyButton.parentElement.querySelector('.copy-status');
+        const say = (message) => { if (status) status.textContent = message; };
+        let reset = 0;
+        const copied = (email) => {
+          clearTimeout(reset);
+          label.textContent = 'Copied';
+          reset = setTimeout(() => { label.textContent = original; }, 2000);
+          say(`${email} is ready to paste.`);
+        };
+        copyButton.addEventListener('click', () => {
+          let email = '';
+          try { email = atob(copyButton.dataset.email || ''); } catch (err) { email = ''; }
+          if (!email) { say('Couldn\u2019t find the email address.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => copied(email), () => say(`Copy didn\u2019t work. The address is ${email}.`));
+            return;
+          }
+          say(`The address is ${email}.`);
+        });
+      });
+
+      // On a page with a cover, the masthead wordmark waits until the nameplate
+      // scrolls up to the masthead's issue line, 38px down, before one prints
+      // over the other.
+      const masthead = document.querySelector('.masthead');
+      const nameplate = document.querySelector('.nameplate');
+      if (masthead && nameplate && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
+        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      }
+    })();
+  </script>
+  <!-- /chrome:script -->
 </body>
 </html>

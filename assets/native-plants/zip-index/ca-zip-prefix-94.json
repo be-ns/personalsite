@@ -3,6 +3,9 @@
   "state": "CA",
   "defaultRegionKey": "ca_ecoregion_central-coast",
   "defaultDisplayName": "Central Coast",
+  "areas": {
+    "942": "ca_ecoregion_central-valley"
+  },
   "zips": {
     "94110": {
       "city": "San Francisco",

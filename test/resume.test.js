@@ -1,14 +1,13 @@
 'use strict';
 
-// The résumé on proof stock (redesign-plan.md, step 3). The redesign
-// retypeset it and changed none of its words: test/fixtures/resume-content.json
-// holds the text, links, emphasis, AppFolio lines and versions captured from
-// the page before the move, plus the Proptech sheet added since, and this
-// file holds the page to them. Two sheets share the markup: Proptech, the
-// default, and Payments, which the Payments, AI-Native and General versions
-// print. The four PDFs are checked as files here (one Letter page, the site's faces only);
-// render-resume-pdf.js checks them again as it writes them, with their
-// reading order, and check-browser.js prints every version.
+// The résumé on proof stock. test/fixtures/resume-content.json holds its
+// text, links, emphasis, AppFolio lines and versions, and this file holds
+// the page to them, so its words change only on purpose. Two sheets share
+// the markup: Payments, which the Payments (the default), AI-Native and
+// General versions print, and Proptech. The four PDFs are checked as files
+// here (one Letter page, the site's faces only); render-resume-pdf.js checks
+// them again as it writes them, with their reading order, and
+// check-browser.js prints every version.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -60,11 +59,11 @@ test('the résumé is one sheet of proof stock, renamed from .sheet', () => {
   assert.ok(findAll(main, (el) => el === sheet).length, 'the sheet is in <main>');
 });
 
-test('the words did not change: same text, same order', () => {
+test('the words are the ones on record: same text, same order', () => {
   assert.equal(flat(sheet), fixture.text);
 });
 
-test('the links, the emphasis and the AppFolio lines did not change', () => {
+test('the links, the emphasis and the AppFolio lines are the ones on record', () => {
   assert.deepEqual(findAll(sheet, (el) => el.tag === 'a').map((a) => ({ href: a.attrs.href, text: flat(a) })), fixture.links);
   assert.deepEqual(findAll(sheet, (el) => el.tag === 'strong').map(flat), fixture.strong);
   const bullets = findAll(sheet, (el) => 'data-bullet' in el.attrs);
@@ -72,7 +71,7 @@ test('the links, the emphasis and the AppFolio lines did not change', () => {
   assert.ok(bullets.every((li) => li.parent.attrs.id === 'appfolioBullets'), 'every keyed line is in #appfolioBullets, where the script reorders them');
 });
 
-test('the versions did not change: titles, line orders, PDFs and the default', () => {
+test('the versions are the ones on record: titles, line orders, PDFs and the default', () => {
   const { versions, default: fallback, js } = script();
   assert.deepEqual(versions, fixture.versions);
   assert.equal(fallback, fixture.default);
@@ -95,9 +94,9 @@ test('the versions did not change: titles, line orders, PDFs and the default', (
   assert.deepEqual(wrong.map((el) => flat(el).slice(0, 40)), [], 'without script the default’s sheet shows and the other is [hidden]');
 });
 
-test('the public résumé is the default version, Proptech, and the page offers it', () => {
+test('the public résumé is the default version, Payments, and the page offers it', () => {
   const site = loadSite();
-  assert.equal(contract.default, 'proptech');
+  assert.equal(contract.default, 'payments');
   assert.equal(site.resume.pdf, contract.versions[contract.default]);
   const dl = findAll(doc, (el) => el.attrs.id === 'dlLink')[0];
   assert.equal(dl.attrs.href, site.resume.pdf, 'Download PDF offers the public PDF before the script runs');
@@ -105,11 +104,26 @@ test('the public résumé is the default version, Proptech, and the page offers 
   assert.deepEqual(offered, [site.resume.pdf], 'the download line offers the public PDF');
 });
 
+test('every version opens with the job the home page names, and links the cover story', () => {
+  const home = findAll(parseHtml(readPage('index.html')), (el) => el.tag === 'script' && el.attrs.type === 'application/ld+json').map((el) => textContent(el)).join('\n');
+  assert.match(home, /"startDate": "2027-01"/, 'the home page starts the new job in January 2027');
+  const job = findAll(sheet, (el) => hasClass(el, 'job'))[0];
+  assert.match(flat(job), /^Buildertrend · Senior Product Manager From Jan 2027 /);
+  assert.match(home, /"name": "Buildertrend"/);
+  const work = findAll(sheet, (el) => el.tag === 'a' && el.attrs.href === 'https://bensiverly.com/housing-as-an-api-call.html');
+  assert.equal(work.length, 1, 'one line on Housing as an API call, linked');
+  assert.ok(fs.existsSync(path.join(ROOT, 'housing-as-an-api-call.html')));
+  for (const [key, v] of Object.entries(script().versions)) {
+    assert.ok(shows(job, v) && shows(work[0], v), `the ${key} version prints both`);
+    assert.match(v.title, /^Senior Product Manager/, `the ${key} version's title agrees with the new job`);
+  }
+});
+
 test('the sheet reads the palette from tokens: no colour of its own, no highlighter', () => {
   const css = findAll(doc, (el) => el.tag === 'style').map((el) => textContent(el)).join('\n');
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgba?\(/i, 'every colour is a token');
   assert.doesNotMatch(html, /class="[^"]*\bmark\b/, 'the old yellow highlighter is gone');
-  // Toxic Orange (the fill role) marks the sheet once, at its end.
+  // The fill red marks the sheet once, at its end.
   assert.equal((css.match(/var\(--spot-fill\)/g) || []).length, 1);
 });
 
@@ -131,15 +145,16 @@ for (const { q, out } of RENDERED) {
     assert.ok(info.tagged, `${out} is tagged`);
   });
 
-  // The line markers (Burnt Orange) and the end mark (Toxic Orange) are drawn
-  // as backgrounds; a print that dropped them paints white in their place.
+  // The line markers (--spot) and the end mark (--spot-fill) are drawn as
+  // backgrounds, in the Day edition's inks; a print that dropped them paints
+  // white in their place.
   test(`${out}: the line markers and the end mark are printed`, () => {
-    const { palette } = JSON.parse(fs.readFileSync(path.join(ROOT, 'theme.json'), 'utf8'));
+    const { palette, editions } = JSON.parse(fs.readFileSync(path.join(ROOT, 'theme.json'), 'utf8'));
+    const day = (role) => palette[/^\{palette\.([a-z-]+)\}$/.exec(editions.day[role].$value)[1]].$value.toUpperCase();
     const inked = fills(fs.readFileSync(path.join(ROOT, out)));
     const markers = findAll(sheet, (el) => el.tag === 'li' && hasClass(el.parent, 'bullets') && shows(el, script().versions[q])).length;
-    // The version's title is Burnt Orange too, so one more than the lines.
-    assert.ok(inked[palette['burnt-orange'].$value.toUpperCase()] >= markers + 1, `${out} paints ${markers} line markers in Burnt Orange: ${JSON.stringify(inked)}`);
-    assert.equal(inked[palette['toxic-orange'].$value.toUpperCase()], 1, `${out} paints the end mark once in Toxic Orange: ${JSON.stringify(inked)}`);
+    assert.ok(markers > 0 && inked[day('spot')] >= markers, `${out} paints ${markers} line markers in the Day edition's --spot: ${JSON.stringify(inked)}`);
+    assert.equal(inked[day('spot-fill')], 1, `${out} paints the end mark once in --spot-fill: ${JSON.stringify(inked)}`);
     assert.ok(!inked['#FFFFFF'], `${out} paints nothing white on white paper: ${JSON.stringify(inked)}`);
   });
 }

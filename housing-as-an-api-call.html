@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Housing as an API call · Ben Siverly</title>
+  <meta name="description" content="One address, run through an AI research agent. Out: what the law allows, what it looks like, and whether the money works, on a 1953 San Mateo duplex.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Housing as an API call · Ben Siverly">
+  <meta property="og:description" content="One address, run through an AI research agent. Out: what the law allows, what it looks like, and whether the money works.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bensiverly.com/housing-as-an-api-call.html">
+  <meta property="og:image" content="https://bensiverly.com/images/og-housing-as-an-api-call.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A case study by Ben Siverly: Housing as an API call. One address in. Out: what the law allows, and whether the money works. Picture of a model neighborhood from above, glowing red, with five homes lit white-gold on one long lot.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Housing as an API call · Ben Siverly">
+  <meta name="twitter:description" content="One address, run through an AI research agent. Out: what the law allows, what it looks like, and whether the money works.">
+  <meta name="twitter:image" content="https://bensiverly.com/images/og-housing-as-an-api-call.png">
+  <meta name="twitter:image:alt" content="A case study by Ben Siverly: Housing as an API call. One address in. Out: what the law allows, and whether the money works. Picture of a model neighborhood from above, glowing red, with five homes lit white-gold on one long lot.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://bensiverly.com/housing-as-an-api-call.html">
+  <!-- chrome:head -->
+  <meta name="theme-color" content="#0D0908">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+  <script>
+    // Apply a saved edition before first paint. Night is the default on every device.
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('edition');
+        if (saved === 'day' || saved === 'night') document.documentElement.dataset.edition = saved;
+      } catch (err) { /* storage blocked: stay on Night */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <!-- /chrome:head -->
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://bensiverly.com/housing-as-an-api-call.html#article",
+    "headline": "Housing as an API call",
+    "description": "One address, run through an AI research agent. Out: what the law allows, what it looks like, and whether the money works, on a 1953 San Mateo duplex.",
+    "url": "https://bensiverly.com/housing-as-an-api-call.html",
+    "image": "https://bensiverly.com/images/og-housing-as-an-api-call.png",
+    "datePublished": "2026-12-22",
+    "inLanguage": "en",
+    "author": { "@id": "https://bensiverly.com/#ben" },
+    "isPartOf": { "@id": "https://bensiverly.com/#website" },
+    "contentLocation": { "@type": "Place", "name": "San Mateo, California" },
+    "about": ["Housing development", "Accessory dwelling units", "Real estate underwriting", "AI research agents"]
+  }
+  </script>
+
+  <style>
+    /* The cover story: an API reference for one parcel. The lit lot opens it;
+       the request and the response follow; each response field is a section
+       with its JSON on a code plate beside the prose. Only this page uses
+       these rules. */
+
+    :root {
+      /* Code only: the one face outside the two families, never downloaded. */
+      --cs-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      /* The massing model's inks. The renderer mixes each face from these
+         with black, so the drawing follows the edition and prints in Day. */
+      --m-existing: #8C6455; --m-existing-roof: #5A3A30;
+      --m-conv: #FFC98A;
+      --m-new: #F4431A; --m-new-roof: #A8290F;
+      --m-ground: #17100E; --m-board: #0F0A09; --m-lot: #2E201B; --m-paved: #3E2C26;
+      --m-street: #0D0908; --m-walk: #271B17;
+      --m-glass: #14100E; --m-door: #F1EAE1; --m-edge: #0D0908; --m-line: #FF7A4D;
+      --cs-band-wash: color-mix(in srgb, var(--ink) 9%, transparent);
+    }
+    [data-edition="day"] {
+      --m-existing: #A89A90; --m-existing-roof: #7C6E65;
+      --m-conv: #E3A45C;
+      --m-new: #C9330F; --m-new-roof: #8A1F0A;
+      --m-ground: #E3E3DF; --m-board: #B6B1AB; --m-lot: #D6D2CC; --m-paved: #C5BFB8;
+      --m-street: #ACA6A0; --m-walk: #CDC9C3;
+      --m-glass: #1C1412; --m-door: #F7F0E8; --m-edge: #1C1412; --m-line: #A8230C;
+    }
+    @media print {
+      :root, [data-edition] {
+        --m-existing: #A89A90; --m-existing-roof: #7C6E65;
+        --m-conv: #E3A45C;
+        --m-new: #C9330F; --m-new-roof: #8A1F0A;
+        --m-ground: #E3E3DF; --m-board: #B6B1AB; --m-lot: #D6D2CC; --m-paved: #C5BFB8;
+        --m-street: #ACA6A0; --m-walk: #CDC9C3;
+        --m-glass: #1C1412; --m-door: #F7F0E8; --m-edge: #1C1412; --m-line: #A8230C;
+      }
+    }
+
+    /* ---------- The opener ----------
+       The lit lot from the air, full width, with the words in the dark. The
+       picture fades into the page's black, so the type never sits on it. */
+    .cs-open { position: relative; display: grid; align-items: end; overflow: clip; background: var(--ground); color: var(--ink); }
+    .cs-open-pic .pic { --fade-from: 2%; --fade-to: 40%; aspect-ratio: 5 / 4; width: 100%; max-height: 60svh; }
+    .cs-open-pic img { object-position: 66% 50%; }
+    .cs-open-words { position: relative; display: grid; justify-items: start; gap: var(--space-4); padding-block: 0 var(--space-7); }
+    .cs-open h1 { font: var(--type-display-weight) clamp(3.25rem, 7.6vw, 7.25rem) / 0.92 var(--type-display-family); letter-spacing: -0.038em; }
+    .cs-open h1 span { display: block; }
+    .cs-open .t-deck { max-width: 27em; }
+    @media (max-width: 719px) { .cs-open h1 { font-size: clamp(3rem, 15vw, 5rem); } .cs-open .wrap { margin-top: -9vw; } }
+    @media (min-width: 720px) {
+      .cs-open { min-height: min(calc(100svh - 3.5rem), 58vw); }
+      .cs-open-pic { position: absolute; inset: 0 0 0 auto; width: 78%; }
+      .cs-open-pic .pic { --fade-dir: to right; --fade-from: -6%; --fade-to: 62%; --fade-foot: 30%; height: 100%; max-height: none; aspect-ratio: auto; }
+      .cs-open-words { max-width: 36rem; padding-block: var(--space-7) clamp(2rem, 6vh, 4.5rem); }
+      .cs-open .t-deck { max-width: min(27em, 50vw); }
+    }
+
+    /* ---------- The request, the response and the contents ---------- */
+    .cs-intro { padding-block: calc(var(--space-7) + 0.5rem) var(--space-7); }
+    .cs-intro-grid { display: grid; gap: var(--space-6); }
+    .cs-intro-text p { max-width: var(--layout-measure); hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+    .cs-intro-text p + p { margin-top: 0.75em; }
+    .cs-calls { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+    @media (min-width: 1024px) {
+      .cs-intro-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--layout-column-gap); }
+      .cs-intro-text { grid-column: 1 / span 6; grid-row: 1; }
+      .cs-toc { grid-column: 1 / span 6; grid-row: 2; }
+      .cs-calls { grid-column: 7 / span 6; grid-row: 1 / span 2; padding-left: var(--layout-column-gap); border-left: var(--rule-hairline) solid var(--rule); }
+    }
+    @media (min-width: 1280px) {
+      .cs-intro-text, .cs-toc { grid-column: 1 / span 7; }
+      .cs-calls { grid-column: 8 / span 5; }
+      .cs-calls pre { font-size: 0.75rem; }
+    }
+
+    .cs-toc { max-width: var(--layout-measure); }
+    .cs-toc ol { list-style: none; margin-top: var(--space-2); border-top: 1px solid var(--ink-quiet); }
+    .cs-toc a { display: flex; align-items: baseline; gap: var(--space-2); min-height: 2.75rem; padding-block: 0.6rem; border-bottom: var(--rule-hairline) solid var(--rule); text-decoration: none; }
+    .cs-toc code { font: 500 0.8125rem / 1.3 var(--cs-mono); color: var(--leaf); }
+    .cs-toc .cs-leader { flex: 1 1 auto; min-width: 1rem; }
+    .cs-toc-name { font: 420 1.125rem / 1.2 var(--font-display); letter-spacing: -0.01em; text-align: right; text-wrap: balance; }
+    .cs-toc a:hover .cs-toc-name { text-decoration: underline; text-decoration-color: var(--spot-large); text-underline-offset: 0.2em; }
+
+    /* ---------- Code plates ---------- */
+    .cs-code { min-width: 0; overflow: hidden; border-radius: var(--shape-xs); background: var(--sunk); box-shadow: inset 0 0 0 1px var(--rule); }
+    .cs-code-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 2.75rem; padding: 0.375rem 0.5rem 0.375rem 0.875rem; border-bottom: 1px solid var(--rule); color: var(--ink-quiet); font: 500 0.75rem / 1.3 var(--font-label); }
+    .cs-code-bar h3, .cs-code-path { font: 500 0.8125rem / 1.3 var(--cs-mono); color: var(--ink); }
+    .cs-code-path { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; min-width: 0; }
+    .cs-pill { display: inline-block; padding: 0.3rem 0.4rem; border-radius: 3px; font: 700 0.75rem / 1 var(--font-label); }
+    .cs-pill--post { background: var(--spot-fill); color: var(--on-spot-fill); }
+    .cs-pill--ok { background: var(--leaf-fill); color: var(--on-leaf-fill); }
+    .cs-pill--ok.is-pending { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--outline); }
+    .cs-code pre { margin: 0; padding: 0.875rem 1rem 1rem; overflow-x: auto; color: var(--ink); font: 400 0.8125rem / 1.6 var(--cs-mono); tab-size: 2; }
+    .cs-code pre:focus-visible { outline-offset: -3px; }
+    .tk { color: var(--ink); }
+    .ts { color: var(--leaf); }
+    .tn { color: var(--spot); }
+    .tb { color: var(--spot); font-style: italic; }
+    .tp { color: var(--ink-quiet); }
+    /* Phones: each plate closes into a row (the site's [data-fold]). */
+    @media (max-width: 599px) {
+      .cs-code[data-fold] > .fold-head { min-height: 3rem; padding-block: 0.5rem; padding-right: 2.75rem; }
+      .cs-code .fold-btn::before, .cs-code .fold-btn::after { inset: 0; }
+      .cs-code .fold-btn .fold-chev { right: 0.6rem; }
+      .cs-code.is-closed .cs-code-bar { border-bottom: 0; }
+    }
+
+    /* ---------- Sections: one response field each ---------- */
+    .cs-sec { padding-block: var(--space-7); }
+    .cs-sec + .cs-sec { border-top: var(--rule-hairline) solid var(--rule); }
+    .cs-grid { display: grid; gap: var(--space-6); }
+    .cs-main, .cs-side { min-width: 0; }
+    .cs-main > p { max-width: var(--layout-measure); text-wrap: pretty; }
+    .cs-main > p + p { margin-top: 0.75em; }
+    .cs-main > .cs-lead { max-width: 32em; }
+    .cs-after-fig { margin-top: var(--space-5); }
+    .cs-head { margin-bottom: var(--space-4); }
+    .cs-key { margin-bottom: var(--space-2); color: var(--leaf); font: 500 0.8125rem / 1.3 var(--cs-mono); overflow-wrap: anywhere; }
+    .cs-h2 { font-family: var(--type-headline-family); font-size: var(--type-headline-size); font-weight: var(--type-headline-weight); line-height: var(--type-headline-line); letter-spacing: var(--type-headline-tracking); text-wrap: balance; }
+    .cs-lead { max-width: 32em; margin-bottom: var(--space-5); }
+    .cs-h3 { margin: var(--space-6) 0 var(--space-3); }
+    .cs-after { max-width: var(--layout-measure); margin-top: var(--space-3); }
+    @media (min-width: 1280px) {
+      .cs-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--layout-column-gap); }
+      .cs-main { grid-column: 1 / span 7; }
+      .cs-side { grid-column: 8 / span 5; padding-left: var(--layout-column-gap); border-left: var(--rule-hairline) solid var(--rule); }
+      .cs-side pre { padding-inline: 0.75rem; font-size: 0.75rem; }
+      .cs-side > .cs-code { position: sticky; top: 5rem; }
+    }
+
+    /* The parcel's spec sheet */
+    .cs-spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); column-gap: var(--space-5); border-top: 1px solid var(--ink-quiet); }
+    .cs-spec > div { display: grid; align-content: start; gap: 0.15rem; min-width: 0; padding-block: 0.55rem; border-bottom: var(--rule-hairline) solid var(--rule); }
+    .cs-spec dd { font: var(--text-weight) 1.0625rem / 1.35 var(--font-text); font-variant-numeric: lining-nums tabular-nums; }
+    @media (max-width: 599px) { .cs-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); } .cs-spec dd { font-size: 1rem; } }
+
+    /* Rules as tests, and the verdict */
+    .cs-badge { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 1.375rem; padding-inline: 0.4rem; border-radius: 3px; font: 700 0.75rem / 1 var(--font-label); white-space: nowrap; }
+    .cs-badge.is-pass { background: var(--leaf-fill); color: var(--on-leaf-fill); }
+    .cs-badge.is-review { color: var(--ink); box-shadow: inset 0 0 0 1px var(--outline); }
+    .cs-badge.is-fail { background: var(--spot-fill); color: var(--on-spot-fill); }
+    .cs-tests-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); padding-block: var(--space-2); border-top: 1px solid var(--ink-quiet); }
+    .cs-tests-head code { font: 500 0.8125rem / 1.3 var(--cs-mono); color: var(--ink); }
+    .cs-tests ol { list-style: none; border-top: var(--rule-hairline) solid var(--rule); }
+    .cs-t { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.2rem var(--space-4); padding-block: 0.8rem; border-bottom: var(--rule-hairline) solid var(--rule); }
+    .cs-t .cs-badge { grid-row: span 3; align-self: start; margin-top: 0.05rem; }
+    .cs-rid { font: 600 0.8125rem / 1.4 var(--cs-mono); color: var(--ink); overflow-wrap: anywhere; }
+    .cs-res { font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+
+    .cs-counts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) clamp(0.75rem, 3vw, 1.75rem); margin-top: var(--space-7); }
+    .cs-counts > div { display: grid; justify-items: start; }
+    .cs-counts b { font: 320 clamp(4.5rem, 12vw, 8.5rem) / 0.8 var(--font-display); letter-spacing: -0.04em; font-feature-settings: 'lnum' 1; }
+    .cs-counts .t-folio { margin-top: var(--space-2); }
+    .cs-counts .ico { width: 1.75rem; height: 1rem; margin-bottom: 2.25rem; color: var(--ink-quiet); }
+    .cs-counts .is-hot b { color: var(--spot-large); }
+    .cs-counts .is-hot .t-folio { color: var(--ink); }
+    .cs-counts + .t-note { max-width: var(--layout-measure); margin-top: var(--space-4); }
+
+    .cs-verdict { list-style: none; border-top: 1px solid var(--ink-quiet); }
+    .cs-v { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.3rem var(--space-4); padding-block: var(--space-4); border-bottom: var(--rule-hairline) solid var(--rule); }
+    .cs-v .cs-badge { grid-row: span 2; margin-top: 0.15rem; }
+    .cs-v h3 { font: 400 1.5rem / 1.15 var(--font-display); letter-spacing: -0.01em; }
+    .cs-v p { max-width: var(--layout-measure); color: var(--ink); text-wrap: pretty; }
+    .cs-close { margin-top: var(--space-6); padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem); }
+    .cs-close p { font: 340 clamp(1.625rem, 2.6vw, 2.25rem) / 1.14 var(--font-display); letter-spacing: -0.018em; text-wrap: pretty; }
+
+    /* ---------- Figures: one spot colour, a thin frame, a caption ---------- */
+    .cs-fig { margin-top: var(--space-6); }
+    .cs-fig .plate { min-width: 0; }
+    .cs-fig .plate-title { flex-wrap: wrap; }
+    .cs-fig .plate-title span + span { color: var(--ink-quiet); }
+    .cs-fig .legend { margin-top: var(--space-3); }
+    .cs-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5) var(--space-6); margin-top: var(--space-4); }
+    .cs-foot .legend { margin-top: 0; }
+    @media (min-width: 600px) { .cs-foot { flex-wrap: nowrap; } .cs-foot .legend { flex: none; flex-direction: column; align-items: flex-start; gap: var(--space-1); } }
+    .cs-sw { width: 0.75rem; height: 0.75rem; flex: none; box-shadow: inset 0 0 0 1px var(--m-edge); }
+    .cs-sw.ex { background: var(--m-existing); }
+    .cs-sw.cv { background: var(--m-conv); }
+    .cs-sw.nw { background: var(--m-new); }
+    .cs-sw.lot { box-shadow: inset 0 0 0 2px var(--m-line); }
+    .cs-sw.dot-q { border-radius: 50%; background: var(--ink-quiet); box-shadow: none; }
+    .cs-sw.dot-o { border-radius: 50%; background: var(--spot-large); box-shadow: none; }
+    .cs-sw.band { background: var(--cs-band-wash); box-shadow: inset 0 0 0 1px var(--rule); }
+    @media (max-width: 599px) { .cs-fig .plate { padding: var(--space-3) var(--space-3) var(--space-4); } }
+
+    /* The massing model */
+    .cs-stage-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); margin-block: var(--space-4) var(--space-2); }
+    .cs-stage-bar .segmented b { font-weight: 700; font-feature-settings: 'tnum' 1; }
+    .cs-turn { display: flex; align-items: center; gap: var(--space-3); flex: 1 1 11rem; max-width: 17rem; }
+    .cs-turn .slider { flex: 1 1 auto; --slider-height: 2.5rem; --slider-handle-height: 1.75rem; }
+    @media (max-width: 479px) {
+      .cs-stage-bar .segmented { display: flex; width: 100%; }
+      .cs-stage-bar .segmented button { flex: 1 1 0; justify-content: center; padding-inline: 0.4rem; }
+      .cs-stage-bar .segmented .pip { display: none; }
+      .cs-turn { max-width: none; }
+    }
+    .cs-axo { position: relative; aspect-ratio: 1000 / 680; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; background-image: radial-gradient(var(--rule) 1px, transparent 1.2px); background-size: 18px 18px; }
+    .cs-axo.is-drag { cursor: grabbing; }
+    .cs-axo svg { width: 100%; height: 100%; }
+    .cs-pins { position: absolute; inset: 0; pointer-events: none; }
+    .cs-pin { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--ground); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); font: 700 0.75rem / 1 var(--font-label); font-feature-settings: 'tnum' 1; transition: opacity var(--motion-duration-short); }
+    .cs-pin.is-new { background: var(--spot-fill); color: var(--on-spot-fill); box-shadow: none; }
+    .cs-pins [hidden] { display: none; }
+    .cs-lbl { position: absolute; left: 0; top: 0; translate: -50% -50%; padding: 0.15rem 0.3rem; background: color-mix(in srgb, var(--ground) 82%, transparent); color: var(--spot); font: 700 0.75rem / 1 var(--font-label); font-feature-settings: 'tnum' 1; white-space: nowrap; }
+    .cs-lbl.is-street { color: var(--ink); font-size: 0.75rem; font-weight: 500; }
+    @media (min-width: 600px) { .cs-lbl.is-street { background: none; } } /* wide enough to print on the street */
+    .cs-lbl.is-tag { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+    @media (max-width: 479px) { .cs-pin { width: 1.375rem; height: 1.375rem; } }
+
+    /* The site plan */
+    .cs-plan { margin-top: var(--space-3); }
+    /* In a narrow column the plan stands upright; cap it so it never outruns the screen. */
+    .cs-plan svg { width: 100%; height: auto; max-height: min(78vh, 40rem); }
+    .p-street { fill: var(--m-street); } .p-walk { fill: var(--m-walk); } .p-lot { fill: var(--m-lot); } .p-paved { fill: var(--m-paved); }
+    .p-ex { fill: var(--m-existing); } .p-cv { fill: var(--m-conv); } .p-nw { fill: var(--m-new); }
+    .p-bld { stroke: var(--m-edge); stroke-width: 0.45; }
+    .p-lotline { fill: none; stroke: var(--m-line); stroke-width: 0.9; }
+    .p-set { fill: none; stroke: var(--ink-quiet); stroke-width: 0.35; stroke-dasharray: 1.6 1.2; }
+    .p-aduset { fill: none; stroke: var(--m-line); stroke-width: 0.4; stroke-dasharray: 1.6 1.2; }
+    .p-dim { stroke: var(--spot); stroke-width: 0.35; }
+    .p-t { fill: var(--ink); font-family: var(--font-label); font-weight: 500; }
+    .p-t--bld { fill: var(--m-edge); }
+    .p-tf { fill: var(--spot); font-family: var(--font-label); font-weight: 700; }
+    .p-pin { fill: var(--ground); stroke: var(--ink); stroke-width: 0.45; }
+    .p-pin.is-new { fill: var(--spot-fill); stroke: var(--on-spot-fill); stroke-width: 0.45; }
+    .p-pnum { fill: var(--ink); font-family: var(--font-label); font-weight: 700; }
+    .p-pnum.is-new { fill: var(--on-spot-fill); }
+    .p-hatch { stroke: var(--m-edge); stroke-width: 0.45; opacity: 0.55; }
+    .p-upper { fill: url(#cs-hatch); stroke: var(--m-edge); stroke-width: 0.45; stroke-dasharray: 1.4 1; }
+
+    /* Tables: the homes, the ledgers, the prices */
+    .cs-table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+    .cs-table caption { padding-bottom: var(--space-2); text-align: left; }
+    .cs-table th { padding: 0 var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--ink-quiet); text-align: left; vertical-align: bottom; }
+    .cs-table td { padding: 0.55rem var(--space-3) 0.55rem 0; border-bottom: var(--rule-hairline) solid var(--rule); font: var(--text-weight) 1rem / 1.35 var(--font-text); vertical-align: middle; }
+    .cs-table th.n { padding-right: 0; text-align: right; }
+    .cs-table tbody th { padding: 0.55rem var(--space-3) 0.55rem 0; border-bottom: var(--rule-hairline) solid var(--rule); font: var(--text-weight) 1rem / 1.35 var(--font-text); text-align: left; vertical-align: middle; }
+    .cs-table td.n, .cs-prices td:first-child { font: 600 0.9375rem / 1.2 var(--font-label); font-feature-settings: 'tnum' 1; white-space: nowrap; }
+    .cs-table td.n { padding-right: 0; text-align: right; }
+    .cs-table tr.is-off td { color: var(--ink-quiet); }
+    .cs-table tr.is-off .cs-pinnum.is-new { background: none; color: var(--ink-quiet); box-shadow: inset 0 0 0 1.5px var(--outline); }
+    .cs-table tr:not(.is-off) .cs-off { display: none; }
+    .cs-table tr.is-neg td.n { color: var(--ink-quiet); font-weight: 500; }
+    .cs-table tr.is-sum td, .cs-table tr.is-sum th { border-top: var(--rule-heavy) solid var(--ink); border-bottom: 0; font-weight: 600; }
+    .cs-table tr.is-base td { color: var(--spot); font-weight: 600; }
+    .cs-homes { margin-top: var(--space-5); }
+    .cs-pinnum { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); font: 700 0.75rem / 1 var(--font-label); }
+    .cs-pinnum.is-new { background: var(--spot-fill); color: var(--on-spot-fill); box-shadow: none; }
+    .cs-ledgers { display: grid; gap: var(--space-6); align-items: start; }
+    @media (min-width: 720px) { .cs-ledgers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cs-prices { margin-top: var(--space-5); }
+
+    /* Figures: a light numeral, a small red unit, a label */
+    .cs-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin-block: var(--space-6); list-style: none; }
+    #capital .cs-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 599px) { #capital .cs-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cs-figs li { min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--ink-quiet); }
+    .cs-figs b { display: flex; align-items: baseline; font: 320 clamp(2.25rem, 4.2vw, 3rem) / 0.95 var(--font-display); letter-spacing: -0.04em; font-feature-settings: 'lnum' 1; white-space: nowrap; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .cs-figs b small { margin-left: 0.06em; color: var(--spot); font: 600 0.9375rem / 1 var(--font-label); }
+    .cs-figs b small.is-gone { display: none; }
+    .cs-figs .t-folio { display: block; margin-top: var(--space-2); }
+    .cs-figs .is-hot b { color: var(--spot-large); }
+    @media (max-width: 379px) { .cs-figs { column-gap: var(--space-3); } .cs-figs b { font-size: 2rem; } }
+    /* The underwriting strip sizes to its figures, so wider letter and word spacing wraps a tile instead of overprinting the next. */
+    #underwriting .cs-figs { display: flex; flex-wrap: wrap; }
+    #underwriting .cs-figs li { flex: 1 1 0; min-width: min-content; }
+
+    /* Dot charts: the rent ladder and the yield spread */
+    .cs-dots { display: grid; margin-top: var(--space-4); }
+    .cs-drow, .cs-daxis { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.5rem; gap: var(--space-3); align-items: center; }
+    .cs-dl { color: var(--ink-quiet); font: var(--text-weight) 0.9375rem / 1.25 var(--font-text); }
+    .cs-dt { position: relative; height: 2rem; background: linear-gradient(to right, transparent var(--a), var(--cs-band-wash) var(--a), var(--cs-band-wash) var(--b), transparent var(--b)), linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
+    .cs-dt i { position: absolute; top: 50%; width: 0.75rem; height: 0.75rem; border-radius: 50%; translate: -50% -50%; background: var(--ink-quiet); }
+    .cs-dt b { position: absolute; top: 0.6rem; bottom: 0.6rem; border-radius: 2px; background: var(--ink-quiet); }
+    .cs-drow.is-ours i { width: 0.875rem; height: 0.875rem; background: var(--spot-large); }
+    .cs-drow.is-soft i { background: var(--ground); box-shadow: inset 0 0 0 2px var(--spot-large); }
+    .cs-drow.is-warn i { box-shadow: 0 0 0 0.3rem var(--spot-wash); }
+    .cs-drow.is-ours .cs-dl, .cs-drow.is-ours .cs-dv { color: var(--ink); font-weight: 600; }
+    .cs-dv { text-align: right; font: 600 0.875rem / 1 var(--font-label); font-feature-settings: 'tnum' 1; }
+    .cs-daxis .cs-dt { height: 1.25rem; background: none; }
+    .cs-daxis .cs-dt span { position: absolute; top: 0.2rem; translate: -50% 0; color: var(--ink-quiet); font: 500 0.75rem / 1 var(--font-label); font-feature-settings: 'tnum' 1; white-space: nowrap; }
+    .cs-dgap { height: 0.75rem; }
+    @media (max-width: 559px) {
+      .cs-drow, .cs-daxis { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3.75rem; gap: var(--space-2); }
+      .cs-dl { font-size: 0.8125rem; }
+      .cs-dt { height: 2.625rem; }
+      .cs-dt b { top: 0.9rem; bottom: 0.9rem; }
+      .cs-dv { font-size: 0.8125rem; }
+    }
+    @media (max-width: 379px) {
+      .cs-drow, .cs-daxis { grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr) 3.5rem; }
+      .cs-dl { font-size: 0.75rem; }
+    }
+
+    /* The capital stack */
+    .cs-stack { display: flex; height: 2.75rem; margin-top: var(--space-4); }
+    .cs-stack > div { display: flex; align-items: center; overflow: hidden; padding-inline: 0.625rem; font: 700 0.75rem / 1 var(--font-label); font-feature-settings: 'tnum' 1; white-space: nowrap; }
+    .cs-stack .is-debt { background: var(--ink); color: var(--ground); }
+    .cs-stack .is-lp { background: var(--spot-wash); color: var(--ink); box-shadow: inset 0 0 0 1px var(--spot-large); }
+    .cs-stack .is-gp { padding: 0; background: var(--spot-fill); }
+    .cs-stack-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-3) var(--space-5); margin-top: var(--space-4); font: var(--text-weight) 0.9375rem / 1.4 var(--font-text); color: var(--ink-quiet); }
+    .cs-stack-key b { display: block; margin-bottom: 0.15rem; color: var(--ink); font: 340 1.75rem / 1 var(--font-display); letter-spacing: -0.03em; font-feature-settings: 'lnum' 1; }
+
+    /* LP return by purchase price */
+    .cs-prow, .cs-paxis { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4rem; gap: var(--space-3); align-items: center; }
+    .cs-price-chart { display: grid; gap: 2px; margin-top: var(--space-4); }
+    .cs-pl, .cs-pv { font: 600 0.875rem / 1 var(--font-label); font-feature-settings: 'tnum' 1; white-space: nowrap; }
+    .cs-pv { text-align: right; }
+    .cs-pt { position: relative; height: 1.625rem; }
+    .cs-pt .zero, .cs-pt .hurdle { position: absolute; top: -2px; bottom: -2px; width: 0; }
+    .cs-pt .zero { border-left: 1px solid var(--ink-quiet); }
+    .cs-pt .hurdle { border-left: 2px dashed var(--ink); }
+    .cs-pt i { position: absolute; top: 0.375rem; bottom: 0.375rem; border-radius: 2px; background: var(--ink-quiet); }
+    .cs-pt i.is-clear { background: var(--spot-large); }
+    .cs-pt i.is-neg { background: repeating-linear-gradient(135deg, var(--ink-quiet) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px var(--ink-quiet); }
+    .cs-prow.is-base .cs-pl { text-decoration-line: underline; text-decoration-color: var(--spot-large); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+    .cs-paxis .cs-pt { height: 1.25rem; }
+    .cs-paxis .cs-pt span { position: absolute; top: 0.2rem; translate: -50% 0; color: var(--ink-quiet); font: 500 0.75rem / 1 var(--font-label); white-space: nowrap; }
+    .cs-sw.bar-q { background: var(--ink-quiet); box-shadow: none; }
+    .cs-sw.bar-g { background: var(--spot-large); box-shadow: none; }
+    .cs-sw.bar-h { background: repeating-linear-gradient(135deg, var(--ink-quiet) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px var(--ink-quiet); }
+    .cs-sw.line-h { width: 0; height: 0.875rem; box-shadow: none; border-left: 2px dashed var(--ink); }
+    @media (max-width: 559px) { .cs-prow, .cs-paxis { grid-template-columns: 4rem minmax(0, 1fr) 3.5rem; gap: var(--space-2); } }
+
+    /* ---------- Where it breaks: a row of beads a case ----------
+       Full width and always dark. From 1024px each row is named at its left
+       end, on the row (the places come from the render, art/winter-2026).
+       Narrower screens list the rows under the picture, front row first. */
+    .cs-breaks { margin-top: var(--space-7); padding-block: var(--space-7); background: var(--ground); color: var(--ink); }
+    .cs-breaks-words { display: grid; gap: var(--space-3); max-width: 34rem; }
+    .beads { margin-top: var(--space-5); }
+    .beads-stage { position: relative; }
+    .beads .pic { aspect-ratio: 8 / 3; margin-inline: calc(-1 * var(--layout-gutter)); background: none; }
+    .beads .pic img { object-position: 50% 55%; }
+    .bead-key { list-style: none; display: flex; flex-direction: column; margin-top: var(--space-4); border-top: var(--rule-hairline) solid var(--rule); }
+    .bead-key li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-block: 0.55rem; border-bottom: var(--rule-hairline) solid var(--rule); font: 400 0.9375rem / 1.3 var(--font-label); color: var(--ink-quiet); }
+    .bead-key b { font-weight: 600; font-feature-settings: 'tnum' 1; color: var(--ink); white-space: nowrap; }
+    .bead-key .is-plan { color: var(--ink); }
+    .bead-key .is-plan b { color: var(--leaf); }
+    .beads figcaption { margin-top: var(--space-4); max-width: 44em; }
+    .cs-breaks .cs-list { max-width: none; margin-top: var(--space-6); }
+    @media (min-width: 900px) { .cs-breaks .cs-list { columns: 2; column-gap: var(--space-7); display: block; } .cs-breaks .cs-list li { break-inside: avoid; margin-bottom: var(--space-3); } }
+    @media (min-width: 1024px) {
+      .beads-stage { padding-left: 17.5rem; }
+      .beads .pic { margin-inline: 0 calc(-1 * var(--layout-gutter)); }
+      .bead-key { position: absolute; inset: 0 auto 0 0; width: 18rem; margin: 0; border: 0; }
+      .bead-key li { position: absolute; left: 0; width: calc(100% + var(--in, 0px)); top: var(--y); translate: 0 -50%; padding: 0; border: 0; gap: var(--space-3); font-size: clamp(0.75rem, 1.05vw, 0.9375rem); line-height: 1.1; white-space: nowrap; }
+    }
+
+    .cs-list { display: grid; gap: var(--space-2); max-width: var(--layout-measure); padding-left: 1.1rem; }
+    .cs-list li::marker { color: var(--spot); }
+
+    /* ---------- The playground ---------- */
+    .cs-pg { display: grid; gap: var(--space-6); margin-top: var(--space-5); }
+    .cs-pg-in, .cs-pg-out { min-width: 0; }
+    @media (min-width: 1024px) {
+      .cs-pg { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--layout-column-gap); align-items: start; }
+      .cs-pg-in { grid-column: 1 / span 6; }
+      .cs-pg-out { grid-column: 7 / span 6; align-self: stretch; padding-left: var(--layout-column-gap); border-left: var(--rule-hairline) solid var(--rule); }
+      .cs-pg-out > .cs-code { position: sticky; top: 5rem; }
+    }
+    @media (min-width: 1280px) {
+      .cs-pg-in { grid-column: 1 / span 7; }
+      .cs-pg-out { grid-column: 8 / span 5; }
+    }
+    .cs-ctl { padding-block: var(--space-3) var(--space-2); border-bottom: var(--rule-hairline) solid var(--rule); }
+    .cs-ctl:first-child { border-top: 1px solid var(--ink-quiet); }
+    .cs-ctl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+    .cs-ctl output { font: 340 1.75rem / 1 var(--font-display); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+    .cs-ctl .slider { margin-top: var(--space-1); }
+    .cs-reset { margin-top: var(--space-4); }
+    .cs-pg .cs-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: var(--space-5) 0; }
+    /* On a phone the answers sit above the sliders and stay in sight. */
+    @media (max-width: 599px) and (min-height: 500px) {
+      .cs-pg-in { display: flex; flex-direction: column; }
+      .cs-pg .cs-figs { order: -1; position: sticky; top: 3.5rem; z-index: 1; margin-top: 0; padding-bottom: var(--space-3); background: var(--ground); }
+      .cs-ctl input { scroll-margin-top: 18rem; }
+      .cs-reset { align-self: flex-start; }
+    }
+
+    /* ---------- The trace ---------- */
+    .cs-trace { list-style: none; counter-reset: step; border-top: 1px solid var(--ink-quiet); }
+    .cs-trace li { counter-increment: step; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.15rem var(--space-3); padding-block: var(--space-3); border-bottom: var(--rule-hairline) solid var(--rule); break-inside: avoid; }
+    .cs-trace li::before { content: counter(step, decimal-leading-zero); grid-row: span 3; color: var(--spot-large); font: 340 1.75rem / 1 var(--font-display); letter-spacing: -0.03em; }
+    .cs-trace code { color: var(--leaf); font: 600 0.8125rem / 1.4 var(--cs-mono); }
+    .cs-trace .r { font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+    @media (min-width: 840px) { .cs-trace { columns: 2; column-gap: var(--layout-text-columns-gap); } }
+
+    /* ---------- The close ---------- */
+    .cs-end { display: grid; gap: var(--space-6); padding-block: var(--space-7) var(--space-5); border-top: var(--rule-hairline) solid var(--rule); }
+    @media (min-width: 840px) { .cs-end { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); } }
+    .cs-end h2 { margin-bottom: var(--space-3); }
+    .cs-end ul { display: grid; gap: var(--space-2); padding-left: 1.1rem; font-size: 0.9375rem; line-height: 1.45; }
+    .cs-end li::marker { color: var(--spot); }
+    .cs-fine { grid-column: 1 / -1; max-width: 46em; }
+    .cs-way { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); padding-block: var(--space-2) var(--space-5); }
+    .cs-way .btn--text { margin-left: -0.25rem; }
+    /* Once the contents have scrolled away, a Contents link waits at the foot of
+       the screen, as Serotiny's Chapters link does. Without script it is always there. */
+    .cs-to-toc { position: sticky; bottom: var(--space-4); z-index: 2; display: flex; justify-content: flex-end; margin-block: calc(var(--space-3) - var(--space-7)) var(--space-3); pointer-events: none; transition: opacity var(--motion-duration-short), visibility var(--motion-duration-short); }
+    .cs-to-toc .btn { gap: 0.5em; background: var(--ground); pointer-events: auto; }
+    .cs-to-toc .ico { rotate: -90deg; }
+    .js .cs-to-toc:not(.is-shown) { opacity: 0; visibility: hidden; }
+    html { scroll-padding-bottom: 5rem; }   /* Tab scrolls a focused control clear of the pill */
+    .cs-to-toc .btn { scroll-margin-top: 5rem; scroll-margin-bottom: -5rem; }   /* but not the pill itself, which sits inside that margin: its scroll box sits 5rem higher */
+    .cs-nw { white-space: nowrap; }
+    /* One column from 1024 to 1279: the two drawings and the homes table, their key, keep about their two-column size, so each drawing fits a screen with its controls. */
+    @media (min-width: 1024px) and (max-width: 1279px) { #renders .cs-main { max-width: 46rem; } }
+
+    /* ---------- Edges ---------- */
+    @media (prefers-reduced-motion: reduce) { .cs-pin { transition: none; } }
+    @media (forced-colors: active) {
+      .cs-badge, .cs-pill, .cs-pin, .cs-pinnum, .cs-stack > div { border: 1px solid CanvasText; }
+      .cs-dt i, .cs-dt b, .cs-pt i, .cs-sw { forced-color-adjust: none; }
+      .cs-drow .cs-dt { forced-color-adjust: none; background: linear-gradient(CanvasText, CanvasText) center / 100% 1px no-repeat; }
+      .cs-dt i, .cs-dt b, .cs-pt i, .cs-sw.dot-q, .cs-sw.bar-q { background: CanvasText; }
+      .cs-drow.is-ours i, .cs-pt i.is-clear, .cs-sw.dot-o, .cs-sw.bar-g { background: Highlight; }
+      .cs-drow.is-soft i { background: Canvas; box-shadow: inset 0 0 0 2px Highlight; }
+      .cs-drow.is-warn i { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight; }
+      .cs-pt i.is-neg, .cs-sw.bar-h { background: repeating-linear-gradient(135deg, CanvasText 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px CanvasText; }
+      .cs-sw.line-h { border-left-color: CanvasText; }
+      .legend li:has(> .cs-sw.band) { display: none; }
+      .cs-counts .ico { color: CanvasText; }
+    }
+    /* Without JavaScript (the head script sets .js): no dead controls, no empty frames. */
+    :root:not(.js) :is(#send, .cs-stage-bar, .cs-axo, .cs-axo ~ .legend, #planFig, #priceFig, #playground, .cs-toc li:has(> a[href="#playground"])) { display: none; }
+    @media print {
+      .cs-open { min-height: 0; }
+      .cs-open-pic, .beads .pic { display: none; }
+      .cs-open .wrap { margin-top: 0; }
+      .cs-open-words { padding-block: 0 var(--space-5); }
+      .cs-breaks { margin-top: 0; padding-block: var(--space-5); }
+      #send, .cs-turn, #playground, .cs-way, .cs-toc, .cs-to-toc { display: none !important; }
+      .cs-side > .cs-code, .cs-pg-out > .cs-code { position: static; }
+      .cs-fig, .cs-code, .cs-t, .cs-v, .cs-trace li, .cs-table tr, .cs-close { break-inside: avoid; }
+      .cs-head, .cs-lead { break-inside: avoid; break-after: avoid; }
+      /* Every mark here is a background; print it with background graphics off. */
+      .cs-dt, .cs-dt i, .cs-dt b, .cs-pt i, .cs-stack > div, .cs-sw, .cs-badge, .cs-pill, .cs-pin, .cs-pinnum, .segmented button[aria-pressed="true"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cs-sec { padding-block: var(--space-5); }
+      /* Fig. 6's rows a little tighter, so on a Letter page the chart fits under the capital lists. */
+      #priceFig .cs-prow .cs-pt { height: 1.375rem; }
+      /* Limits and Sources each print whole, so no sheet ends on a lone source or a stranded heading. */
+      .cs-end > div { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- chrome:top -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="art-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 10"><path d="M0 5h16.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 22 22"><path d="M3 7h16M3 11h16M3 15h10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 22 22"><path d="M6 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="index.html"><span class="visually-hidden">Ben Siverly</span><b aria-hidden="true">Ben Siverly</b><span class="t-folio">Winter 2026<span class="folio-issue">, issue 02</span></span></a>
+      <nav class="masthead-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#tools">Tools</a></li>
+          <li><a href="writings.html">Writing</a></li>
+          <li><a href="index.html#back-issues">Back issues</a></li>
+          <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li>
+          <li><a href="#email">Email</a></li>
+        </ul>
+      </nav>
+      <div class="masthead-actions">
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+        <button class="btn menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+      </div>
+    </div>
+  </header>
+  <dialog class="menu-sheet" id="menu" aria-label="Menu">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="t-folio">Winter 2026, issue 02</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="sheet-list">
+        <li><a href="housing-as-an-api-call.html" aria-current="page"><span class="name">Cover story</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#tools"><span class="name">Tools</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="writings.html"><span class="name">Writing</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="index.html#back-issues"><span class="name">Back issues</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener"><span class="name">LinkedIn</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#email"><span class="name">Email</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="sheet-foot">
+      <div class="sheet-edition">
+        <span class="t-folio" aria-hidden="true">Edition</span>
+        <div class="edition-words" role="group" aria-label="Edition">
+          <button type="button" data-edition-choice="night" aria-pressed="true">Night</button><span aria-hidden="true">/</span><button type="button" data-edition-choice="day" aria-pressed="false">Day</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <!-- /chrome:top -->
+
+  <main id="main" class="case">
+    <header class="cs-open" data-edition="night">
+      <div class="cs-open-pic"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/lot-lit-1000.avif 1000w, images/winter-2026/lot-lit-2000.avif 2000w" sizes="(min-width: 720px) 78vw, 100vw"><img src="images/winter-2026/lot-lit.jpg" width="1000" height="625" alt="A model neighborhood from above, glowing red. One long, narrow lot is lit white-gold, with five homes on it."></picture></div>
+      <div class="wrap">
+        <div class="cs-open-words">
+          <p class="t-kicker">Cover story, Winter 2026</p>
+          <h1><span>Housing </span><span>as an </span><span>API call</span></h1>
+          <p class="t-deck">One address in. Out: five homes allowed where two stand today, and whether the money works. I ran the call with an AI research agent, from the zoning code to the investor returns.</p>
+          <p class="t-byline">By Ben Siverly, December 2026, <span data-read="cs-body">12</span> min read</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="cs-body">
+      <div class="cs-intro wrap">
+        <div class="cs-intro-grid">
+          <div class="cs-intro-text">
+            <p class="dropcap">The house at 1xx Hobart Ave is a 1953 duplex in San Mateo. Two <span class="cs-nw">2-bed</span> units sit at the ends of one long roof, with two <span class="cs-nw">2-car</span> garages between them. The lot is 8,750 sq ft and zoned for apartments.</p>
+            <p>California now lets an owner add homes to a lot like this without a public hearing. Most owners never learn how many, because the answer takes a zoning read, a site plan, rent comps, a cost estimate, and a pro forma. On a project that adds three homes, nobody pays for that work.</p>
+            <p>So I treated it as an API call. I gave an AI research agent the address and worked the problem with it in one long conversation. Here is the request. The response follows, one field at a time.</p>
+          </div>
+          <div class="cs-calls">
+            <div class="cs-code">
+              <div class="cs-code-bar"><span class="cs-code-path"><b class="cs-pill cs-pill--post">POST</b>/v1/sites</span><button class="btn btn--spot btn--sm" type="button" id="send">Send request</button></div>
+<pre tabindex="0" role="group" aria-label="The request, as JSON"><code class="json">{
+  "address": "1xx Hobart Ave",
+  "city": "San Mateo, CA 94402",
+  "goal": "max_homes",
+  "prefer": "by_right",
+  "rents": "upper_third",
+  "exit": "sell_month_24"
+}</code></pre>
+            </div>
+            <div class="cs-code">
+              <div class="cs-code-bar"><span class="cs-code-path"><b class="cs-pill cs-pill--ok" id="status">200 OK</b><span id="statusText">application/json</span></span></div>
+<pre tabindex="0" role="group" aria-label="The response, as JSON"><code class="json" id="heroRes">{
+  "apn": "034-382-xxx",
+  "zoning": "R3",
+  "homes": {
+    "today": 2,
+    "by_right": 5,
+    "max": 6
+  },
+  "assumed_price": 1580000,
+  "yield_on_cost": 0.064,
+  "value_created": 865686,
+  "lp_irr": 0.146,
+  "verdict": "works_as_home"
+}</code></pre>
+            </div>
+            <p class="visually-hidden" id="sendSay" role="status"></p>
+          </div>
+          <nav class="cs-toc" aria-labelledby="cs-toc-h">
+            <p class="t-folio" id="cs-toc-h">In this response</p>
+            <ol>
+              <li><a href="#parcel"><code>parcel</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">The parcel</span></a></li>
+              <li><a href="#entitlements"><code>entitlements</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">What the law allows</span></a></li>
+              <li><a href="#renders"><code>renders</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">What it looks like</span></a></li>
+              <li><a href="#market"><code>market</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">What it rents for</span></a></li>
+              <li><a href="#underwriting"><code>underwriting</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">The math for five homes</span></a></li>
+              <li><a href="#capital"><code>capital</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">If I raised it</span></a></li>
+              <li><a href="#verdict"><code>verdict</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">The answer</span></a></li>
+              <li><a href="#playground"><code>underwrite</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">Run your own numbers</span></a></li>
+              <li><a href="#trace"><code>trace</code><span class="cs-leader" aria-hidden="true"></span><span class="cs-toc-name">How the call ran</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <!-- response.parcel -->
+      <section class="cs-sec" id="parcel" aria-labelledby="parcel-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.parcel</p><h2 class="cs-h2" id="parcel-h">The parcel</h2></header>
+            <p class="t-deck cs-lead">One story, stucco, built in 1953, on a deep lot zoned for apartments. Each unit has its own meters.</p>
+            <dl class="cs-spec">
+              <div><dt class="t-folio">Parcel number</dt><dd>034-382-xxx</dd></div>
+              <div><dt class="t-folio">Lot</dt><dd>8,750 sq ft, level</dd></div>
+              <div><dt class="t-folio">Lot shape</dt><dd>About 50 × 175 ft</dd></div>
+              <div><dt class="t-folio">Zoning</dt><dd>R3, multifamily</dd></div>
+              <div><dt class="t-folio">Built</dt><dd>1953</dd></div>
+              <div><dt class="t-folio">Homes</dt><dd>2 units, 2 bd / 1.5 ba each</dd></div>
+              <div><dt class="t-folio">Living area</dt><dd>About 2,400 sq ft</dd></div>
+              <div><dt class="t-folio">Garages</dt><dd>Two 2-car, attached</dd></div>
+              <div><dt class="t-folio">Last sale</dt><dd>2009</dd></div>
+              <div><dt class="t-folio">Property tax, 2025</dt><dd>About 1.27% of assessed value</dd></div>
+              <div><dt class="t-folio">Market value, est.</dt><dd>$1.98M ($1.88M to $2.28M)</dd></div>
+            </dl>
+            <p class="t-note cs-after">The county records 3,370 sq ft. A real estate site gives 2,400 living. The difference is about the size of two 2-car garages. The lot shape comes from an aerial photo, so it is an estimate. Flood and fire risk are minimal.</p>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.parcel</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="The parcel, as JSON" data-fold-body><code class="json">"parcel": {
+  "apn": "034-382-xxx",
+  "lot_sq_ft": 8750,
+  "lot_dims_ft": [50, 175],
+  "lot_dims_source": "aerial_trace",
+  "zoning": "R3",
+  "year_built": 1953,
+  "units": 2,
+  "garages": 2,
+  "living_sq_ft": 2400,
+  "tax_rate_2025": 0.0127,
+  "last_sale_year": 2009,
+  "estimate": {
+    "low": 1880000, "value": 1980000, "high": 2280000
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- response.entitlements -->
+      <section class="cs-sec" id="entitlements" aria-labelledby="entitlements-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.entitlements</p><h2 class="cs-h2" id="entitlements-h">What the law allows</h2></header>
+            <p class="t-deck cs-lead">Each rule runs like a test. Five pass, one needs review, and two fail. The failures shape the answer as much as the passes.</p>
+            <div class="cs-tests">
+              <p class="cs-tests-head t-folio"><code>rules.run(parcel)</code><span>8 rules</span></p>
+              <ol>
+                <li class="cs-t"><span class="cs-badge is-pass">Pass</span><code class="cs-rid">density.r3</code><span class="cs-res">1 home per 2,500 sq ft on a <span class="cs-nw">50-ft</span> lot. 8,750 ÷ 2,500 = 3.5, so 3 primary homes.</span><span class="cs-src t-note">San Mateo Code 27.22.040</span></li>
+                <li class="cs-t"><span class="cs-badge is-pass">Pass</span><code class="cs-rid">adu.conversion</code><span class="cs-res">At least 1 ADU (accessory dwelling unit, an extra home on a lot that already has one) inside non-living space, or a quarter of the existing units if that is more. Here that is 1, so both garages become one home.</span><span class="cs-src t-note">Gov. Code 66323</span></li>
+                <li class="cs-t"><span class="cs-badge is-pass">Pass</span><code class="cs-rid">adu.detached</code><span class="cs-res">1 detached ADU per existing unit, so 2.</span><span class="cs-src t-note">SB 1211</span></li>
+                <li class="cs-t"><span class="cs-badge is-pass">Pass</span><code class="cs-rid">adu.height</code><span class="cs-res">18 ft to the top of the walls, 24 ft to the peak. Each detached ADU gets 2 stories.</span><span class="cs-src t-note">San Mateo Code 27.19, 2026 update</span></li>
+                <li class="cs-t"><span class="cs-badge is-pass">Pass</span><code class="cs-rid">adu.parking</code><span class="cs-res">No replacement parking for a converted garage.</span><span class="cs-src t-note">Gov. Code 66314</span></li>
+                <li class="cs-t"><span class="cs-badge is-review">Review</span><code class="cs-rid">primary.third</code><span class="cs-res">A third primary home fits under the density cap. It needs normal zoning review, including parking.</span><span class="cs-src t-note">San Mateo Code 27.22</span></li>
+                <li class="cs-t"><span class="cs-badge is-fail">Fail</span><code class="cs-rid">sb684.small_lot</code><span class="cs-res">Up to 10 homes on a small multifamily lot, but not if the project tears down or alters housing that tenants lived in during the last 5 years.</span><span class="cs-src t-note">SB 684</span></li>
+                <li class="cs-t"><span class="cs-badge is-fail">Fail</span><code class="cs-rid">adu.detached.third</code><span class="cs-res">Legal once there are 3 primary homes, but there is no room for it outside the <span class="cs-nw">4-ft</span> setbacks, the strip an ADU must leave clear along the side and rear lot lines.</span><span class="cs-src t-note">Site fit</span></li>
+              </ol>
+            </div>
+            <div class="cs-counts" role="img" aria-label="Homes on the lot: 2 today, 5 by right, 6 at most">
+              <div><b>2</b><span class="t-folio">Today</span></div>
+              <svg class="ico" viewBox="0 0 18 10" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <div class="is-hot"><b>5</b><span class="t-folio">By right</span></div>
+              <svg class="ico" viewBox="0 0 18 10" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <div><b>6</b><span class="t-folio">At most</span></div>
+            </div>
+            <p class="t-note">By right means city staff approve it with no hearing. The sixth home is the only one that goes through normal review.</p>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.entitlements</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="What the law allows, as JSON" data-fold-body><code class="json">"entitlements": {
+  "primary_units_allowed": 3,
+  "conversion_adus": 1,
+  "detached_adus": 2,
+  "adu_height_ft": { "plate": 18, "peak": 24 },
+  "replacement_parking": false,
+  "needs_review": ["third_primary_unit"],
+  "blocked": ["sb684_small_lot", "third_detached_adu"],
+  "homes": { "today": 2, "by_right": 5, "max": 6 }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- response.renders -->
+      <section class="cs-sec" id="renders" aria-labelledby="renders-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.renders</p><h2 class="cs-h2" id="renders-h">What it looks like</h2></header>
+            <p class="t-deck cs-lead">Rough massing, traced from an aerial photo and the county&rsquo;s square footage. Drag the model to turn it.</p>
+            <figure class="cs-fig">
+              <div class="plate">
+                <p class="plate-title"><span>Massing by scenario</span><span>Lot 50 &times; 175 ft</span></p>
+                <div class="cs-stage-bar">
+                  <div class="segmented" role="group" aria-label="Scenario">
+                    <button type="button" data-scen="today" aria-pressed="false"><span class="pip" aria-hidden="true"></span>Today <b>2</b></button>
+                    <button type="button" data-scen="by_right" aria-pressed="false"><span class="pip" aria-hidden="true"></span>By right <b>5</b></button>
+                    <button type="button" data-scen="max" aria-pressed="true"><span class="pip" aria-hidden="true"></span>Max <b>6</b></button>
+                  </div>
+                  <label class="cs-turn" for="turn"><span class="t-folio">Turn</span><span class="slider" id="turnSlider" style="--p: 0.233"><input type="range" id="turn" min="-60" max="60" step="1" value="-32"></span></label>
+                </div>
+                <div class="cs-axo" id="axoWrap">
+                  <svg id="axo" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Massing model of the lot at its most: 6 homes"></svg>
+                  <div class="cs-pins" id="axoPins" aria-hidden="true"></div>
+                </div>
+                <noscript><p class="t-note">The model, the site plan, the LP return chart and the playground need JavaScript, so they are left out. Everything else on this page reads without it.</p></noscript>
+                <ul class="legend">
+                  <li><span class="cs-sw ex"></span>Existing</li>
+                  <li><span class="cs-sw cv"></span>Converted</li>
+                  <li><span class="cs-sw nw"></span>New</li>
+                  <li><span class="cs-sw lot"></span>Lot line</li>
+                </ul>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 1</b> Heights: the existing homes 16 ft, the upper unit 23 ft, the rear ADUs 24 ft to the peak.</figcaption>
+            </figure>
+            <figure class="cs-fig" id="planFig">
+              <div class="plate">
+                <p class="plate-title"><span>Site plan</span><span id="planScen">Max, 6 homes</span></p>
+                <div class="cs-plan" id="planWrap"><svg id="plan" role="img" aria-label="Site plan of the lot"></svg></div>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 2</b> <span id="planCap">Gray dashes: 15-ft front setback. Red dashes: 4-ft ADU setback.</span></figcaption>
+            </figure>
+            <table class="cs-table cs-homes" id="homes">
+              <caption class="t-kicker">The homes</caption>
+              <thead><tr><th scope="col" class="t-folio">#</th><th scope="col" class="t-folio">Home</th><th scope="col" class="t-folio">Type</th><th scope="col" class="t-folio n">Sq ft</th></tr></thead>
+              <tbody>
+                <tr data-in="today by_right max"><td><span class="cs-pinnum">1</span></td><td>Front unit</td><td>Existing</td><td class="n">1,088</td></tr>
+                <tr data-in="today by_right max"><td><span class="cs-pinnum">2</span></td><td>Back unit</td><td>Existing</td><td class="n">1,280</td></tr>
+                <tr data-in="by_right max"><td><span class="cs-pinnum is-new">3</span></td><td>Garage ADU<span class="cs-off visually-hidden">, not in this scenario</span></td><td>Conversion</td><td class="n">1,008</td></tr>
+                <tr data-in="by_right max"><td><span class="cs-pinnum is-new">4</span></td><td>Rear ADU, left<span class="cs-off visually-hidden">, not in this scenario</span></td><td>New, 2 stories</td><td class="n">1,008</td></tr>
+                <tr data-in="by_right max"><td><span class="cs-pinnum is-new">5</span></td><td>Rear ADU, right<span class="cs-off visually-hidden">, not in this scenario</span></td><td>New, 2 stories</td><td class="n">1,008</td></tr>
+                <tr data-in="max"><td><span class="cs-pinnum is-new">6</span></td><td>Upper unit<span class="cs-off visually-hidden">, not in this scenario</span></td><td>New primary home</td><td class="n">1,008</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.renders</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="What it looks like, as JSON" data-fold-body><code class="json">"renders": {
+  "style": "axonometric_massing",
+  "scenarios": ["today", "by_right", "max"],
+  "homes": [
+    { "id": 1, "type": "existing", "sq_ft": 1088 },
+    { "id": 2, "type": "existing", "sq_ft": 1280 },
+    { "id": 3, "type": "conversion", "sq_ft": 1008 },
+    { "id": 4, "type": "detached", "stories": 2,
+      "sq_ft": 1008 },
+    { "id": 5, "type": "detached", "stories": 2,
+      "sq_ft": 1008 },
+    { "id": 6, "type": "primary", "only_in": "max",
+      "sq_ft": 1008 }
+  ],
+  "heights_ft": {
+    "existing": 16, "upper_unit": 23, "rear_adus": 24
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- response.market -->
+      <section class="cs-sec" id="market" aria-labelledby="market-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.market</p><h2 class="cs-h2" id="market-h">What it rents for</h2></header>
+            <p class="t-deck cs-lead">Every home is priced at $4.50 per sq ft a month, which puts all five in the upper third of San Mateo 2-bed rents. Zumper&rsquo;s average near the College of San Mateo was $4.26 in July 2026.</p>
+            <figure class="cs-fig">
+              <div class="plate">
+                <p class="plate-title"><span>Monthly rent</span><span>Against San Mateo 2-bed rents</span></p>
+                <div class="cs-dots" style="--a: 7.5%; --b: 60.1%" role="img" aria-label="Monthly rents. San Mateo 2-bed rents: $3,225 at the 25th percentile, $3,732 median, $4,430 for the upper third (estimated), $4,802 at the 75th percentile, and $5,000 at the 75th percentile for a 2-bed house. These homes: ADUs 3, 4 and 5 at $4,536 each, unit 1 at $4,896, and unit 2 at $5,760.">
+                  <div class="cs-daxis"><span></span><span class="cs-dt"><span style="left: 0%">$3k</span><span style="left: 33.3%">$4k</span><span style="left: 66.7%">$5k</span><span style="left: 100%">$6k</span></span><span></span></div>
+                  <div class="cs-drow"><span class="cs-dl">2-bed, 25th percentile</span><span class="cs-dt"><i style="left: 7.5%"></i></span><span class="cs-dv">$3,225</span></div>
+                  <div class="cs-drow"><span class="cs-dl">2-bed, median</span><span class="cs-dt"><i style="left: 24.4%"></i></span><span class="cs-dv">$3,732</span></div>
+                  <div class="cs-drow"><span class="cs-dl">2-bed, upper third (est.)</span><span class="cs-dt"><i style="left: 47.7%"></i></span><span class="cs-dv">$4,430</span></div>
+                  <div class="cs-drow"><span class="cs-dl">2-bed, 75th percentile</span><span class="cs-dt"><i style="left: 60.1%"></i></span><span class="cs-dv">$4,802</span></div>
+                  <div class="cs-drow"><span class="cs-dl">2-bed house, 75th</span><span class="cs-dt"><i style="left: 66.7%"></i></span><span class="cs-dv">$5,000</span></div>
+                  <div class="cs-dgap"></div>
+                  <div class="cs-drow is-ours"><span class="cs-dl">ADUs 3, 4, 5</span><span class="cs-dt"><i style="left: 51.2%"></i></span><span class="cs-dv">$4,536</span></div>
+                  <div class="cs-drow is-ours"><span class="cs-dl">Unit 1</span><span class="cs-dt"><i style="left: 63.2%"></i></span><span class="cs-dv">$4,896</span></div>
+                  <div class="cs-drow is-ours is-warn"><span class="cs-dl">Unit 2</span><span class="cs-dt"><i style="left: 92%"></i></span><span class="cs-dv">$5,760</span></div>
+                </div>
+                <div class="cs-foot">
+                  <ul class="legend">
+                    <li><span class="cs-sw dot-q"></span>The market</li>
+                    <li><span class="cs-sw dot-o"></span>These homes</li>
+                    <li><span class="cs-sw band"></span>Middle half of 2-bed rents</li>
+                  </ul>
+                  <p class="takeaway"><b>$5,760</b> for unit 2, above the 75th percentile for any 2-bed in the city.</p>
+                </div>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 3</b> San Mateo 2-bed rents, January 2026. The upper-third figure is interpolated.</figcaption>
+            </figure>
+            <p class="cs-after-fig">Unit 2 is the weak point. Hold it to $5,000 a month and the project earns 6.1% a year on its cost instead of 6.4%.</p>
+            <p>Small apartment buildings in San Mateo trade at roughly 4% to 5.5% cap rates. A cap rate is a year of a building&rsquo;s rent, after expenses, over its price, so at 5% a buyer pays 20 times what the building nets in a year. A similar duplex on the same block listed at $2.6M in June 2026. At that price, these five homes would be worth less than they cost.</p>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.market</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="What it rents for, as JSON" data-fold-body><code class="json">"market": {
+  "rent_basis": "upper_third",
+  "rent_psf_month": 4.50,
+  "area_avg_psf": 4.26,
+  "two_bed": { "p25": 3225, "median": 3732, "p75": 4802 },
+  "unit_rents": [4896, 5760, 4536, 4536, 4536],
+  "cap_rate_range": [0.04, 0.055],
+  "block_comp_ask": 2600000
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- response.underwriting -->
+      <section class="cs-sec" id="underwriting" aria-labelledby="underwriting-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.underwriting</p><h2 class="cs-h2" id="underwriting-h">The math for five homes</h2></header>
+            <p class="t-deck cs-lead">Say I buy the duplex for $1.58M, $400k under its estimated market value, build three homes by right, and rent all five.</p>
+            <div class="cs-ledgers">
+              <table class="cs-table">
+                <caption class="t-kicker">Income, per year</caption>
+                <tbody>
+                  <tr><th scope="row">Gross rent</th><td class="n">$291,168</td></tr>
+                  <tr class="is-neg"><th scope="row">Vacancy, 5%</th><td class="n">&minus;$14,558</td></tr>
+                  <tr><th scope="row">Effective income</th><td class="n">$276,610</td></tr>
+                  <tr class="is-neg"><th scope="row">Property tax, about 1.27% of price plus build</th><td class="n">&minus;$38,435</td></tr>
+                  <tr class="is-neg"><th scope="row">Insurance</th><td class="n">&minus;$10,000</td></tr>
+                  <tr class="is-neg"><th scope="row">Repairs</th><td class="n">&minus;$9,000</td></tr>
+                  <tr class="is-neg"><th scope="row">Water, sewer, trash</th><td class="n">&minus;$7,500</td></tr>
+                  <tr class="is-neg"><th scope="row">Reserves</th><td class="n">&minus;$1,500</td></tr>
+                  <tr class="is-neg"><th scope="row">Management, 5%</th><td class="n">&minus;$13,830</td></tr>
+                  <tr class="is-sum"><th scope="row">Net operating income (NOI)</th><td class="n">$196,344</td></tr>
+                </tbody>
+              </table>
+              <table class="cs-table">
+                <caption class="t-kicker">Cost, all in</caption>
+                <tbody>
+                  <tr><th scope="row">Purchase</th><td class="n">$1,580,000</td></tr>
+                  <tr><th scope="row">Closing, 1.5%</th><td class="n">$23,700</td></tr>
+                  <tr><th scope="row">Garage ADU</th><td class="n">$275,000</td></tr>
+                  <tr><th scope="row">Two 2-story ADUs</th><td class="n">$950,000</td></tr>
+                  <tr><th scope="row">Refresh units 1 and 2</th><td class="n">$100,000</td></tr>
+                  <tr><th scope="row">Contingency, 10%</th><td class="n">$132,500</td></tr>
+                  <tr class="is-sum"><th scope="row">All-in cost</th><td class="n">$3,061,200</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="t-note cs-after">Each line is rounded to the dollar, so the income column adds to $1 more than the NOI.</p>
+            <ul class="cs-figs">
+              <li class="is-hot"><b>6.4<small>%</small></b><span class="t-folio">Yield on cost</span></li>
+              <li><b>$3.93<small>M</small></b><span class="t-folio">Value at a 5% cap</span></li>
+              <li><b>$866<small>k</small></b><span class="t-folio">Value created</span></li>
+            </ul>
+            <figure class="cs-fig">
+              <div class="plate">
+                <p class="plate-title"><span>Yield on cost against the market and the money</span></p>
+                <div class="cs-dots" style="--a: 15.4%; --b: 38.5%" role="img" aria-label="Yield on cost of 6.4%, or 5.6% with fees and interest, sits above San Mateo cap rates of 4 to 5.5% and below a 6.75% permanent loan rate, a 7.5% target yield and a 9.0% construction loan.">
+                  <div class="cs-daxis"><span></span><span class="cs-dt"><span style="left: 0%">3%</span><span style="left: 30.8%">5%</span><span style="left: 61.5%">7%</span><span style="left: 92.3%">9%</span></span><span></span></div>
+                  <div class="cs-drow"><span class="cs-dl">Cap rates, San Mateo</span><span class="cs-dt"><b style="left: 15.4%; width: 23.1%"></b></span><span class="cs-dv">4 to 5.5%</span></div>
+                  <div class="cs-drow is-ours"><span class="cs-dl">Yield on cost</span><span class="cs-dt"><i style="left: 52.5%"></i></span><span class="cs-dv">6.4%</span></div>
+                  <div class="cs-drow is-soft"><span class="cs-dl">With fees and interest</span><span class="cs-dt"><i style="left: 40.6%"></i></span><span class="cs-dv">5.6%</span></div>
+                  <div class="cs-drow"><span class="cs-dl">Permanent loan rate</span><span class="cs-dt"><i style="left: 57.7%"></i></span><span class="cs-dv">6.75%</span></div>
+                  <div class="cs-drow"><span class="cs-dl">Target yield</span><span class="cs-dt"><i style="left: 69.2%"></i></span><span class="cs-dv">7.5%</span></div>
+                  <div class="cs-drow"><span class="cs-dl">Construction loan</span><span class="cs-dt"><i style="left: 92.3%"></i></span><span class="cs-dv">9.0%</span></div>
+                </div>
+                <div class="cs-foot">
+                  <p class="takeaway"><b>0.9</b> points over the top cap rate, so the build creates value. The yield is under the 6.75% permanent loan rate, so if I keep the building on a long-term loan, each borrowed dollar costs more than it earns.</p>
+                </div>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 4</b> Yield on cost is a year of net operating income over the all-in cost. With fees and interest: the same income over the $3.48M total project in Fig. 5. Shaded: the cap rates small San Mateo apartment buildings trade at.</figcaption>
+            </figure>
+            <p class="cs-after-fig">A 7.5% yield needs a purchase price near $1.21M. Above about $2.26M, the build creates no value at all.</p>
+            <table class="cs-table cs-prices">
+              <caption class="t-kicker">What the price does</caption>
+              <thead><tr><th scope="col" class="t-folio">Purchase price</th><th scope="col" class="t-folio n">All-in</th><th scope="col" class="t-folio n">NOI</th><th scope="col" class="t-folio n">Yield</th></tr></thead>
+              <tbody>
+                <tr class="is-base"><td>$1.58M</td><td class="n">$3.06M</td><td class="n">$196k</td><td class="n">6.4%</td></tr>
+                <tr><td>$1.98M</td><td class="n">$3.47M</td><td class="n">$191k</td><td class="n">5.5%</td></tr>
+                <tr><td>$2.50M</td><td class="n">$4.00M</td><td class="n">$185k</td><td class="n">4.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.underwriting</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="The math for five homes, as JSON" data-fold-body><code class="json">"underwriting": {
+  "scenario": "by_right",
+  "homes": 5,
+  "gross_rent": 291168,
+  "opex_ratio": 0.29,
+  "noi": 196344,
+  "all_in_cost": 3061200,
+  "yield_on_cost": 0.0641,
+  "value_at_5_cap": 3926886,
+  "value_created": 865686,
+  "price_for_7_5_yield": 1205521,
+  "price_for_zero_value": 2262681
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- response.capital -->
+      <section class="cs-sec" id="capital" aria-labelledby="capital-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.capital</p><h2 class="cs-h2" id="capital-h">If I raised it</h2></header>
+            <p class="t-deck cs-lead">Same deal with outside money. A construction loan covers 65% of the total project cost at 9%, and investors put in the rest. Everyone first gets their money back plus a preferred return of 8% a year. Then the GP, who runs the deal, takes 30% of what is left, and the other 70% is split by what each put in. The build runs months 7 to 18, the homes fill over months 19 to 21, and the building sells at month 24 at a 5% cap rate.</p>
+            <figure class="cs-fig">
+              <div class="plate">
+                <p class="plate-title"><span>Capital stack</span><span>Month 0 to 24</span></p>
+                <div class="cs-stack" role="img" aria-label="Capital stack: loan $2.26M, LP equity $1.10M, GP equity $122k, total $3.48M">
+                  <div class="is-debt" style="width: 65%">Loan $2.26M</div>
+                  <div class="is-lp" style="width: 31.5%">LPs $1.10M</div>
+                  <div class="is-gp" style="width: 3.5%"></div>
+                </div>
+                <div class="cs-stack-key">
+                  <p><b>$3.48M</b>Total project: $3.06M to buy and build, plus a 4% developer fee, $40k of legal and setup, a $34k loan fee, and $224k of interest</p>
+                  <p><b>$1.22M</b>Equity: $1.10M from LPs, $122k from the GP</p>
+                </div>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 5</b> LPs are the outside investors. The GP, the general partner, puts in the thin red sliver alongside them.</figcaption>
+            </figure>
+            <ul class="cs-figs">
+              <li><b>$457<small>k</small></b><span class="t-folio">Profit at sale</span></li>
+              <li><b>17.2<small>%</small></b><span class="t-folio">Deal IRR</span></li>
+              <li class="is-hot"><b>14.6<small>%</small></b><span class="t-folio">LP net IRR, 1.31&times;</span></li>
+              <li><b>$237<small>k</small></b><span class="t-folio">GP take</span></li>
+            </ul>
+            <p>The profit starts from the $866k of value created. Selling costs, 4% of the $3.93M sale price, take $157k, and fees and interest take $420k. Rent net of expenses before the sale adds back $168k, which leaves $457k.</p>
+            <p>IRR is the return per year. The deal IRR is the return on all the equity, LPs and GP together. Both IRRs are after the GP&rsquo;s fee. The LPs&rsquo; is also after the promote, and their 1.31&times; means they get $1.31 back for every $1 they put in. The GP take, $236,640, is a $122k developer fee, a $76k promote (the GP&rsquo;s 30% of the profit after the preferred return), and $38k earned on its 10% share of the equity. About half of it is fee.</p>
+
+            <h3 class="t-kicker cs-h3">Minimum in for the GP</h3>
+            <ul class="cs-list">
+              <li>Co-invest: $122k, which is 10% of the equity.</li>
+              <li>Cash at risk before LPs fund: $100k to $150k for the deposit, offering documents, design, and survey.</li>
+              <li>Lender test: a guarantor with net worth of 0.75 to 1.0 times the loan, and cash near 10% of it.</li>
+            </ul>
+
+
+            <figure class="cs-fig" id="priceFig">
+              <div class="plate">
+                <p class="plate-title"><span>LP net IRR by purchase price</span></p>
+                <div class="cs-price-chart" id="priceChart" role="img" aria-label="LP net IRR by purchase price, with a 15% hurdle line: 31.1% at $1.20M, 26.5% at $1.30M, 22.1% at $1.40M, 17.8% at $1.50M, 14.6% at $1.58M, 9.8% at $1.70M, 5.0% at $1.80M, and &minus;4.7% at $1.98M"></div>
+                <div class="cs-foot">
+                  <ul class="legend">
+                    <li><span class="cs-sw bar-g"></span>Clears 15%</li>
+                    <li><span class="cs-sw bar-q"></span>Under 15%</li>
+                    <li><span class="cs-sw bar-h"></span>A loss</li>
+                    <li><span class="cs-sw line-h"></span>15% hurdle</li>
+                  </ul>
+                  <p class="takeaway"><b>$1.56M</b> or less, and LPs clear the 15% bar.</p>
+                </div>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 6</b> Same model at each price. $1.98M is the parcel&rsquo;s estimated market value. The dashed line is a 15% net return, a common bar for small ground-up deals.</figcaption>
+            </figure>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.capital</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="If I raised it, as JSON" data-fold-body><code class="json">"capital": {
+  "total_project": 3481377,
+  "loan": {
+    "ltc": 0.65, "rate": 0.09, "commitment": 2262895
+  },
+  "equity": { "lp": 1096634, "gp": 121848 },
+  "pref": 0.08,
+  "split": { "equity": 0.70, "gp": 0.30 },
+  "exit": { "month": 24, "cap": 0.05, "cost": 0.04 },
+  "deal_irr": 0.172,
+  "lp_irr": 0.146,
+  "lp_multiple": 1.31,
+  "gp_take": 236640,
+  "refi_gap": -78524
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="cs-breaks" data-edition="night">
+          <div class="wrap">
+            <div class="cs-breaks-words">
+              <h3 class="cs-h2">Where it breaks</h3>
+              <p>One bead is $10,000 of profit at sale. The front row is the plan at $1.58M. Each row behind it changes one thing. The dark row is a loss.</p>
+            </div>
+            <figure class="beads">
+              <div class="beads-stage">
+                <picture class="pic"><source type="image/avif" srcset="images/winter-2026/beads-1000.avif 1000w, images/winter-2026/beads-2000.avif 2000w" sizes="(min-width: 1024px) 75vw, 100vw"><img src="images/winter-2026/beads.jpg" width="1000" height="625" loading="lazy" alt="Six rows of glass beads, one bead for each $10,000 of profit. The front row, the plan, is the longest and brightest. The four behind it are shorter and redder, and the last, a loss, is dark."></picture>
+                <ol class="bead-key">
+                <li class="is-plan" style="--y: 84.9%"><span>The plan</span> <b>$457k</b></li>
+                <li style="--y: 76.7%"><span>The buyer&rsquo;s property tax resets</span> <b>$284k</b></li>
+                <li style="--y: 68.9%"><span>The build runs 10% over</span> <b>$264k</b></li>
+                <li style="--y: 61.3%"><span>Rents come in at the area average</span> <b>$182k</b></li>
+                <li style="--y: 53.9%"><span>It sells at a 5.5% cap rate</span> <b>$114k</b></li>
+                <li style="--y: 46.8%"><span>Units 1 and 2 keep their old rents</span> <b>&minus;$107k</b></li>
+                </ol>
+              </div>
+              <figcaption class="t-caption fig-cap"><b>Fig. 7</b> Profit at sale, from the same model, with one change at a time.</figcaption>
+            </figure>
+            <ul class="cs-list">
+              <li>A 5.5% exit cap drops the deal IRR to 4.6%.</li>
+              <li>A buyer&rsquo;s property tax resets to about 1.27% of their price, about $9k a year more than the $38k here, so a 5% cap pays about $3.75M and the deal IRR falls to 11.0%.</li>
+              <li>At the $4.26 average rent, the deal IRR falls to 7.2%. At about $4.10, the profit is gone.</li>
+              <li>A build 10% over budget cuts the LPs to 9.3%.</li>
+              <li>If units 1 and 2 keep paying the $8,000 a month the model collects from them during the build, the yield falls to 5.5% and the $457k profit becomes a $107k loss.</li>
+              <li>Hold and refinance: a new 30-year loan at 6.75%, sized so rent after expenses covers its payments 1.25 times, comes to about $2.02M. Rent through month 24 pays most of the construction loan&rsquo;s interest, so only $2.10M of the $2.26M loan is drawn. Repaying that $2.10M with the new loan leaves $79k to cover, and LPs earn about 3% a year in cash.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- response.verdict -->
+      <section class="cs-sec" id="verdict" aria-labelledby="verdict-h">
+        <div class="wrap cs-grid">
+          <div class="cs-main">
+            <header class="cs-head"><p class="cs-key">response.verdict</p><h2 class="cs-h2" id="verdict-h">The answer</h2></header>
+            <ol class="cs-verdict">
+              <li class="cs-v"><span class="cs-badge is-pass" aria-hidden="true">Pass</span><h3>As a home<span class="visually-hidden">: pass</span></h3><p>Live in unit 2 and rent the other four. Net of their rent, the owner pays about $6,100 a month at $1.58M, with 20% down at 6.5% and the build borrowed at 7.5%, both over 30 years. It passes because the finished homes are worth more than they cost.</p></li>
+              <li class="cs-v"><span class="cs-badge is-review" aria-hidden="true">Thin</span><h3>As a sale<span class="visually-hidden">: thin</span></h3><p>17% deal IRR at $1.58M. Half a point on the exit cap erases most of it.</p></li>
+              <li class="cs-v"><span class="cs-badge is-pass" aria-hidden="true">Pass</span><h3>For outside capital, at $1.40M or less<span class="visually-hidden">: pass</span></h3><p>Pass means LPs net 15% or more on the sale, and a refinance could repay the construction loan if the building is held instead. Both are true up to about $1.49M, but I set the bar at $1.40M, where LPs net about 22% and both stay true even if the build runs 7% over.</p></li>
+              <li class="cs-v"><span class="cs-badge is-fail" aria-hidden="true">Fail</span><h3>As a hold<span class="visually-hidden">: fail</span></h3><p>At $1.58M, with the new loan at 6.75%, it falls $79k short of paying off the construction loan, so the refinance returns no capital. Investors earn about 3% a year in cash, and under 4% even at $1.40M.</p></li>
+            </ol>
+            <div class="cs-close field-spot"><p>The law already allows five homes here. The purchase price decides whether they get built. Next, the same call runs on every R3 lot in San Mateo, ranked by the price each&nbsp;one&nbsp;needs.<span class="end-mark" aria-hidden="true"></span></p></div>
+          </div>
+          <div class="cs-side">
+            <div class="cs-code" data-fold>
+              <div class="cs-code-bar fold-head"><h3>response.verdict</h3><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="The answer, as JSON" data-fold-body><code class="json">"verdict": {
+  "assumed_price": 1580000,
+  "as_home": "pass",
+  "as_sale": "thin",
+  "outside_capital": "pass_at_or_below_1400000",
+  "hold_and_refi": "fail",
+  "owner_occupant_monthly": 6138
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POST /v1/sites/underwrite -->
+      <section class="cs-sec" id="playground" aria-labelledby="playground-h">
+        <div class="wrap">
+          <header class="cs-head"><p class="cs-key">POST /v1/sites/underwrite</p><h2 class="cs-h2" id="playground-h">Run your own numbers</h2></header>
+          <p class="t-deck cs-lead">Move the inputs and the response updates. It is the same model as above, for the five-home plan.</p>
+          <div class="cs-pg">
+            <div class="cs-pg-in">
+              <div class="cs-ctl">
+                <div class="cs-ctl-head"><label class="t-folio" for="inPrice">Purchase price</label><output id="oPrice" for="inPrice" aria-live="off">$1,580,000</output></div>
+                <div class="slider" style="--p: 0.271"><input id="inPrice" type="range" min="1200000" max="2600000" step="10000" value="1580000"><div class="slider-scale" aria-hidden="true"><span>$1.2M</span><span>$2.6M</span></div></div>
+              </div>
+              <div class="cs-ctl">
+                <div class="cs-ctl-head"><label class="t-folio" for="inRent">Rent per sq ft, monthly</label><output id="oRent" for="inRent" aria-live="off">$4.50</output></div>
+                <div class="slider" style="--p: 0.5"><input id="inRent" type="range" min="3.75" max="5.25" step="0.05" value="4.5"><div class="slider-scale" aria-hidden="true"><span>$3.75</span><span>$5.25</span></div></div>
+              </div>
+              <div class="cs-ctl">
+                <div class="cs-ctl-head"><label class="t-folio" for="inCap">Exit cap rate</label><output id="oCap" for="inCap" aria-live="off">5.00%</output></div>
+                <div class="slider" style="--p: 0.5"><input id="inCap" type="range" min="4" max="6" step="0.05" value="5"><div class="slider-scale" aria-hidden="true"><span>4%</span><span>6%</span></div></div>
+              </div>
+              <div class="cs-ctl">
+                <div class="cs-ctl-head"><label class="t-folio" for="inCost">Build cost vs. estimate</label><output id="oCost" for="inCost" aria-live="off">100%</output></div>
+                <div class="slider" style="--p: 0.455"><input id="inCost" type="range" min="75" max="130" step="5" value="100"><div class="slider-scale" aria-hidden="true"><span>75%</span><span>130%</span></div></div>
+              </div>
+              <button class="btn btn--outlined btn--sm cs-reset" type="button" id="pgReset">Reset to the case</button>
+              <ul class="cs-figs">
+                <li class="is-hot"><b><span id="tYoc">6.4</span><small>%</small></b><span class="t-folio">Yield on cost</span></li>
+                <li><b><span id="tCreated">$866</span><small>k</small></b><span class="t-folio">Value created</span></li>
+                <li><b><span id="tLp">14.6</span><small id="tLpUnit">%</small></b><span class="t-folio">LP net IRR</span></li>
+                <li><b><span id="tOwner">$6,138</span></b><span class="t-folio">Owner-occupant, monthly</span></li>
+              </ul>
+              <p class="visually-hidden" id="pgSay" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="cs-pg-out">
+              <div class="cs-code">
+                <div class="cs-code-bar"><span class="cs-code-path"><b class="cs-pill cs-pill--ok">200 OK</b>underwrite</span><span aria-hidden="true">JSON</span></div>
+<pre tabindex="0" role="group" aria-label="The underwrite response, as JSON"><code class="json" id="pgOut">{
+  "inputs": {
+    "price": 1580000,
+    "rent_psf": 4.5,
+    "exit_cap": 0.05,
+    "build_cost": 1457500
+  },
+  "noi": 196344,
+  "all_in_cost": 3061200,
+  "yield_on_cost": 0.0641,
+  "value_created": 865686,
+  "raise": {
+    "deal_irr": 0.1725,
+    "lp_irr": 0.1455,
+    "gp_take": 236640,
+    "refi_gap": -78524
+  },
+  "owner_occupant_monthly": 6138,
+  "verdict": "works_as_home"
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- response.trace -->
+      <section class="cs-sec" id="trace" aria-labelledby="trace-h">
+        <div class="wrap">
+          <header class="cs-head"><p class="cs-key">response.trace</p><h2 class="cs-h2" id="trace-h">How the call ran</h2></header>
+          <p class="t-deck cs-lead">Ten steps, in order. Each one names its source.</p>
+          <ol class="cs-trace">
+            <li><code>parcel.lookup</code><span class="r">Parcel 034-382-xxx, 8,750 sq ft, R3, built 1953.</span><span class="s t-note">County records</span></li>
+            <li><code>zoning.resolve</code><span class="r">1 home per 2,500 sq ft on a <span class="cs-nw">50-ft</span> lot, so 3 primary homes.</span><span class="s t-note"><a href="https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/27.22.040">San Mateo Code 27.22.040</a></span></li>
+            <li><code>law.overlay</code><span class="r">One garage ADU, two detached ADUs, <span class="cs-nw">18-ft</span> walls. SB 684 blocked: tenants lived in units the plan alters.</span><span class="s t-note"><a href="https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/27.19.070">San Mateo Code 27.19.070</a> &middot; <a href="https://www.smcgov.org/planning/sb-684sb-1123-small-lot-subdivision-and-housing-development">San Mateo County on SB 684</a></span></li>
+            <li><code>site.fit</code><span class="r">Footprint traced from an aerial photo. A seventh home fails the <span class="cs-nw">4-ft</span> setbacks.</span><span class="s t-note">Aerial photo, county square footage</span></li>
+            <li><code>massing.render</code><span class="r">Three scenarios, drawn as axonometric massing and a site plan.</span><span class="s t-note">Generated on this page</span></li>
+            <li><code>market.rents</code><span class="r">$4.50 per sq ft for the upper third. Cap rates of 4% to 5.5%.</span><span class="s t-note"><a href="https://www.zumper.com/rent-research/near-college-of-san-mateo-ca">Zumper</a> &middot; <a href="https://assets.rentometer.com/average-rent-in/ca/san-mateo-ca">Rentometer</a> &middot; <a href="https://rzadvisors.com/blog/rates-cap-rates-and-pricing-how-lower-borrowing-costs-can-reprice-bay-area-apartments">RZ Advisors</a></span></li>
+            <li><code>cost.estimate</code><span class="r">$1.46M to build: garage ADU $275k, two <span class="cs-nw">2-story</span> ADUs at $475k each, $100k of refresh, 10% contingency.</span><span class="s t-note"><a href="https://rhinobuilders1989.com/adu-cost-in-the-bay-area/">Rhino Builders, Bay Area ADU costs</a></span></li>
+            <li><code>underwrite.noi</code><span class="r">NOI of $196k on $3.06M all in, a 6.4% yield on cost.</span><span class="s t-note">Model on this page</span></li>
+            <li><code>capital.structure</code><span class="r">65% loan to cost at 9% (assumed), 8% preferred return, 70/30 split, sale at month 24.</span><span class="s t-note"><a href="https://angelinvestorsnetwork.com/real-estate/real-estate-syndication-structure-gp-lp-returns">Angel Investors Network</a> &middot; <a href="https://info.c-loans.com/video-training-lesson-the-net-worth-to-loan-size-ratio">C-Loans</a></span></li>
+            <li><code>verdict</code><span class="r">Works as a home at $1.58M. Thin as a sale, fails as a hold. Works for outside capital at $1.40M or less.</span><span class="s t-note">See response.verdict</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <p class="wrap cs-to-toc"><a class="btn btn--outlined btn--sm" href="#cs-toc-h"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>Contents</a></p>
+
+      <div class="wrap">
+        <footer class="cs-end">
+          <div>
+            <h2 class="t-kicker">Limits</h2>
+            <ul>
+              <li>The lot shape and the building footprint come from an aerial photo, not a survey.</li>
+              <li>Rents, build costs, and cap rates are estimates from public sources checked in 2026. Operating costs, loan terms, and fees are assumptions.</li>
+              <li>The model re-rents units 1 and 2 at the new homes&rsquo; rate after the refresh, and the home plan puts the owner in unit 2. For tenants already there, state law may cap rent increases, and state and city rules may limit evictions.</li>
+              <li>San Mateo Planning would need to confirm ADU heights, tree limits, and parking for the third primary home.</li>
+              <li>The renders are rough massing, not a design.</li>
+              <li>There is no public API. The playground runs the page&rsquo;s model in your browser.</li>
+              <li>The street number and the end of the parcel number are withheld. The owner and tenants did not ask to be in a case study.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="t-kicker">Sources</h2>
+            <ul>
+              <li><a href="https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/27.22.040">San Mateo Code 27.22.040, R3 density</a></li>
+              <li><a href="https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/27.19.070">San Mateo Code 27.19.070, multifamily ADUs</a></li>
+              <li><a href="https://www.smcgov.org/planning/sb-684sb-1123-small-lot-subdivision-and-housing-development">San Mateo County, SB 684 and SB 1123</a></li>
+              <li><a href="https://www.zumper.com/rent-research/near-college-of-san-mateo-ca">Zumper, rents near the College of San Mateo</a></li>
+              <li><a href="https://assets.rentometer.com/average-rent-in/ca/san-mateo-ca">Rentometer, San Mateo rents by bedroom</a></li>
+              <li><a href="https://rzadvisors.com/blog/rates-cap-rates-and-pricing-how-lower-borrowing-costs-can-reprice-bay-area-apartments">RZ Advisors, Bay Area cap rates</a></li>
+              <li><a href="https://rhinobuilders1989.com/adu-cost-in-the-bay-area/">Rhino Builders, Bay Area ADU costs</a></li>
+              <li><a href="https://angelinvestorsnetwork.com/real-estate/real-estate-syndication-structure-gp-lp-returns">Angel Investors Network, syndication terms</a></li>
+              <li><a href="https://info.c-loans.com/video-training-lesson-the-net-worth-to-loan-size-ratio">C-Loans, net worth to loan size</a></li>
+            </ul>
+          </div>
+          <p class="t-note cs-fine">A case study built with an AI research agent. The figures are estimates. This page is not an offer to sell securities or a solicitation to invest.</p>
+        </footer>
+        <nav class="cs-way" aria-label="More on this site">
+          <a class="btn btn--text" href="index.html#tools">Tools you can use <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--text" href="autumn-2026.html">The autumn issue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--text" href="resume.html">Résumé <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- chrome:colophon -->
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <h2>Ben Siverly</h2>
+        <p class="t-small t-quiet">Winter 2026, issue 02. Set in Newsreader and Instrument Sans.</p>
+      </div>
+      <div class="write" id="email">
+        <span class="t-folio">Write to me</span>
+        <button class="btn btn--outlined btn--sm" type="button" data-email="YmVuamFtaW5zaXZlcmx5QGdtYWlsLmNvbQ==" data-copy-email><span data-copy-label>Copy my email</span></button>
+        <a class="nojs-only btn btn--outlined btn--sm" href="https://www.linkedin.com/in/be-ns/" rel="noopener">Message me on LinkedIn</a>
+        <span class="copy-status t-note" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div><span class="t-folio">Elsewhere</span><ul class="t-small"><li><a href="https://www.linkedin.com/in/be-ns/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/be-ns" rel="noopener">GitHub</a></li><li><a href="resume.html">Résumé</a></li><li><a href="llms.txt">For agents: llms.txt</a></li></ul></div>
+      <div><span class="t-folio">In every issue</span><ul class="t-small"><li><a href="index.html#tools">Tools</a></li><li><a href="writings.html">Writing</a></li><li><a href="index.html#back-issues">Back issues</a></li><li><a href="kit.html">How this issue is made</a></li></ul></div>
+    </div>
+  </footer>
+  <!-- /chrome:colophon -->
+  <script>
+    // The case study's own script: the replayed call, the massing model and
+    // site plan, the LP chart and the playground. The deal math sits between
+    // MODEL START and MODEL END, and every figure on the page comes from it
+    // (test/case-study.test.js runs it and checks the page against it).
+    (() => {
+      'use strict';
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const MINUS = '−';
+      const usd = (n) => (n < 0 ? MINUS : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+      const pct = (x, d = 1) => (isFinite(x) ? (x < 0 ? MINUS : '') + Math.abs(x * 100).toFixed(d) + '%' : 'n/a');
+      const num1 = (x) => (isFinite(x) ? (x < 0 ? MINUS : '') + Math.abs(x * 100).toFixed(1) : 'n/a');
+      const r4 = (x) => (isFinite(x) ? Math.round(x * 10000) / 10000 : null);
+
+      /* MODEL START: the deal math behind every number on this page */
+      const SF = [1088, 1280, 1008, 1008, 1008];        // homes 1 to 5
+      const SF_TOTAL = SF.reduce((a, b) => a + b, 0);
+      const TAX_RATE = 0.012653431;   // the 2025 rate, rounded
+      const FIXED = { insurance: 10000, repairs: 9000, utilities: 7500, reserves: 1500 };   // a year
+      const BUILDS = { garage: 275000, adus: 950000, refresh: 100000 };                       // garage ADU, two 2-story ADUs, refresh units 1 and 2
+      const BUILD = BUILDS.garage + BUILDS.adus + BUILDS.refresh;
+      const LTC = 0.65, LOAN_RATE = 0.09;                // construction loan: share of cost, rate
+      const PERM_RATE = 0.0675;                          // permanent loan, on a refinance
+      const DEV_FEE = 0.04, PREF = 0.08, SPLIT = 0.30;   // developer fee, LPs' preferred return, GP's promote after it
+      const GPC = 0.10, EXIT = 24, SALE_COST = 0.04;     // GP's share of the equity, month of sale, cost of selling
+      const DOWN = 0.20, HOME_RATE = 0.065, BUILD_RATE = 0.075;   // owner-occupant: down payment, mortgage rate, rate on the build loan
+      const COVER = 1.25;                                // a refinance: rent after expenses covers the new loan's payments this many times
+      const BUILD_FROM = 7, BUILD_TO = 18, LEASED = 22;  // months: the build, and the first fully rented month
+      const OLD_RENT = 96000;                            // units 1 and 2, a year, while the build runs
+
+      function pmt(principal, rate, months = 360) {
+        const i = rate / 12;
+        return principal * i / (1 - Math.pow(1 + i, -months));
+      }
+      function opex(price, egi, buildAll, mgmt) {
+        return TAX_RATE * (price + buildAll) + FIXED.insurance + FIXED.repairs + FIXED.utilities + FIXED.reserves + (mgmt ? 0.05 * egi : 0);
+      }
+      function underwrite(p) {
+        const build = BUILD * p.cost, buildAll = build * 1.1;
+        const egi = SF_TOTAL * p.rent * 12 * 0.95;
+        const noi = egi - opex(p.price, egi, buildAll, true);
+        const allIn = p.price * 1.015 + buildAll;
+        return { egi, noi, allIn, buildAll, yoc: noi / allIn, value: noi / p.cap, created: noi / p.cap - allIn };
+      }
+      function ownerNet(p) {
+        const buildAll = BUILD * p.cost * 1.1;
+        const egi = (SF_TOTAL - SF[1]) * p.rent * 12 * 0.95;   // owner lives in home 2
+        return pmt((1 - DOWN) * p.price, HOME_RATE) + pmt(buildAll, BUILD_RATE) + opex(p.price, egi, buildAll, false) / 12 - egi / 12;
+      }
+      function irr(flows) {
+        const f = r => flows.reduce((s, c, t) => s + c / Math.pow(1 + r, t), 0);
+        let lo = -0.99, hi = 2;
+        if (f(lo) * f(hi) > 0) return NaN;
+        for (let k = 0; k < 200; k++) {
+          const mid = (lo + hi) / 2;
+          if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid;
+        }
+        return Math.pow(1 + (lo + hi) / 2, 12) - 1;
+      }
+      function raiseModel(p) {
+        const noi = underwrite(p).noi;
+        const build = BUILD * p.cost, cont = 0.1 * build;
+        const base = p.price * 1.015 + build + cont, fee = DEV_FEE * base, org = 40000;
+        let ig = 0, commit = LTC * (base + fee + org), uses, eqf, bal, usesSum;
+        for (let it = 0; it < 60; it++) {
+          uses = new Array(EXIT + 1).fill(0);
+          uses[0] += p.price * 1.015 + org + 0.015 * commit + 0.25 * fee;
+          const span = BUILD_TO - BUILD_FROM + 1;
+          for (let m = BUILD_FROM; m <= BUILD_TO; m++) uses[m] += (build + cont) / span + 0.75 * fee / span;
+          const ops = new Array(EXIT + 1).fill(0);
+          for (let m = 1; m <= BUILD_TO; m++) ops[m] = (OLD_RENT - (TAX_RATE * p.price + 13000)) / 12;  // two existing units rented during the build
+          for (let m = BUILD_TO + 1; m < LEASED; m++) ops[m] = 0.5 * noi / 12;                   // lease-up
+          for (let m = LEASED; m <= EXIT; m++) ops[m] = noi / 12;
+          usesSum = uses.reduce((a, b) => a + b, 0);
+          let eqLeft = usesSum + ig - commit, inte = 0;
+          bal = 0; eqf = new Array(EXIT + 1).fill(0);
+          for (let m = 0; m <= EXIT; m++) {
+            const i = bal * LOAN_RATE / 12; inte += i;
+            const pay = Math.min(i, Math.max(ops[m], 0));
+            let need = uses[m] + (i - pay), left = ops[m] - pay;
+            if (m < LEASED) { need -= left; left = 0; }
+            const fromEq = Math.min(Math.max(need, 0), eqLeft);
+            eqLeft -= fromEq; eqf[m] -= fromEq; bal += need - fromEq;
+            if (m >= LEASED) eqf[m] += left;
+          }
+          if (Math.abs(inte - ig) < 1) break;
+          ig = inte; commit = LTC * (usesSum + ig);
+        }
+        const value = noi / p.cap;
+        eqf[EXIT] += value * (1 - SALE_COST) - bal;       // sale, less its costs, repays the loan
+        const contrib = eqf.map(x => Math.max(-x, 0)), dist = eqf.map(x => Math.max(x, 0));
+        const pr = Math.pow(1 + PREF, 1 / 12) - 1;
+        const lp = new Array(EXIT + 1).fill(0), gp = new Array(EXIT + 1).fill(0);
+        let owed = 0, promote = 0;
+        for (let m = 0; m <= EXIT; m++) {
+          owed *= 1 + pr; owed += contrib[m];
+          lp[m] -= contrib[m] * (1 - GPC); gp[m] -= contrib[m] * GPC;
+          let d = dist[m];
+          const t1 = Math.min(d, owed); owed -= t1; d -= t1;
+          lp[m] += t1 * (1 - GPC) + d * (1 - SPLIT) * (1 - GPC);
+          gp[m] += t1 * GPC + d * (1 - SPLIT) * GPC + d * SPLIT;
+          promote += d * SPLIT;
+        }
+        const sum = a => a.reduce((s, x) => s + x, 0);
+        const equity = sum(contrib);
+        const k = pmt(1, PERM_RATE) * 12;
+        const perm = Math.min(noi / COVER / k, 0.7 * value);
+        return {
+          total: usesSum + ig, commit, loan: bal, equity, fee, profit: sum(eqf),
+          dealIrr: irr(eqf), lpIrr: irr(lp),
+          lpMult: sum(lp.filter(x => x > 0)) / -sum(lp.filter(x => x < 0)),
+          gpProfit: sum(gp), gpTake: sum(gp) + fee, perm, refiGap: perm - bal,
+          interest: ig, promote
+        };
+      }
+      /* MODEL END */
+
+      /* JSON highlighting, in the issue's inks */
+      const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      function highlight(src) {
+        return esc(src).replace(/("(?:[^"\\\n]|\\.)*")(\s*:)?|(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|\b(true|false|null)\b|([{}[\],])/g,
+          (m, str, colon, num, lit, punc) => {
+            if (str) return colon ? '<span class="tk">' + str + '</span>' + colon : '<span class="ts">' + str + '</span>';
+            if (num) return '<span class="tn">' + num + '</span>';
+            if (lit) return '<span class="tb">' + lit + '</span>';
+            return '<span class="tp">' + punc + '</span>';
+          });
+      }
+
+      /* The opener: replay the call */
+      function wireSend() {
+        const btn = $('#send'), out = $('#heroRes'), status = $('#status'), statusText = $('#statusText'), say = $('#sendSay'), pre = out.parentElement;
+        const lines = out.innerHTML.split('\n');
+        const steps = ['parcel.lookup', 'zoning.resolve', 'law.overlay', 'site.fit', 'massing.render', 'market.rents', 'cost.estimate', 'underwrite.noi', 'capital.structure', 'verdict'];
+        const done = 'Response received: 200 OK, ' + steps.length + ' steps.';
+        let running = false;
+        btn.addEventListener('click', () => {
+          if (running) return;
+          // Without motion the call answers at once, and the bar says how many steps it ran.
+          if (reduceMotion) { statusText.textContent = steps.length + ' steps \u00b7 application/json'; say.textContent = done; return; }
+          running = true;
+          say.textContent = 'Sending the request.';
+          btn.setAttribute('aria-disabled', 'true');
+          pre.style.minHeight = pre.offsetHeight + 'px';   // the plate keeps its height while it refills
+          out.innerHTML = '';
+          status.textContent = '…';
+          status.classList.add('is-pending');
+          let i = 0;
+          const tick = setInterval(() => {
+            statusText.textContent = steps[i] + '…';
+            i++;
+            if (i >= steps.length) {
+              clearInterval(tick);
+              let k = 0;
+              const stream = setInterval(() => {
+                k++;
+                out.innerHTML = lines.slice(0, k).join('\n');
+                if (k >= lines.length) {
+                  clearInterval(stream);
+                  status.textContent = '200 OK';
+                  status.classList.remove('is-pending');
+                  statusText.textContent = 'application/json';
+                  say.textContent = done;
+                  pre.style.minHeight = '';
+                  btn.removeAttribute('aria-disabled');
+                  running = false;
+                }
+              }, 70);
+            }
+          }, 180);
+        });
+      }
+
+      /* The massing model: plain SVG, inked from the page's --m-* tokens, so
+         it follows the edition and prints in Day without a redraw. */
+      const AXW = 1000, AXH = 680;
+      const ALL = ['today', 'by_right', 'max'];
+      const NEWB = ['by_right', 'max'];
+      const BASE = { x0: -8, x1: 58, y0: -30, y1: 183, z0: -3 };
+      const LIGHT = (() => { const v = [0.42, 0.55, -0.72], m = Math.hypot(...v); return v.map((x) => x / m); })();
+      const shade = (n) => 0.62 + 0.38 * Math.max(0, -(n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]));
+      const MAT = { existing: ['--m-existing', '--m-existing-roof'], conv: ['--m-conv', '--m-existing-roof'], new: ['--m-new', '--m-new-roof'] };
+      // A token darkened toward black by how little light the face catches.
+      const ink = (tok, f = 1) => (f >= 0.999 ? 'var(' + tok + ')' : 'color-mix(in srgb, var(' + tok + ') ' + (f * 100).toFixed(1) + '%, #000)');
+      // World units are feet. X runs across the lot (0 = left side seen from the street), Y runs back from the street, Z is up.
+      const BLOCKS = [
+        { id: 'front', x0: 5, x1: 37, y0: 20, y1: 54, z0: 0, h: 10, rh: 6, mat: 'existing', in: ALL, open: [
+          { f: 'y-', a: [8, 14], z: [3, 7] }, { f: 'y-', a: [18.5, 21.5], z: [0, 7], k: 'door' }, { f: 'y-', a: [26, 34], z: [3, 7] },
+          { f: 'x+', a: [25, 31], z: [3.5, 7] }, { f: 'x+', a: [41, 49], z: [3.5, 7] },
+          { f: 'x-', a: [28, 34], z: [3.5, 7] }, { f: 'x-', a: [42, 46], z: [4, 7] }] },
+        { id: 'garage', x0: 5, x1: 29, y0: 54, y1: 96, z0: 0, h: 9, rh: 5, roofIn: ['today', 'by_right'], mat: (s) => (s === 'today' ? 'existing' : 'conv'), in: ALL, open: [
+          { f: 'x+', a: [56.5, 72.5], z: [0, 7], k: 'gdoor', in: ['today'] }, { f: 'x+', a: [77.5, 93.5], z: [0, 7], k: 'gdoor', in: ['today'] },
+          { f: 'x+', a: [57, 63], z: [3, 6.5], in: NEWB }, { f: 'x+', a: [66, 69.5], z: [0, 7], k: 'door', in: NEWB },
+          { f: 'x+', a: [74, 82], z: [3, 6.5], in: NEWB }, { f: 'x+', a: [86, 92], z: [3, 6.5], in: NEWB }] },
+        { id: 'back', x0: 5, x1: 37, y0: 96, y1: 136, z0: 0, h: 10, rh: 6, mat: 'existing', in: ALL, open: [
+          { f: 'x+', a: [99, 105], z: [3.5, 7] }, { f: 'x+', a: [108, 111.5], z: [0, 7], k: 'door' }, { f: 'x+', a: [116, 124], z: [3, 7] }, { f: 'x+', a: [128, 133], z: [3.5, 7] },
+          { f: 'y+', a: [9, 17], z: [3, 7] }, { f: 'y+', a: [23, 32], z: [0, 7] },
+          { f: 'x-', a: [104, 110], z: [3.5, 7] }, { f: 'x-', a: [122, 128], z: [3.5, 7] }] },
+        { id: 'upper', x0: 5, x1: 29, y0: 54, y1: 96, z0: 9, h: 9, rh: 5, mat: 'new', in: ['max'], open: [
+          { f: 'x+', a: [57, 63], z: [3, 6.5] }, { f: 'x+', a: [67, 73], z: [3, 6.5] }, { f: 'x+', a: [77, 83], z: [3, 6.5] }, { f: 'x+', a: [87, 93], z: [3, 6.5] },
+          { f: 'x-', a: [62, 68], z: [3, 6.5] }, { f: 'x-', a: [80, 86], z: [3, 6.5] },
+          { f: 'y-', a: [10, 16], z: [3, 6.5] }, { f: 'y-', a: [19, 25], z: [3, 6.5] }] },
+        { id: 'aduL', x0: 4, x1: 22, y0: 143, y1: 171, z0: 0, h: 18, rh: 6, mat: 'new', in: NEWB, open: [
+          { f: 'y-', a: [6, 9.5], z: [0, 7], k: 'door' }, { f: 'y-', a: [12, 19], z: [3, 6.5] }, { f: 'y-', a: [6, 11], z: [11.5, 15] }, { f: 'y-', a: [14, 20], z: [11.5, 15] },
+          { f: 'x-', a: [150, 156], z: [3, 6.5] }, { f: 'x-', a: [160, 166], z: [11.5, 15] },
+          { f: 'x+', a: [148, 154], z: [3, 6.5] }, { f: 'x+', a: [158, 166], z: [11.5, 15] }] },
+        { id: 'aduR', x0: 28, x1: 46, y0: 143, y1: 171, z0: 0, h: 18, rh: 6, mat: 'new', in: NEWB, open: [
+          { f: 'y-', a: [30, 33.5], z: [0, 7], k: 'door' }, { f: 'y-', a: [36, 43], z: [3, 6.5] }, { f: 'y-', a: [30, 35], z: [11.5, 15] }, { f: 'y-', a: [38, 44], z: [11.5, 15] },
+          { f: 'x+', a: [150, 156], z: [3, 6.5] }, { f: 'x+', a: [160, 166], z: [11.5, 15] },
+          { f: 'x-', a: [148, 154], z: [3, 6.5] }, { f: 'x-', a: [158, 166], z: [11.5, 15] }] },
+      ];
+      const PINS = [
+        { unit: 1, at: [21, 37, 18], in: ALL },
+        { unit: 2, at: [21, 116, 18], in: ALL },
+        { tag: 'Garages', at: [33, 75, 4], alt: [1, 75, 4], in: ['today'] },
+        { unit: 3, at: [33, 75, 4.5], alt: [1, 75, 4.5], in: NEWB, add: true, block: 'garage' },
+        { unit: 4, at: [13, 157, 26], in: NEWB, add: true, block: 'aduL' },
+        { unit: 5, at: [37, 157, 26], in: NEWB, add: true, block: 'aduR' },
+        { unit: 6, at: [17, 75, 25], in: ['max'], add: true, block: 'upper' },
+        { lbl: '50 ft', at: [25, -4.5, 0], in: ALL },
+        { lbl: '175 ft', at: [55, 118, 0], alt: [-5, 118, 0], in: ALL },
+        { street: 'Hobart Ave', at: [44, -20, 0], alt: [6, -20, 0], in: ALL },
+      ];
+      const SCENES = { today: 'today: 2 homes', by_right: 'by right: 5 homes', max: 'at its most: 6 homes' };
+      const axo = { th: -32, ph: 34, scen: 'max', grow: {} };
+      let pinEls = [];
+
+      function hull(points) {
+        const P = points.map((p) => [p[0], p[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        const lo = [], up = [];
+        for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+        for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+        up.pop(); lo.pop();
+        return lo.concat(up);
+      }
+      function outward(p, c) {
+        const a = p[0], b = p[1], d = p[2];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+        let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const m = Math.hypot(n[0], n[1], n[2]) || 1;
+        n = n.map((x) => x / m);
+        const cen = [0, 1, 2].map((i) => p.reduce((s, q) => s + q[i], 0) / p.length);
+        if ((cen[0] - c[0]) * n[0] + (cen[1] - c[1]) * n[1] + (cen[2] - c[2]) * n[2] < 0) n = n.map((x) => -x);
+        return n;
+      }
+      function boxFaces(x0, x1, y0, y1, z0, z1, top) {
+        const F = [
+          { f: 'y-', n: [0, -1, 0], p: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]] },
+          { f: 'y+', n: [0, 1, 0], p: [[x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1]] },
+          { f: 'x-', n: [-1, 0, 0], p: [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]] },
+          { f: 'x+', n: [1, 0, 0], p: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]] },
+        ];
+        if (top) F.push({ f: 'top', n: [0, 0, 1], p: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] });
+        return F;
+      }
+      function ridge(x0, x1, y0, y1, zr) {
+        const W = x1 - x0, D = y1 - y0, xc = (x0 + x1) / 2, yc = (y0 + y1) / 2;
+        return D >= W ? [[xc, y0 + W / 2, zr], [xc, y1 - W / 2, zr]] : [[x0 + D / 2, yc, zr], [x1 - D / 2, yc, zr]];
+      }
+      function hipFaces(x0, x1, y0, y1, z, h) {
+        const o = 0.8; x0 -= o; x1 += o; y0 -= o; y1 += o;
+        const [r0, r1] = ridge(x0, x1, y0, y1, z + h);
+        const c = [(x0 + x1) / 2, (y0 + y1) / 2, z];
+        const faces = (y1 - y0) >= (x1 - x0)
+          ? [[[x0, y0, z], [x1, y0, z], r0], [[x1, y1, z], [x0, y1, z], r1], [[x1, y0, z], [x1, y1, z], r1, r0], [[x0, y1, z], [x0, y0, z], r0, r1]]
+          : [[[x0, y1, z], [x0, y0, z], r0], [[x1, y0, z], [x1, y1, z], r1], [[x0, y0, z], [x1, y0, z], r1, r0], [[x1, y1, z], [x0, y1, z], r0, r1]];
+        return faces.map((p) => ({ p, n: outward(p, c), roof: true }));
+      }
+      const roofOn = (B) => B.rh && (!B.roofIn || B.roofIn.includes(axo.scen));
+
+      function renderAxo() {
+        const th = axo.th * Math.PI / 180, ph = axo.ph * Math.PI / 180;
+        const ct = Math.cos(th), st = Math.sin(th), sp = Math.sin(ph), cp = Math.cos(ph);
+        const proj = (X, Y, Z) => {
+          const x = X - 25, y = Y - 87.5, xr = x * ct - y * st, yr = x * st + y * ct;
+          return [xr, -(yr * sp + Z * cp), yr * cp - Z * sp];
+        };
+        const visible = (n) => (n[0] * st + n[1] * ct) * cp - n[2] * sp < -1e-6;
+
+        // Fit the full max scenario so switching scenarios never rescales the view.
+        let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity;
+        const grow = (p) => { mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); };
+        [BASE.x0, BASE.x1].forEach((X) => [BASE.y0, BASE.y1].forEach((Y) => { grow(proj(X, Y, 0)); grow(proj(X, Y, BASE.z0)); }));
+        BLOCKS.forEach((B) => [B.x0, B.x1].forEach((X) => [B.y0, B.y1].forEach((Y) => grow(proj(X, Y, B.z0 + B.h + B.rh)))));
+        const K = Math.min((AXW - 70) / (mxx - mnx), (AXH - 64) / (mxy - mny));
+        const OX = AXW / 2 - K * (mnx + mxx) / 2, OY = AXH / 2 - K * (mny + mxy) / 2;
+        const S = (X, Y, Z) => { const p = proj(X, Y, Z); return [OX + p[0] * K, OY + p[1] * K, p[2]]; };
+        const pts = (arr) => arr.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+        const out = ['<defs><pattern id="axo-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" style="stroke:var(--m-edge);stroke-width:1.3;stroke-opacity:.6"/></pattern></defs>'];
+        const poly = (P3, fill, stroke = true) => out.push('<polygon points="' + pts(P3.map((q) => S(q[0], q[1], q[2]))) + '" style="fill:' + fill +
+          (stroke ? ';stroke:var(--m-edge);stroke-opacity:.5;stroke-width:1;stroke-linejoin:round' : '') + '"/>');
+        const flat = (x0, x1, y0, y1, fill, stroke) => poly([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], fill, !!stroke);
+        const depth = (P3) => P3.reduce((s, q) => s + proj(q[0], q[1], q[2])[2], 0) / P3.length;
+
+        // Model base, street, lot
+        boxFaces(BASE.x0, BASE.x1, BASE.y0, BASE.y1, BASE.z0, 0, false).forEach((F) => { if (visible(F.n)) poly(F.p, ink('--m-board', shade(F.n))); });
+        flat(BASE.x0, BASE.x1, BASE.y0, BASE.y1, ink('--m-ground'), true);
+        flat(BASE.x0, BASE.x1, -27, -9, ink('--m-street'));
+        flat(BASE.x0, BASE.x1, -9, 0, ink('--m-walk'));
+        flat(0, 50, 0, 175, ink('--m-lot'));
+        const paved = ink('--m-paved');
+        flat(37, 50, 0, 96, paved); flat(29, 37, 54, 96, paved); flat(18, 22, 0, 20, paved);
+        if (axo.scen !== 'today') flat(41, 45, 96, 143, paved);
+
+        const present = BLOCKS.filter((B) => B.in.includes(axo.scen) && (axo.grow[B.id] ?? 1) > 0.002);
+
+        // Shadows on the ground
+        const sx = LIGHT[0] / -LIGHT[2], sy = LIGHT[1] / -LIGHT[2];
+        present.forEach((B) => {
+          const t = axo.grow[B.id] ?? 1, zt = B.z0 + B.h * t, g = [];
+          [B.x0, B.x1].forEach((X) => [B.y0, B.y1].forEach((Y) => { g.push(S(X + B.z0 * sx, Y + B.z0 * sy, 0)); g.push(S(X + zt * sx, Y + zt * sy, 0)); }));
+          if (roofOn(B)) ridge(B.x0, B.x1, B.y0, B.y1, zt + B.rh * t).forEach((r) => g.push(S(r[0] + r[2] * sx, r[1] + r[2] * sy, 0)));
+          out.push('<polygon points="' + pts(hull(g)) + '" style="fill:var(--m-edge);fill-opacity:.15"/>');
+        });
+
+        // Lot line
+        out.push('<polygon points="' + pts([[0, 0, 0], [50, 0, 0], [50, 175, 0], [0, 175, 0]].map((q) => S(q[0], q[1], q[2]))) +
+          '" style="fill:none;stroke:var(--m-line);stroke-width:2.6;stroke-linejoin:round"/>');
+
+        // Buildings, far to near
+        const drawOpening = (B, o, t) => {
+          const z0 = B.z0 + o.z[0] * t, z1 = B.z0 + o.z[1] * t, e = 0.12;
+          let q, n;
+          if (o.f === 'x+') { q = [[B.x1 + e, o.a[0], z0], [B.x1 + e, o.a[1], z0], [B.x1 + e, o.a[1], z1], [B.x1 + e, o.a[0], z1]]; n = [1, 0, 0]; }
+          else if (o.f === 'x-') { q = [[B.x0 - e, o.a[0], z0], [B.x0 - e, o.a[1], z0], [B.x0 - e, o.a[1], z1], [B.x0 - e, o.a[0], z1]]; n = [-1, 0, 0]; }
+          else if (o.f === 'y-') { q = [[o.a[0], B.y0 - e, z0], [o.a[1], B.y0 - e, z0], [o.a[1], B.y0 - e, z1], [o.a[0], B.y0 - e, z1]]; n = [0, -1, 0]; }
+          else { q = [[o.a[0], B.y1 + e, z0], [o.a[1], B.y1 + e, z0], [o.a[1], B.y1 + e, z1], [o.a[0], B.y1 + e, z1]]; n = [0, 1, 0]; }
+          const k = o.k || 'glass';
+          poly(q, k === 'glass' ? ink('--m-glass') : ink('--m-door', shade(n)));
+          if (k === 'gdoor') {
+            [0.25, 0.5, 0.75].forEach((fr) => {
+              const zz = z0 + (z1 - z0) * fr, a = S(q[0][0], q[0][1], zz), b = S(q[1][0], q[1][1], zz);
+              out.push('<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" style="stroke:var(--m-edge);stroke-opacity:.35;stroke-width:1"/>');
+            });
+          }
+        };
+        present
+          .map((B) => ({ B, d: proj((B.x0 + B.x1) / 2, (B.y0 + B.y1) / 2, B.z0 + B.h / 2)[2] }))
+          .sort((a, b) => b.d - a.d)
+          .forEach(({ B }) => {
+            const t = axo.grow[B.id] ?? 1, z1 = B.z0 + B.h * t;
+            const [wTok, rTok] = MAT[typeof B.mat === 'function' ? B.mat(axo.scen) : B.mat];
+            const hasRoof = roofOn(B);
+            let faces = boxFaces(B.x0, B.x1, B.y0, B.y1, B.z0, z1, !hasRoof).map((F) => Object.assign(F, { tok: F.f === 'top' ? rTok : wTok }));
+            if (hasRoof) faces = faces.concat(hipFaces(B.x0, B.x1, B.y0, B.y1, z1, B.rh * t).map((F) => Object.assign(F, { tok: rTok })));
+            faces.filter((F) => visible(F.n)).map((F) => Object.assign(F, { d: depth(F.p) })).sort((a, b) => b.d - a.d).forEach((F) => {
+              const f = shade(F.n), tint = /^--m-(new|conv)/.test(F.tok);
+              poly(F.p, ink(F.tok, tint ? 1 : f));
+              if (tint && f < 0.8) poly(F.p, 'url(#axo-shade)', false);
+              if (F.f && F.f !== 'top' && B.open) B.open.filter((o) => o.f === F.f && (!o.in || o.in.includes(axo.scen))).forEach((o) => drawOpening(B, o, t));
+            });
+          });
+
+        $('#axo').innerHTML = out.join('');
+
+        // HTML labels keep a readable size at any screen width.
+        pinEls.forEach(({ p, el }) => {
+          const on = p.in.includes(axo.scen);
+          el.hidden = !on;
+          if (!on) return;
+          const s = S(...(p.alt && !visible([1, 0, 0]) ? p.alt : p.at));
+          el.style.left = (s[0] / AXW * 100).toFixed(2) + '%';
+          el.style.top = (s[1] / AXH * 100).toFixed(2) + '%';
+          el.style.opacity = p.block && (axo.grow[p.block] ?? 1) < 1 ? '0' : '1';
+        });
+      }
+
+      /* The site plan: the street at the left on wide screens, at the foot on phones. */
+      function renderPlan() {
+        const wrap = $('#planWrap'), svg = $('#plan'), s = axo.scen;
+        const land = wrap.clientWidth >= 480;
+        const T = land ? (X, Y) => [Y + 36, X + 13] : (X, Y) => [X + 13, 175 - Y + 13];
+        svg.setAttribute('viewBox', land ? '0 0 226 76' : '0 0 76 226');
+        // The type never drops under 12px on the screen, whatever size the drawing comes out.
+        const fs = land ? Math.max(4.2, 12.5 * 226 / wrap.clientWidth) : Math.max(3.6, 12 * 226 / svg.clientHeight), pr = land ? Math.max(4.4, fs + 0.2) : fs + 0.2;
+        const f2 = (n) => n.toFixed(2);
+        const o = [];
+        const R = (x0, x1, y0, y1, cls) => {
+          const a = T(x0, y0), b = T(x1, y1);
+          o.push('<rect x="' + f2(Math.min(a[0], b[0])) + '" y="' + f2(Math.min(a[1], b[1])) + '" width="' + f2(Math.abs(a[0] - b[0])) + '" height="' + f2(Math.abs(a[1] - b[1])) + '" class="' + cls + '"/>');
+        };
+        const L = (P, cls) => o.push('<polyline points="' + P.map((p) => T(p[0], p[1]).map(f2).join(',')).join(' ') + '" class="' + cls + '"/>');
+        const text = (X, Y, str, cls, rot, size) => {
+          const [u, v] = T(X, Y);
+          o.push('<text x="' + f2(u) + '" y="' + f2(v) + '" class="' + cls + '" font-size="' + (size || fs) + '" text-anchor="middle" dominant-baseline="central"' +
+            (rot ? ' transform="rotate(' + rot + ' ' + f2(u) + ' ' + f2(v) + ')"' : '') + '>' + str + '</text>');
+        };
+        const pin = (X, Y, n, add) => {
+          const [u, v] = T(X, Y);
+          o.push('<circle cx="' + f2(u) + '" cy="' + f2(v) + '" r="' + pr + '" class="p-pin' + (add ? ' is-new' : '') + '"/>');
+          o.push('<text x="' + f2(u) + '" y="' + f2(v) + '" class="p-pnum' + (add ? ' is-new' : '') + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central">' + n + '</text>');
+        };
+        const dimLine = (a, b, label, tx, ty, rot) => {
+          L([a, b], 'p-dim');
+          const A = T(a[0], a[1]), B = T(b[0], b[1]);
+          const horizontal = Math.abs(A[1] - B[1]) < 0.01;
+          [A, B].forEach((P) => o.push(horizontal
+            ? '<line x1="' + f2(P[0]) + '" y1="' + f2(P[1] - 1.6) + '" x2="' + f2(P[0]) + '" y2="' + f2(P[1] + 1.6) + '" class="p-dim"/>'
+            : '<line x1="' + f2(P[0] - 1.6) + '" y1="' + f2(P[1]) + '" x2="' + f2(P[0] + 1.6) + '" y2="' + f2(P[1]) + '" class="p-dim"/>'));
+          text(tx, ty, label, 'p-tf', rot);
+        };
+
+        o.push('<defs><pattern id="cs-hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.2" class="p-hatch"/></pattern></defs>');
+        R(-13, 63, -30, -9, 'p-street');
+        R(-13, 63, -9, 0, 'p-walk');
+        R(0, 50, 0, 175, 'p-lot');
+        R(37, 50, 0, 96, 'p-paved'); R(29, 37, 54, 96, 'p-paved'); R(18, 22, 0, 20, 'p-paved');
+        if (s !== 'today') R(41, 45, 96, 143, 'p-paved');
+        L([[0, 15], [50, 15]], 'p-set');
+        if (s !== 'today') L([[4, 136], [4, 171], [46, 171], [46, 136]], 'p-aduset');
+        R(5, 37, 20, 54, 'p-ex p-bld');
+        R(5, 29, 54, 96, (s === 'today' ? 'p-ex' : 'p-cv') + ' p-bld');
+        R(5, 37, 96, 136, 'p-ex p-bld');
+        if (s === 'max') R(5, 29, 54, 96, 'p-upper');
+        if (s !== 'today') { R(4, 22, 143, 171, 'p-nw p-bld'); R(28, 46, 143, 171, 'p-nw p-bld'); }
+        R(0, 50, 0, 175, 'p-lotline');
+        pin(21, 37, 1); pin(21, 116, 2);
+        if (s === 'today') text(17, 75, 'garages', 'p-t p-t--bld', land ? 0 : -90);
+        else pin(17, s === 'max' ? 66 : 75, 3, true);
+        if (s === 'max') pin(17, 86, 6, true);
+        if (s !== 'today') { pin(13, 157, 4, true); pin(37, 157, 5, true); }
+        text(25, -19.5, 'Hobart Ave', 'p-t', land ? -90 : 0);
+        dimLine([55, 0], [55, 175], '175 ft', 59, 87.5, land ? 0 : -90);
+        dimLine([0, 180], [50, 180], '50 ft', 25, 184, land ? -90 : 0);
+
+        svg.innerHTML = o.join('');
+        svg.setAttribute('aria-label', 'Site plan of the lot, ' + SCENES[s]);
+        $('#planScen').textContent = { today: 'Today, 2 homes', by_right: 'By right, 5 homes', max: 'Max, 6 homes' }[s];
+        $('#planCap').textContent = 'Street at ' + (land ? 'left' : 'bottom') + '. Gray dashes: 15-ft front setback.' + (s === 'today' ? '' : ' Red dashes: 4-ft ADU setback.') + (s === 'max' ? ' Hatching: the upper unit over the garage ADU.' : '');
+      }
+
+      function setScenario(s, animate) {
+        const prev = axo.scen;
+        axo.scen = s;
+        $$('[data-scen]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scen === s)));
+        $$('#homes tbody tr').forEach((tr) => tr.classList.toggle('is-off', !tr.dataset.in.split(' ').includes(s)));
+        $('#axo').setAttribute('aria-label', 'Massing model of the lot ' + SCENES[s]);
+        renderPlan();
+        const fresh = BLOCKS.filter((B) => B.in.includes(s) && !B.in.includes(prev));
+        if (!animate || reduceMotion || !fresh.length) { axo.grow = {}; renderAxo(); return; }
+        const t0 = performance.now();
+        fresh.forEach((B) => { axo.grow[B.id] = 0; });
+        const step = (now) => {
+          if (axo.scen !== s) return;
+          let done = true;
+          fresh.forEach((B, i) => {
+            const k = Math.min(1, Math.max(0, (now - t0 - i * 160) / 650));
+            axo.grow[B.id] = 1 - Math.pow(1 - k, 3);
+            if (k < 1) done = false;
+          });
+          if (done) axo.grow = {};
+          renderAxo();
+          if (!done) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      function wireRenders() {
+        const overlay = $('#axoPins');
+        pinEls = PINS.map((p) => {
+          const el = document.createElement('span');
+          if (p.unit) { el.className = 'cs-pin' + (p.add ? ' is-new' : ''); el.textContent = p.unit; }
+          else if (p.tag) { el.className = 'cs-lbl is-tag'; el.textContent = p.tag; }
+          else if (p.street) { el.className = 'cs-lbl is-street'; el.textContent = p.street; }
+          else { el.className = 'cs-lbl'; el.textContent = p.lbl; }
+          overlay.appendChild(el);
+          return { p, el };
+        });
+        $$('[data-scen]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.scen !== axo.scen) setScenario(b.dataset.scen, true); }));
+        const turn = $('#turn'), slider = $('#turnSlider'), wrap = $('#axoWrap');
+        const setTurn = (deg) => {
+          axo.th = Math.max(-60, Math.min(60, deg));
+          slider.style.setProperty('--p', ((axo.th + 60) / 120).toFixed(4));
+          renderAxo();
+        };
+        turn.addEventListener('input', () => setTurn(+turn.value));
+        let drag = null;
+        wrap.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          drag = { x: e.clientX, th: axo.th };
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+          wrap.classList.add('is-drag');
+        });
+        wrap.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          setTurn(drag.th + (e.clientX - drag.x) / wrap.clientWidth * 120);
+          turn.value = Math.round(axo.th);
+        });
+        const end = () => { drag = null; wrap.classList.remove('is-drag'); };
+        wrap.addEventListener('pointerup', end);
+        wrap.addEventListener('pointercancel', end);
+        let lastW = 0;
+        const onResize = () => { const w = $('#planWrap').clientWidth; if (w !== lastW) { lastW = w; renderPlan(); } };
+        if (window.ResizeObserver) new ResizeObserver(onResize).observe($('#planWrap'));
+        else window.addEventListener('resize', onResize);
+      }
+
+      /* LP return by purchase price, from the same model */
+      function buildPriceChart() {
+        const prices = [1200000, 1300000, 1400000, 1500000, 1580000, 1700000, 1800000, 1980000];
+        const rows = prices.map((price) => ({ price, v: raiseModel({ price, rent: 4.5, cap: 0.05, cost: 1 }).lpIrr }));
+        const lo = -0.1, hi = Math.max(0.4, Math.ceil((Math.max(...rows.map((r) => r.v)) + 0.03) * 20) / 20);
+        const X = (v) => ((v - lo) / (hi - lo) * 100).toFixed(2);
+        let h = '<div class="cs-paxis"><span></span><span class="cs-pt">' +
+          [[-0.1, MINUS + '10%'], [0, '0%'], [0.15, '15%'], [0.3, '30%']].map(([v, t]) => '<span style="left:' + X(v) + '%">' + t + '</span>').join('') +
+          '</span><span></span></div>';
+        rows.forEach((r) => {
+          const a = +X(Math.min(0, r.v)), b = +X(Math.max(0, r.v));
+          const cls = r.v < 0 ? 'is-neg' : r.v >= 0.15 ? 'is-clear' : '';
+          h += '<div class="cs-prow' + (r.price === 1580000 ? ' is-base' : '') + '"><span class="cs-pl">$' + (r.price / 1e6).toFixed(2) + 'M</span>' +
+            '<span class="cs-pt"><b class="zero" style="left:' + X(0) + '%"></b><b class="hurdle" style="left:' + X(0.15) + '%"></b>' +
+            '<i class="' + cls + '" style="left:' + a + '%;width:' + Math.max(0.6, b - a).toFixed(2) + '%"></i></span>' +
+            '<span class="cs-pv">' + pct(r.v) + '</span></div>';
+        });
+        $('#priceChart').innerHTML = h;
+      }
+
+      /* The playground: the same model, live */
+      function wirePlayground() {
+        const ins = { price: $('#inPrice'), rent: $('#inRent'), cap: $('#inCap'), cost: $('#inCost') };
+        const setP = (el) => el.parentElement.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)).toFixed(4));
+        let queued = false, sayTimer = 0;
+        const run = (announce) => {
+          queued = false;
+          Object.values(ins).forEach(setP);
+          const p = { price: +ins.price.value, rent: +ins.rent.value, cap: +ins.cap.value / 100, cost: +ins.cost.value / 100 };
+          $('#oPrice').textContent = usd(p.price);
+          $('#oRent').textContent = '$' + p.rent.toFixed(2);
+          $('#oCap').textContent = (p.cap * 100).toFixed(2) + '%';
+          $('#oCost').textContent = ins.cost.value + '%';
+          ins.price.setAttribute('aria-valuetext', usd(p.price));
+          ins.rent.setAttribute('aria-valuetext', '$' + p.rent.toFixed(2) + ' per sq ft');
+          ins.cap.setAttribute('aria-valuetext', (p.cap * 100).toFixed(2) + '%');
+          ins.cost.setAttribute('aria-valuetext', ins.cost.value + '% of the estimate');
+          const u = underwrite(p), r = raiseModel(p), own = ownerNet(p);
+          const verdict = r.lpIrr >= 0.15 && r.refiGap >= 0 ? 'raise_ready' : u.created > 0 ? 'works_as_home' : 'does_not_work';
+          const out = {
+            inputs: { price: p.price, rent_psf: p.rent, exit_cap: r4(p.cap), build_cost: Math.round(u.buildAll) },
+            noi: Math.round(u.noi),
+            all_in_cost: Math.round(u.allIn),
+            yield_on_cost: r4(u.yoc),
+            value_created: Math.round(u.created),
+            raise: { deal_irr: r4(r.dealIrr), lp_irr: r4(r.lpIrr), gp_take: Math.round(r.gpTake), refi_gap: Math.round(r.refiGap) },
+            owner_occupant_monthly: Math.round(own),
+            verdict,
+          };
+          $('#pgOut').innerHTML = highlight(JSON.stringify(out, null, 2));
+          const created = (u.created < 0 ? MINUS : '') + '$' + Math.round(Math.abs(u.created) / 1000).toLocaleString('en-US');
+          $('#tYoc').textContent = num1(u.yoc);
+          $('#tCreated').textContent = created;
+          $('#tLp').textContent = num1(r.lpIrr);
+          $('#tLpUnit').classList.toggle('is-gone', !isFinite(r.lpIrr));
+          $('#tOwner').textContent = usd(own);
+          if (!announce) return;
+          clearTimeout(sayTimer);
+          sayTimer = setTimeout(() => {
+            $('#pgSay').textContent = 'Yield on cost ' + pct(u.yoc) + '. Value created ' + created + 'k. LP net IRR ' + pct(r.lpIrr) +
+              '. Owner-occupant ' + usd(own) + ' a month. Verdict: ' + verdict.replace(/_/g, ' ') + '.';
+          }, 700);
+        };
+        const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => run(true)); } };
+        Object.values(ins).forEach((el) => el.addEventListener('input', schedule));
+        $('#pgReset').addEventListener('click', () => { ins.price.value = 1580000; ins.rent.value = 4.5; ins.cap.value = 5; ins.cost.value = 100; run(true); });
+        run(false);
+      }
+
+      /* The way back to the contents, once they have scrolled away */
+      function wireToToc() {
+        const link = $('.cs-to-toc'), toc = $('.cs-toc');
+        if (!link || !toc) return;
+        // A scroll check, not an observer: a jump straight past the list still counts.
+        let queued = false;
+        const check = () => { queued = false; link.classList.toggle('is-shown', toc.getBoundingClientRect().bottom < 0); };
+        addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+        check();
+      }
+
+      /* Boot */
+      $$('code.json').forEach((el) => { el.innerHTML = highlight(el.textContent); });
+      wireSend();
+      wireRenders();
+      setScenario('max', false);
+      buildPriceChart();
+      wirePlayground();
+      wireToToc();
+    })();
+  </script>
+  <!-- chrome:script -->
+  <script>
+    // Chrome: the Night and Day words, the menu sheet, the phone disclosures,
+    // the copy-email button and the masthead wordmark. Stamped by build-pages.js.
+    (function () {
+      const root = document.documentElement;
+
+      // Edition.
+      const choices = document.querySelectorAll('[data-edition-choice]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const apply = (edition) => {
+        root.dataset.edition = edition;
+        choices.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.editionChoice === edition)));
+        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        if (themeColor && ground) themeColor.setAttribute('content', ground);
+      };
+      apply(root.dataset.edition === 'day' ? 'day' : 'night');
+      choices.forEach((b) => b.addEventListener('click', () => {
+        apply(b.dataset.editionChoice);
+        try { localStorage.setItem('edition', b.dataset.editionChoice); } catch (err) { /* storage blocked */ }
+      }));
+
+      // Menu sheet: a native modal dialog. Escape, the close button and a tap on
+      // the scrim close it, and focus goes back to Menu. A link closes it too;
+      // when the link is to a section of this page, focus moves to that section
+      // once the sheet has closed, so the next Tab carries on from there.
+      const sheet = document.getElementById('menu');
+      const opener = document.querySelector('[data-menu-open]');
+      if (sheet && opener && typeof sheet.showModal === 'function') {
+        let target = null;
+        // After a tap no ring on Menu or its X (site.css); Safari would draw one.
+        addEventListener('pointerdown', () => root.setAttribute('data-tap', ''), true);
+        addEventListener('keydown', () => root.removeAttribute('data-tap'), true);
+        opener.addEventListener('click', () => { sheet.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+        sheet.addEventListener('close', () => {
+          opener.setAttribute('aria-expanded', 'false');
+          const to = target;
+          target = null;
+          if (to) {
+            // Focusable for this one visit, without a ring around the section.
+            if (!to.hasAttribute('tabindex')) {
+              to.setAttribute('tabindex', '-1');
+              to.setAttribute('data-sheet-target', '');
+              to.addEventListener('blur', () => { to.removeAttribute('tabindex'); to.removeAttribute('data-sheet-target'); }, { once: true });
+            }
+            to.focus({ preventScroll: true });
+            return;
+          }
+          if (document.activeElement === document.body || sheet.contains(document.activeElement)) opener.focus({ preventScroll: true });
+        });
+        // A tap on the sheet's own padding lands on the dialog too, so test the point.
+        sheet.addEventListener('click', (e) => {
+          const r = sheet.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          const link = e.target.closest('a');
+          if (link && !e.defaultPrevented && (link.getAttribute('href') || '').startsWith('#')) target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          if ((e.target === sheet && outside) || link || e.target.closest('[data-menu-close]')) sheet.close();
+        });
+      }
+
+      // Phones: each [data-fold] block closes into a list row. Its title gets a
+      // disclosure button; from 600px up the button is taken out again.
+      const phone = window.matchMedia('(max-width: 599px)');
+      const folds = [...document.querySelectorAll('[data-fold]')];
+      const setOpen = (block, open) => {
+        block.querySelector('.fold-btn').setAttribute('aria-expanded', String(open));
+        block.classList.toggle('is-closed', !open);
+        block.querySelector('[data-fold-body]').hidden = !open;
+      };
+      const fold = () => folds.forEach((block, i) => {
+        const title = block.querySelector('.fold-head h3');
+        const body = block.querySelector('[data-fold-body]');
+        if (!title || !body) return;
+        let button = title.querySelector('.fold-btn');
+        if (phone.matches && !button) {
+          if (!body.id) body.id = `fold-${i + 1}`;
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'fold-btn';
+          button.setAttribute('aria-controls', body.id);
+          button.append(...title.childNodes);
+          button.insertAdjacentHTML('beforeend', '<svg class="fold-chev" aria-hidden="true"><use href="#i-chev"/></svg>');
+          button.addEventListener('click', () => setOpen(block, button.getAttribute('aria-expanded') !== 'true'));
+          title.append(button);
+          setOpen(block, false);
+        } else if (!phone.matches && button) {
+          button.querySelector('.fold-chev').remove();
+          title.append(...button.childNodes);
+          button.remove();
+          block.classList.remove('is-closed');
+          body.hidden = false;
+        }
+      });
+      fold();
+      phone.addEventListener('change', fold);
+
+      // Copy email: the address sits base64-encoded in data-email, and the
+      // status line beside the button reports.
+      document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+        const label = copyButton.querySelector('[data-copy-label]');
+        const original = label.textContent;
+        const status = copyButton.parentElement.querySelector('.copy-status');
+        const say = (message) => { if (status) status.textContent = message; };
+        let reset = 0;
+        const copied = (email) => {
+          clearTimeout(reset);
+          label.textContent = 'Copied';
+          reset = setTimeout(() => { label.textContent = original; }, 2000);
+          say(`${email} is ready to paste.`);
+        };
+        copyButton.addEventListener('click', () => {
+          let email = '';
+          try { email = atob(copyButton.dataset.email || ''); } catch (err) { email = ''; }
+          if (!email) { say('Couldn\u2019t find the email address.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => copied(email), () => say(`Copy didn\u2019t work. The address is ${email}.`));
+            return;
+          }
+          say(`The address is ${email}.`);
+        });
+      });
+
+      // On a page with a cover, the masthead wordmark waits until the nameplate
+      // scrolls up to the masthead's issue line, 38px down, before one prints
+      // over the other.
+      const masthead = document.querySelector('.masthead');
+      const nameplate = document.querySelector('.nameplate');
+      if (masthead && nameplate && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
+        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      }
+    })();
+  </script>
+  <!-- /chrome:script -->
+</body>
+</html>

@@ -94,11 +94,11 @@ jobs:
   browser:
     name: Browser checks (non-blocking)
     runs-on: ubuntu-latest
-    # Overflow, first-screen boxes, the menu from the keyboard, forced colours,
-    # more contrast, print page counts, the Writing pages (their poems'
-    # lines, Serotiny's chapters and how each piece prints) and 05 Consulting
-    # (its first screen, copy buttons and the rate card on one Letter page),
-    # in headless Chrome. Advisory for now.
+    # Overflow, first-screen boxes, text against what is behind it (pictures
+    # included), the menu from the keyboard, the copy-email button, forced
+    # colours, more contrast, print page counts and the Writing pages (their
+    # poems' lines, Serotiny's chapters and how each piece prints), in
+    # headless Chrome. Advisory for now.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -109,4 +109,4 @@ jobs:
       - name: Install dev dependencies
         run: npm ci
       - name: Run check-browser.js
-        run: node check-browser.js overflow first-screen menu tool-keys forced-colors more-contrast print writing consulting
+        run: node check-browser.js overflow first-screen contrast menu copy-email tool-keys forced-colors more-contrast print writing

@@ -1,10 +1,17 @@
-# Redesign plan
+# Redesign plan (history)
 
-October 2026, written at step 3 of the brand work and kept current. How the
+Finished in December 2026, with the Winter issue. Kept as a record of how the
+autumn design reached the site; nothing here is still to do. Four things changed
+along the way: Consulting (05) was retired in December 2026, the last tools went
+straight to the winter look instead of autumn's (steps 7 and 8), the engravings
+moved to `art/autumn-2026/`, and `orale.html`, a private app, kept its own look. How the site works now is in the [README](README.md) and
+[`brand.md`](brand.md).
+
+October 2026, written at step 3 of the brand work. How the
 approved design in `kit.html` reaches every page, in what order, and what the
 new Consulting section looks like. Built from an inventory of every file, three
 competing architecture proposals, a consulting draft and a critic's review.
-Brand reasoning stays in [`brand.md`](brand.md).
+Brand reasoning is in [`art/autumn-2026/brand.md`](art/autumn-2026/brand.md).
 
 ## Decided by Ben
 
@@ -79,7 +86,7 @@ the site still works from a plain checkout with no build step.
 | memorial-preferences.html | Print form | M | exactly one page at Letter and A4, `print=1` |
 | 404.html | Field page | S | noindex, root-absolute links |
 | consulting.html + 3 pages | Resource doc (from Markdown) | L | new |
-| orale.html | Private app: head stamp only | S | storage key, single-user flow |
+| orale.html | Private app: left as it is | S | storage key, single-user flow |
 | cmp-case-study.html | Frozen (exempt) | - | noindex, untouched |
 | kit.html | Specimen, noindex | - | the reference for every template |
 
@@ -90,8 +97,7 @@ plus the four Consulting cards, README, CI. `styles.css` is deleted at the end.
 ## Build order and releases
 
 GitHub Pages serves `main`, so the home page and the pages it links first must
-all be on the new design before anything merges. Status, end of October 2026: steps 0 to
-6 are done and Release 1 is the next merge. Release 2 is what remains.
+all be on the new design before anything merges.
 
 | Step | Work | Done when | Status |
 | --- | --- | --- | --- |
@@ -102,10 +108,10 @@ all be on the new design before anything merges. Status, end of October 2026: st
 | 4 | Writing: index, essays, poems, Serotiny | body text hashes match the originals | done |
 | 5 | Consulting: front page, rate card, problems, perspective | content approved by Ben | done |
 | 6 | Share cards for every page (four new ones for Consulting) and new plates to go with them, the site icon, the manifest, the rate card's slogan cut, `brand.md` brought up to date | no old palette or fonts on any card; icon reads at 16, 32 and 180 pixels | done |
-| **Release 1** | Squash-merge to `main`: everything above | the home page, résumé, Writing and Consulting fully new, and the links to them | next |
-| 7 | Decision Assist and Native Plant Finder on the tool template, each with its plate (the balance, the poppies) | agent contract unchanged | to do |
-| 8 | The three memorial tools (Memorial Pamphlet, Service of Life, Memorial Preferences) on the tool template, with the candle plate; `orale.html` takes the head; delete `styles.css` and the old fonts only it loads (Inter, JetBrains Mono, Zilla Slab) | printouts unchanged on paper; PENDING in `test/chrome.test.js` empty | to do |
-| **Release 2** | Merge to `main` | whole site on the new design | |
+| **Release 1** | Squash-merge to `main`: everything above | the home page, résumé, Writing and Consulting fully new, and the links to them | done, October 28, 2026 |
+| 7 | Decision Assist and Native Plant Finder on the tool template, each with its plate (the balance, the poppies) | agent contract unchanged | done in winter's look |
+| 8 | The three memorial tools (Memorial Pamphlet, Service of Life, Memorial Preferences) on the tool template, with the candle plate; delete `styles.css` and the old fonts only it loads (Inter, JetBrains Mono, Zilla Slab) | printouts unchanged on paper; PENDING in `test/chrome.test.js` empty | done in winter's look |
+| **Release 2** | Merge to `main` | whole site on the new design | goes out with Winter 2026 |
 
 ## Consulting
 
