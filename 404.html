@@ -26,8 +26,8 @@
   <link rel="preload" href="/assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/tokens.css">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/tokens.css?v=2">
+  <link rel="stylesheet" href="/site.css?v=2">
   <!-- /chrome:head -->
 </head>
 <body>
@@ -90,7 +90,7 @@
 
   <main id="main">
     <section class="nf" data-edition="night" aria-labelledby="nf-heading">
-      <div class="nf-pic"><picture class="pic pic--fade"><source type="image/avif" srcset="/images/winter-2026/lot-empty-800.avif 800w, /images/winter-2026/lot-empty-1600.avif 1600w" sizes="(min-width: 720px) 72vw, 100vw"><img src="/images/winter-2026/lot-empty.jpg" width="800" height="578" alt=""></picture></div>
+      <div class="nf-pic"><picture class="pic pic--foot pic--side"><source media="(max-width: 719px) and (max-height: 480px)" type="image/avif" srcset="/images/winter-2026/lot-empty-fade-side-1200.avif"><source media="(max-width: 719px)" type="image/avif" srcset="/images/winter-2026/lot-empty-fade-phone-1200.avif"><source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/images/winter-2026/lot-empty-fade-tablet-660.avif"><source media="(min-aspect-ratio: 19/10)" type="image/avif" srcset="/images/winter-2026/lot-empty-open-wide-800.avif 800w, /images/winter-2026/lot-empty-open-wide-1600.avif 1600w" sizes="72vw"><source type="image/avif" srcset="/images/winter-2026/lot-empty-open-800.avif 800w, /images/winter-2026/lot-empty-open-1600.avif 1600w" sizes="72vw"><img src="/images/winter-2026/lot-empty-open.jpg" width="800" height="578" alt=""></picture></div>
       <div class="wrap">
         <div class="nf-copy">
           <h1 class="nf-line" id="nf-heading"><span>My initials are BS.</span><span>The work isn&rsquo;t.</span></h1>
@@ -246,15 +246,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

@@ -210,6 +210,11 @@ const MARKER = /<!-- (\/?)chrome:([a-z]+)(?: (\{.*?\}))? -->/g;
 
 // ------------------------------------------------------------ regions ----
 
+// A browser may keep a file from GitHub Pages for ten minutes, so a page that
+// needs new styles asks for them under a new name. Raise this when site.css or
+// tokens.css changes along with the pages.
+const STYLE_VERSION = 2;
+
 function head(ctx) {
   const { root, theme } = ctx;
   // Icon links carry a version so browsers drop a cached old mark (generate-icons.js).
@@ -239,8 +244,8 @@ function head(ctx) {
     '  })();',
     '</script>',
     ...preload,
-    `<link rel="stylesheet" href="${root}tokens.css">`,
-    `<link rel="stylesheet" href="${root}site.css">`,
+    `<link rel="stylesheet" href="${root}tokens.css?v=${STYLE_VERSION}">`,
+    `<link rel="stylesheet" href="${root}site.css?v=${STYLE_VERSION}">`,
   ];
 }
 
@@ -500,15 +505,15 @@ const CHROME_SCRIPT = `<script>
       });
     });
 
-    // On a page with a cover, the masthead wordmark waits until the nameplate
-    // scrolls up to the masthead's issue line, 38px down, before one prints
-    // over the other.
+    // On a page with a cover, the bar's ground and wordmark wait until the
+    // nameplate has scrolled up past the top. A busy phone can hand over two
+    // readings at once, so the last one counts.
     const masthead = document.querySelector('.masthead');
     const nameplate = document.querySelector('.nameplate');
     if (masthead && nameplate && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-      }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+      new IntersectionObserver((entries) => {
+        masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+      }).observe(nameplate);
     }
   })();
 </script>`;

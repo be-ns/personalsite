@@ -483,12 +483,12 @@ async function printCounts(browser, base) {
         });
         const sheet = document.querySelector('.resume-sheet');
         const grounds = [document.documentElement, document.body, sheet].map((el) => getComputedStyle(el).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)');
-        return { hidden, grounds, ink: getComputedStyle(sheet).color, grain: getComputedStyle(document.body, '::after').display };
+        return { hidden, grounds, ink: getComputedStyle(sheet).color, grain: [document.body, sheet].map((el) => getComputedStyle(el).backgroundImage).join() };
       });
       check(!shown.hidden.length, `resume.html?version=${version}: ${shown.hidden.join(', ')} still print (${edition})`);
       check(!shown.grounds.length, `resume.html?version=${version}: print paints a ground, ${shown.grounds.join(', ')} (${edition})`);
       check(shown.ink === DAY_INK, `resume.html?version=${version}: the sheet prints in ${shown.ink}, not the Day ink, ${DAY_INK} (${edition})`);
-      check(shown.grain === 'none', `resume.html?version=${version}: the page prints its grain (${edition})`);
+      check(!shown.grain.includes('grain'), `resume.html?version=${version}: the page prints its grain (${edition})`);
       await close();
     }
   }
@@ -661,7 +661,7 @@ async function writing(browser, base) {
           hidden, grounds, keep,
           ink: getComputedStyle(main).color,
           title: getComputedStyle(document.querySelector('h1')).color,
-          grain: getComputedStyle(document.body, '::after').display,
+          grain: [...document.querySelectorAll('body, body *')].some((el) => [null, '::before', '::after'].some((p) => getComputedStyle(el, p).backgroundImage.includes('grain'))),
           marks: marks.length,
           lost: marks.filter((cs) => !drawn(cs)).length,
           endKept: !end || getComputedStyle(end).breakBefore === 'avoid',
@@ -672,7 +672,7 @@ async function writing(browser, base) {
       check(!shown.grounds.length, `${file}: print paints a ground, ${shown.grounds.join(', ')} (${edition})`);
       check(shown.ink === DAY_INK && shown.title === DAY_INK, `${file}: prints in ${shown.ink} and ${shown.title}, not the Day ink, ${DAY_INK} (${edition})`);
       check(!shown.keep, `${file}: ${shown.keep} stanzas or machine blocks may split across pages (${edition})`);
-      check(shown.grain === 'none', `${file}: the page prints its grain (${edition})`);
+      check(!shown.grain, `${file}: the page prints its grain (${edition})`);
       check(shown.endKept, `${file}: the year and end mark may print on a page of their own (${edition})`);
       if (file !== 'writings.html') check(shown.marks > 0 && !shown.lost, `${file}: ${shown.lost} of ${shown.marks} marks (end mark, chapter rules) are drawn as backgrounds and drop out with Background graphics off (${edition})`);
       // The last sheet carries the piece, not only its year and the ©:
@@ -856,6 +856,8 @@ function readText() {
   };
   const ratio = (p, q) => { const [hi, lo] = [lum(p), lum(q)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
   const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+  // The grain is part of the ground it is printed on. Anything else painted there is a picture.
+  const grainOnly = (image) => !image.includes('gradient') && (image.match(/url\([^)]*\)/g) || ['']).every((url) => url.includes('/grain-'));
   const pictures = [...document.querySelectorAll('img, canvas, video')].filter((el) => el.getClientRects().length).map((el) => ({ el, r: el.getBoundingClientRect() }));
   const out = { solid: [], onPicture: [] };
   window.__overPicture = [];   // the text nodes to read from the screen
@@ -881,7 +883,7 @@ function readText() {
       const s = getComputedStyle(a);
       fg.a *= Number(s.opacity);
       if (bg) continue;
-      if (s.backgroundImage !== 'none') painted = true;
+      if (s.backgroundImage !== 'none' && !grainOnly(s.backgroundImage)) painted = true;
       const c = parse(s.backgroundColor);
       if (c && c.a === 1) bg = c;
       else if (c && c.a > 0) painted = true;

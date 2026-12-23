@@ -127,10 +127,11 @@ wear the current look. To start a new one:
    `BACK_ISSUES` (`test/icons.test.js`) and `FROZEN` (`generate-og-images.js`).
    `autumn-2026.html` and `test/autumn.test.js` are the pattern.
 2. **Name the new one.** Change `issue` in `site.json`.
-3. **Set its look.** Edit `theme.json`, run `npm run tokens`, then adjust `site.css`. The
-   portrait's filter is `#firelight` in `index.html`: change it by hand to match
-   `texture.photo`. Rewrite the season's half of `brand.md` and move the old one to
-   `art/SEASON-YEAR/`.
+3. **Set its look.** Edit `theme.json`, run `npm run tokens`, then adjust `site.css`. Raise
+   `STYLE_VERSION` in `build-pages.js`, so no browser pairs the new pages with the old styles.
+   The grain and the portrait are printed from `texture` by
+   `python art/winter-2026/export.py grain portrait`: run it again after changing them.
+   Rewrite the season's half of `brand.md` and move the old one to `art/SEASON-YEAR/`.
 4. **Write the cover.** Rewrite the cover, the letter, the contents and the cover story in
    `index.html`. The tools and the writing stay. Add the closed issue to Back issues.
 5. **Draw the pictures.** Keep the scripts in `art/SEASON-YEAR/` and the files in

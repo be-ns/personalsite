@@ -45,8 +45,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -90,11 +90,11 @@
       .opener { grid-template-columns: minmax(0, 1fr) clamp(20rem, 29vw, 26rem); padding-block: var(--space-4) var(--space-5); }
       .opener-art .pic { aspect-ratio: 3 / 2; }
     }
-    /* The crop cuts the candle, so its foot goes dark. A band wide for its
-       height frames the flame and lets the candle go. */
-    .opener-art .pic { --fade-to: 30%; }
-    @media (max-width: 839px) and (min-height: 700px) { .opener-art .pic { max-height: 16rem; } }
-    @media (min-width: 600px) and (max-width: 839px), (max-width: 839px) and (max-height: 699px) { .opener-art img { object-position: 50% 30%; } }
+    /* On a screen with 700px to spare the picture takes 16rem. Asked of svh, the
+       height with Safari's bars showing, not of the window (min-height: 700px):
+       that turns true on an iPhone as the bars tuck away, and the picture grew
+       under your thumb. */
+    @media (max-width: 839px) { .opener-art .pic { max-height: min(16rem, max(var(--art-height), (100svh - 699px) * 99)); } }
 
     /* ---------- The two sides ----------
        Under 1024px a switch shows one side at a time; from there up both show,
@@ -334,7 +334,7 @@
           <h1 class="opener-title" id="sol-heading"><span class="phrase">Service of Life</span> Builder</h1>
           <p class="t-deck">Build a memorial or funeral liturgy in the Anglican tradition (its order of prayers, readings, and commendation), then print a clean order of service. Adapt or skip any part to fit the family.</p>
         </div>
-        <div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/candle-480.avif 480w, images/winter-2026/candle-960.avif 960w" sizes="(min-width: 840px) 26rem, 100vw"><img src="images/winter-2026/candle.jpg" width="960" height="960" alt=""></picture></div>
+        <div class="opener-art"><picture class="pic pic--foot"><source media="(max-width: 413px), (max-width: 839px) and (max-height: 480px)" type="image/avif" srcset="images/winter-2026/candle-fade-phone-960.avif"><source media="(min-width: 600px) and (max-width: 839px)" type="image/avif" srcset="images/winter-2026/candle-fade-tablet-960.avif"><source media="(max-width: 599px)" type="image/avif" srcset="images/winter-2026/candle-fade-large-960.avif"><source type="image/avif" srcset="images/winter-2026/candle-open-960.avif"><img src="images/winter-2026/candle-fade.jpg" width="960" height="960" alt=""></picture></div>
       </section>
 
       <!-- Phones and tablets: one side at a time -->
@@ -2038,15 +2038,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

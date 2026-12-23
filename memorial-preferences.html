@@ -44,8 +44,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -81,12 +81,26 @@
     /* The paper fills its frame, so the picture runs edge to edge at any height
        and the crop keeps the pencil's point and the line it draws. */
     .opener { --opener-needs: 35rem; }
-    .opener-art .pic { --fade-to: 30%; }
     .opener-art img { width: 100%; object-position: 50% 62%; }
-    /* Above the words the crop cuts the paper at its top edge too, so it goes dark at both. */
-    @media (max-width: 839px) { .opener-art .pic { --fade-dir: to bottom; --fade-to: 34%; --fade-foot: 30%; } }
+    @media (max-width: 839px) {
+      /* Above the words the crop cuts the paper at its top edge too, so it goes
+         dark at both, as every picture does (site.css, .pic--foot). But here the
+         band is as tall as the words leave it, so no file fits every phone and
+         the fade is laid over the picture live. It is the only one: the browser
+         blends it again each time it scrolls by. The ramp ends in nothing, not in
+         white, which leaves a pale line where an edge falls between two pixels,
+         and the top layer keeps the plate exactly the page's black. */
+      .opener-art .pic { --cooling: color-mix(in srgb, var(--palette-ember) 84%, #000); --dull-red: color-mix(in srgb, var(--palette-filament) 42%, #000); --nearly-out: color-mix(in srgb, var(--palette-filament) 9%, #000); isolation: isolate; }
+      .opener-art .pic::before {
+        content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; background-blend-mode: multiply;
+        background-image:
+          linear-gradient(to bottom, #000, var(--nearly-out) 5.44%, var(--dull-red) 13.6%, var(--cooling) 23.8%, transparent 34%),
+          linear-gradient(to top, #000, var(--nearly-out) 4.8%, var(--dull-red) 12%, var(--cooling) 21%, transparent 30%);
+      }
+      .opener-art .pic::after { background: var(--grain) var(--art-ground); mix-blend-mode: lighten; }
+    }
     /* On the smallest phones a shorter band keeps the button on the first screen. */
-    @media (max-width: 359px) and (max-height: 699px) { .opener-art .pic { max-height: 4.75rem; } }
+    @media (max-width: 359px) { .opener-art .pic { max-height: min(var(--art-height), max(4.75rem, (100svh - 699px) * 99)); } }
 
     /* ---------- Three steps ---------- */
     .mpw-steps { list-style: none; border-top: 1px solid var(--ink-quiet); }
@@ -252,7 +266,7 @@
           <button type="button" class="btn btn--spot" id="btn-print">Print the worksheet</button>
           <p class="t-note">Prints on a single page, Letter or A4. Only the worksheet prints, none of this webpage around it.</p>
         </div>
-        <div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/pencil-480.avif 480w, images/winter-2026/pencil-960.avif 960w" sizes="(min-width: 840px) 40vw, 100vw"><img src="images/winter-2026/pencil.jpg" width="960" height="960" alt=""></picture></div>
+        <div class="opener-art"><picture class="pic"><source media="(min-width: 840px)" type="image/avif" srcset="images/winter-2026/pencil-open-960.avif"><source media="(min-width: 840px)" srcset="images/winter-2026/pencil-fade.jpg"><source type="image/avif" srcset="images/winter-2026/pencil-480.avif 480w, images/winter-2026/pencil-960.avif 960w" sizes="100vw"><img src="images/winter-2026/pencil.jpg" width="960" height="960" alt=""></picture></div>
       </section>
 
       <div class="mpw-spread">
@@ -579,15 +593,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

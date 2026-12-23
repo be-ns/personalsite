@@ -46,8 +46,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -75,7 +75,7 @@
        measure, the chapters as light numerals (with a list of them to jump
        to), the machine's voice set apart in the label face, and the feedback
        box the draft asks for. The text and its paragraphs are site.css's .prose. */
-    .lr-band { position: relative; background: var(--ground); color: var(--ink); }
+    .lr-band { position: relative; background: var(--grain) var(--ground); color: var(--ink); }
     .lr-band-grid { display: grid; gap: var(--space-5) var(--layout-column-gap); padding-bottom: var(--space-6); }
     .lr-band-copy { display: grid; justify-items: start; align-content: end; gap: var(--space-3); }
     .lr-title { font: var(--type-display-weight) clamp(4rem, 2rem + 8vw, 9rem) / 0.9 var(--font-display); letter-spacing: -0.04em; }
@@ -103,7 +103,7 @@
        waits at the foot of the screen once the list has scrolled away, and
        takes you back to it; it comes to rest after the last paragraph. Wide
        screens keep the list itself in view. Without script it is always there. */
-    .to-chapters { position: sticky; bottom: var(--space-4); z-index: 2; justify-self: end; gap: 0.5em; margin-top: var(--space-6); background: var(--ground); transition: opacity var(--motion-duration-short), visibility var(--motion-duration-short); }
+    .to-chapters { position: sticky; bottom: var(--space-4); z-index: 2; justify-self: end; gap: 0.5em; margin-top: var(--space-6); background: var(--grain) var(--ground); transition: opacity var(--motion-duration-short), visibility var(--motion-duration-short); }
     .to-chapters .ico { rotate: -90deg; }
     .js .to-chapters:not(.is-shown) { opacity: 0; visibility: hidden; }
 
@@ -113,7 +113,7 @@
       .lr-text .dropcap::first-letter { font-size: 1em; -webkit-initial-letter: 2; initial-letter: 2; }
     }
 
-    .feedback { display: grid; justify-items: start; gap: var(--space-4); max-width: var(--layout-measure); margin-top: var(--space-8); padding: var(--space-5) var(--space-5) var(--space-6); background: var(--surface); font-size: clamp(1.0625rem, 0.97rem + 0.4vw, 1.1875rem); }
+    .feedback { display: grid; justify-items: start; gap: var(--space-4); max-width: var(--layout-measure); margin-top: var(--space-8); padding: var(--space-5) var(--space-5) var(--space-6); background: var(--grain) var(--surface); font-size: clamp(1.0625rem, 0.97rem + 0.4vw, 1.1875rem); }
     .feedback p { max-width: 28em; font: var(--type-deck-weight) var(--type-deck-size) / 1.4 var(--font-text); text-wrap: pretty; }
 
     @media (min-width: 1024px) {
@@ -198,7 +198,7 @@
             <p class="t-deck piece-deck">A father loads a dying phone with everything he knows, for a daughter who is leaving and doesn't want it.</p>
             <p class="t-byline">By Ben Siverly, <span class="piece-date">July 2026</span>, <span data-read="piece-body">23</span> min read</p>
           </div>
-          <div class="lr-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/cone-480.avif 480w, images/winter-2026/cone-960.avif 960w" sizes="(min-width: 1024px) 58vw, (min-width: 600px) 50vw, 100vw"><img src="images/winter-2026/cone.jpg" width="960" height="960" alt=""></picture></div>
+          <div class="lr-art"><picture class="pic pic--foot"><source media="(max-width: 599px), (min-width: 720px) and (max-width: 1023px) and (max-height: 480px)" type="image/avif" srcset="images/winter-2026/cone-fade-phone-960.avif"><source media="(min-width: 1100px) and (max-height: 760px) and (min-aspect-ratio: 19/10)" type="image/avif" srcset="images/winter-2026/cone-open-wide-960.avif"><source media="(min-width: 1100px) and (min-height: 930px)" type="image/avif" srcset="images/winter-2026/cone-open-tall-960.avif"><source media="(min-width: 1100px)" type="image/avif" srcset="images/winter-2026/cone-open-960.avif"><source type="image/avif" srcset="images/winter-2026/cone-fade-576.avif 576w, images/winter-2026/cone-fade-960.avif 960w" sizes="50vw"><img src="images/winter-2026/cone-fade.jpg" width="960" height="960" alt=""></picture></div>
         </div>
       </header>
       <div class="wrap lr-grid">
@@ -351,8 +351,9 @@
       const link = document.querySelector('.to-chapters');
       if (!list || !link) return;
       if (!('IntersectionObserver' in window)) { link.classList.add('is-shown'); return; }
-      new IntersectionObserver(([entry]) => {
-        link.classList.toggle('is-shown', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      new IntersectionObserver((entries) => {
+        const now = entries[entries.length - 1];
+        link.classList.toggle('is-shown', !now.isIntersecting && now.boundingClientRect.top < 0);
       }).observe(list);
     })();
   </script>
@@ -497,15 +498,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

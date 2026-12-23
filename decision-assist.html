@@ -44,8 +44,8 @@
   <link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tokens.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <!-- /chrome:head -->
 
   <!-- Structured data -->
@@ -84,11 +84,9 @@
     .tool h1:focus, .tool h1:focus-visible { outline: none; }
 
     .intro-example .plate-title { margin-bottom: var(--space-2); }
-    /* The shortest phones: a smaller title keeps Begin on the first screen. */
-    @media (max-width: 430px) and (max-height: 599px) { .opener-title { font-size: 2.25rem; } }
-    /* The picture's foot sinks into the black, so a phone's crop never cuts
-       through the bright reflection there. */
-    .opener-art .pic { --fade-to: 16%; }
+    /* The shortest phones, 599px and under with Safari's bars showing (svh, which
+       stays put as they tuck away): a smaller title keeps Begin on the first screen. */
+    @media (max-width: 430px) { .opener-title { font-size: clamp(2.25rem, (100svh - 599px) * 99, 2.75rem); } }
 
     /* ---------- Ranked rows: the example and the sheet ----------
        A row stands on a hairline and its score is drawn along it. The bar is
@@ -628,7 +626,7 @@
               '<p class="t-deck">Compare your options against what actually matters to you. See which one comes out ahead.</p>' +
               '<button type="button" class="btn btn--spot" id="intro-begin">Begin ' + ARROW + '</button>' +
             '</div>' +
-            '<div class="opener-art"><picture class="pic pic--fade"><source type="image/avif" srcset="images/winter-2026/balance-480.avif 480w, images/winter-2026/balance-960.avif 960w" sizes="(min-width: 840px) 22rem, 100vw"><img src="images/winter-2026/balance.jpg" width="960" height="960" alt=""></picture></div>' +
+            '<div class="opener-art"><picture class="pic pic--foot"><source media="(max-width: 839px)" type="image/avif" srcset="images/winter-2026/balance-fade-phone-960.avif"><source type="image/avif" srcset="images/winter-2026/balance-open-960.avif"><img src="images/winter-2026/balance-fade.jpg" width="960" height="960" alt=""></picture></div>' +
             '<div class="intro-how">' +
               '<h2 class="t-kicker">How it works</h2>' +
               '<ol class="intro-steps">' +
@@ -1701,15 +1699,15 @@
         });
       });
 
-      // On a page with a cover, the masthead wordmark waits until the nameplate
-      // scrolls up to the masthead's issue line, 38px down, before one prints
-      // over the other.
+      // On a page with a cover, the bar's ground and wordmark wait until the
+      // nameplate has scrolled up past the top. A busy phone can hand over two
+      // readings at once, so the last one counts.
       const masthead = document.querySelector('.masthead');
       const nameplate = document.querySelector('.nameplate');
       if (masthead && nameplate && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          masthead.toggleAttribute('data-cover-gone', entry.intersectionRatio < 1);
-        }, { rootMargin: '-38px 0px 0px 0px', threshold: [0, 1] }).observe(nameplate);
+        new IntersectionObserver((entries) => {
+          masthead.toggleAttribute('data-cover-gone', !entries[entries.length - 1].isIntersecting);
+        }).observe(nameplate);
       }
     })();
   </script>

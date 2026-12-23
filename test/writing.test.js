@@ -357,7 +357,7 @@ test('reading times agree: the index and the home page count each piece\'s own t
 
 // One picture a piece: the one at its head is the one beside its entry on
 // the index, on the home page's shelf and on its share card.
-const plate = (el) => (/^images\/winter-2026\/([a-z-]+)\.jpg$/.exec(findAll(el, (e) => e.tag === 'img').map((e) => e.attrs.src)[0]) || [])[1];
+const plate = (el) => (/^images\/winter-2026\/([a-z-]+?)(?:-fade)?\.jpg$/.exec(findAll(el, (e) => e.tag === 'img').map((e) => e.attrs.src)[0]) || [])[1];
 
 test('each piece opens on its own picture, the one its index entry and its share card show', () => {
   const seen = new Map();

@@ -72,11 +72,6 @@
       },
       "grain-blend": {
         "$value": "normal"
-      },
-      "field-grain-opacity": {
-        "$type": "number",
-        "$value": 0.3,
-        "$description": "Grain on the red field."
       }
     },
     "day": {
@@ -113,10 +108,6 @@
       },
       "grain-blend": {
         "$value": "multiply"
-      },
-      "field-grain-opacity": {
-        "$type": "number",
-        "$value": 0.3
       }
     }
   },
@@ -965,7 +956,7 @@
     }
   },
   "texture": {
-    "$description": "Grain is an inline SVG tile of fine film grain: soft light and dark specks on separate noise channels, so it shows on coal and on frost. Low gain and a low threshold give many faint specks instead of a few bright ones (bright ones read as dust at 1x). The light channel is softer than the dark one. Opacity and blend come from the edition. The portrait's print is a filter, #firelight in index.html, with the photo numbers typed in by hand.",
+    "$description": "Grain is an inline SVG tile of fine film grain: soft light and dark specks on separate noise channels, so it shows on coal and on frost. Low gain and a low threshold give many faint specks instead of a few bright ones (bright ones read as dust at 1x). The light channel is softer than the dark one. Opacity and blend come from the edition. The site prints it from grain-night and grain-day, two small tiles with that opacity already in them: the inline one is a filter the browser runs again for every strip of page it paints, so only the share cards use it. After changing a grain number, or the portrait's photo numbers, run art/winter-2026/export.py grain portrait.",
     "grain": {
       "$value": {
         "baseFrequency": 1.2,
@@ -979,6 +970,8 @@
         "dark": "#0D0908"
       }
     },
+    "grain-night": { "$type": "image", "$value": "images/winter-2026/grain-night.png" },
+    "grain-day": { "$type": "image", "$value": "images/winter-2026/grain-day.png" },
     "photo": {
       "$value": {
         "shadows": "#160D0B",

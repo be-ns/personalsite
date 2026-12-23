@@ -54,7 +54,7 @@ test('the privacy line says what is true now that the edition is remembered', ()
 });
 
 test('the opener shows the tool\'s own picture, and the work surface no fields', () => {
-  assert.match(fn('renderIntro'), /images\/winter-2026\/matrix\.jpg/);
+  assert.match(fn('renderIntro'), /<img src="images\/winter-2026\/matrix-fade\.jpg"/);
   for (const name of ['renderScoring', 'renderResults', 'renderPrint']) {
     assert.doesNotMatch(fn(name), /field-spot|field-leaf|class="[^"]*\b(rim|fade|seal)\b/, `${name} keeps the surface calm`);
   }
