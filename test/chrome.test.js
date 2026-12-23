@@ -138,8 +138,8 @@ test('the press refuses what the grammar does not allow', () => {
 });
 
 // ---------------------------------------------------------------- freeze ----
-// The chrome froze once the home page and Life Strategy shipped (step 2 of
-// redesign-plan.md). From here on every page's masthead, menu sheet, head
+// The chrome froze once the home page and Life Strategy shipped, early in the
+// autumn redesign. From here on every page's masthead, menu sheet, head
 // links, colophon and chrome script come from the one set of partials in
 // build-pages.js, with no per-page hand edits:
 //

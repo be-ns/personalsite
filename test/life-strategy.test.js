@@ -1,6 +1,6 @@
 'use strict';
 
-// Life Strategy Matrix on the new design (redesign-plan.md, step 2). The agent
+// Life Strategy Matrix on the new design. The agent
 // contract has its own tests; these hold what the restyle promised besides:
 // the one-page plan prints the same words, the tool's keys leave the menu
 // sheet alone, and the page makes no promise the chrome would break.

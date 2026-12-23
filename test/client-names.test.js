@@ -1,6 +1,6 @@
 'use strict';
 
-// No client names (redesign-plan.md, QA every step). Some names stay off the
+// No client names. Some names stay off the
 // site. They live only in a local list, .client-names at the repo root, which
 // .gitignore keeps out of the repo: one name a line, blank lines and lines
 // starting with # ignored. When the list is here, every page, every Markdown

@@ -1,5 +1,5 @@
 {
-  "$comment": "The Writing pages' words, captured from each page at 561e4c4, before the redesign set them as the 04 Writing supplement (redesign-plan.md, step 4). test/writing.test.js holds the pages to it: every paragraph, chapter marker and machine line of the essays and Serotiny, every line and stanza of the poems, and every entry of the index, in order. The only text the move may change is listed in \"allowedChanges\", each with the reason; change this file only together with the words, on purpose. Where I'm from joined in December 2026, and its own capturedFrom says where its words came from.",
+  "$comment": "The Writing pages' words, captured from each page at 561e4c4, before the autumn redesign set them as the 04 Writing supplement. test/writing.test.js holds the pages to it: every paragraph, chapter marker and machine line of the essays and Serotiny, every line and stanza of the poems, and every entry of the index, in order. The only text the move may change is listed in \"allowedChanges\", each with the reason; change this file only together with the words, on purpose. Where I'm from joined in December 2026, and its own capturedFrom says where its words came from.",
   "capturedFrom": "561e4c4",
   "allowedChanges": [
     {
