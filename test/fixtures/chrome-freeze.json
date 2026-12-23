@@ -1,5 +1,5 @@
 {
-  "$comment": "The frozen chrome (redesign-plan.md, step 2): sha256 of each shared region (head, top, colophon, script) as stamped on the frozen pages, with the per-page parameters taken out (see the freeze in test/chrome.test.js). Change these only in a commit that changes the chrome on purpose, and say why there.",
+  "$comment": "The frozen chrome: sha256 of each shared region (head, top, colophon, script) as stamped on the frozen pages, with the per-page parameters taken out (see the freeze in test/chrome.test.js). Change these only in a commit that changes the chrome on purpose, and say why there.",
   "frozenAt": "Step 2: the home page and Life Strategy Matrix on the new design",
   "changes": [
     "Step 5, script: the copy-email part binds every [data-copy-email] button, not only the first, each reporting in the status line beside it, so the Consulting pages' own Ask for a first conversation button and the colophon's both work. The colophon's consulting line is a site.json switch and is taken out before fingerprinting, like the home colophon's own lines.",

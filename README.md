@@ -95,7 +95,6 @@ images/                    Each issue's pictures, the share cards (og-*.png, 120
 generate-og-images.js      Draws the share cards in headless Chrome with the site's own CSS and fonts (npm run generate-og)
 generate-icons.js          Draws apple-touch-icon.png and the manifest's icons from favicon.svg (npm run generate-icons)
 check-browser.js           Headless-Chrome checks: overflow, first screen, contrast, menu, copy email, tool keys, print, Writing, agent contract
-redesign-plan.md           How the autumn redesign reached every page (history)
 test/                      Test suite (node:test, no dependencies)
 test/page-sandbox.js       Runs a page's scripts in node:vm to read its WebMCP tools and URL parameters
 test/fixtures/             The agent contract, captured before any tool was restyled, the chrome freeze, and the resume's and Writing's words

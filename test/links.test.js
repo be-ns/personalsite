@@ -118,8 +118,7 @@ test('the essay outlived the department: where-im-from.html is in the sitemap an
 // What an offer looks like, each with a sample it must catch. A piece that
 // needs one of these words for something else narrows the line on purpose.
 const OFFERS = [
-  { what: 'a rate', re: /\$\s?\d[\d,.]*\s*(?:an?|per|\/)\s*(?:hour|hr|day|week)\b/i, catches: ['$250 an hour', '$2,000/day', '$250 per hr'] },
-  { what: 'the old rate', re: /\$250\b/, catches: ['By the hour $250'] },
+  { what: 'a rate', re: /\$\s?\d[\d,.]*\s*(?:an?|per|\/)\s*(?:hour|hr|day|week)\b|\b(?:by the hour|hourly)\b[^$]{0,40}\$\s?\d/i, catches: ['$100 an hour', '$2,000/day', '$100 per hr', 'By the hour ......... $100', 'Hourly: $100'] },
   { what: 'clients', re: /\bclients\b/i, catches: ['I take a few clients at a time'] },
   { what: 'the pitch', re: /\bfirst conversation\b|\brate card\b|\bhelping small companies\b/i, catches: ['Ask for a first conversation', 'The rate card', 'Now helping small companies'] },
   { what: 'an old address', re: new RegExp(OLD.map((page) => page.replace('.', '\\.')).join('|')), catches: OLD.map((page) => `https://bensiverly.com/${page}`) },
