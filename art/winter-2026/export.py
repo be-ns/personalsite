@@ -61,6 +61,7 @@ SHOWN.update({                                                                  
     'pencil-open':       ('pencil',    None, dict(bottom=(0, .30)), (960,)),
     'cone-open':         ('cone',      (0, .069, 1, .862), FOOT, (960,)),
     'cone-open-wide':    ('cone',      (0, .143, 1, .714), FOOT, (960,)),            # and so on for a short, wide window
+    'cone-open-tall':    ('cone',      (0, .026, 1, .948), FOOT, (960,)),            # and for a tall one
     'lot-lit-open':      ('lot-lit',   None, dict(left=(0, .623), bottom=(0, .30)), (1000, 2000)),
     'lot-lit-open-wide': ('lot-lit',   (0, .0295, 1, .941), dict(left=(0, .623), bottom=(0, .30)), (1000, 2000)),
     'lot-lit-fade-phone': ('lot-lit',  (.1444, 0, .78125, 1), dict(bottom=(.02, .40)), (1200,)),

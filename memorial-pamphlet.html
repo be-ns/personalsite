@@ -157,9 +157,9 @@
     .pamphlet { padding: 0; border: 1px solid var(--edge); box-shadow: none; background: none; color: var(--doc-ink); }
     .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); aspect-ratio: 792 / 612; }
     .pamphlet[data-paper="a4"] .sheet { aspect-ratio: 842 / 595; }
-    .panel { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; padding: 9%; background: var(--doc-inside); overflow-wrap: anywhere; }
+    .panel { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; padding: 9%; background: var(--grain) var(--doc-inside); overflow-wrap: anywhere; }
     .panel + .panel { border-left: 1px dashed var(--doc-fold); }
-    .panel--cover, .panel--back { align-items: center; background: var(--doc-cover); text-align: center; text-wrap: balance; }
+    .panel--cover, .panel--back { align-items: center; background: var(--grain) var(--doc-cover); text-align: center; text-wrap: balance; }
     .panel--cover { padding-top: 20%; }
     .panel--back { padding-block: 19%; }
     .panel-title, .panel-closing { font: italic 400 clamp(0.9375rem, 5cqi, 1.1875rem) / 1.3 var(--font-display); }
@@ -175,7 +175,7 @@
     .panel-heading { padding-bottom: 0.75em; border-bottom: 1px solid var(--doc-rule); font: 600 0.75rem / 1.2 var(--font-label); text-transform: uppercase; color: var(--doc-quiet); }
     .panel-text { margin-top: 0.75em; font: 400 clamp(0.8125rem, 3.9cqi, 0.875rem) / 1.45 var(--font-text); white-space: pre-wrap; text-wrap: pretty; }
     .panel-placeholder { font-style: italic; color: var(--doc-quiet); }
-    .template-modern .panel--cover { background: var(--doc-dark); color: var(--doc-on-dark); }
+    .template-modern .panel--cover { background: var(--grain) var(--doc-dark); color: var(--doc-on-dark); }
     .template-modern .panel--cover :is(.panel-title, .panel-dates, .panel-photo-placeholder) { color: var(--doc-on-dark-quiet); }
     .template-modern .panel--cover :is(.panel-photo, .panel-photo-placeholder) { width: 43cqi; aspect-ratio: 7 / 8; }
     .template-modern .panel-name { font-size: clamp(1.25rem, 8.2cqi, 1.875rem); font-weight: 700; }

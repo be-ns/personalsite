@@ -108,7 +108,8 @@ type is 12px.
 - **No picture ends in a hard edge.** One that runs past its frame, such as the field or the
   milk, is lit as a single pool of light that dies before it gets there (`POOLS` in
   `art/winter-2026/export.py`). One with a reflection fades at its foot, and a full-width
-  one fades into the page below it.
+  one fades into the page below it. Where a frame can crop a dark side or top off the file,
+  the picture wears `pic--side` or `pic--top`, which lays plain shade over that edge.
 - **No words inside a picture.** Labels are HTML, so they stay sharp and can be read out.
 - **A chart can be a picture** when it is drawn from the model: the pins on the home page
   and the beads in the case study are placed by numbers the tests check.
@@ -203,4 +204,5 @@ not of the window (`test/scroll.test.js`).
 - Touch targets are 48px, or 36px with the space around them counted in.
 - Nothing is said by colour, a picture or motion alone.
 - Every page works from the keyboard, in Windows high contrast, and with more contrast.
-- Print: Day edition, no grain, no pictures.
+- Print: Day edition, no grain. Shade over a picture stays on screen: with background
+  graphics off, which is how a browser prints, it comes out as a white sheet.

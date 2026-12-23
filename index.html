@@ -69,7 +69,7 @@
     }
     /* Shade under the nav. */
     .cover::before { content: ""; position: absolute; inset: 0 0 auto 0; z-index: 1; height: 9rem; background: linear-gradient(to bottom, var(--ground), transparent); opacity: 0.86; pointer-events: none; }
-    .cover-in { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding-block: 4.75rem clamp(1.5rem, 4.5cqh, 3rem); }
+    .cover-in { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding-block: 4.75rem 3rem; padding-bottom: clamp(1.5rem, 4.5cqh, 3rem); }
     /* The issue, printed on the cover where the bar has it on every other page. */
     .cover-issue { position: absolute; top: 1.2rem; }
     .nameplate { font: var(--type-nameplate-weight) var(--type-nameplate-size) / var(--type-nameplate-line) var(--type-nameplate-family); letter-spacing: var(--type-nameplate-tracking); }
@@ -139,7 +139,7 @@
     .pins { position: relative; }
     .pins .pic { aspect-ratio: 16 / 9; background: none; }
     .pins .pic img { object-position: 50% 0; }
-    .pins .pic::after { background: var(--grain), linear-gradient(to bottom, var(--ground), transparent 4%); }
+    @media screen { .pins .pic::after { background: var(--grain), linear-gradient(to bottom, var(--ground), transparent 4%); } }
     .story-words { display: grid; justify-items: start; gap: var(--space-4); max-width: 34rem; }
     .story-words .btn { white-space: normal; }
     .pin-key { list-style: none; display: grid; gap: var(--space-4); margin-top: var(--space-5); }
