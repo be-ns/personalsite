@@ -9,6 +9,17 @@ function htmlPages() {
   return fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
 }
 
+// The notes: articles in folders, each at its own address, plain enough for an
+// e-reader. They carry no shared chrome, so htmlPages() leaves them out and
+// test/notes.test.js checks them on their own terms.
+function notePages(dir = 'notes') {
+  return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
+    const name = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) return notePages(name);
+    return name.endsWith('.html') ? [name] : [];
+  }).sort();
+}
+
 function readPage(name) {
   return fs.readFileSync(path.join(ROOT, name), 'utf8');
 }
@@ -37,4 +48,4 @@ const MOVED = {
   'consulting-perspective.html': 'where-im-from.html',
 };
 
-module.exports = { ROOT, htmlPages, readPage, inlineScripts, MOVED };
+module.exports = { ROOT, htmlPages, notePages, readPage, inlineScripts, MOVED };

@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Lint HTML with htmlhint
-        run: npx --yes htmlhint@1 "*.html"
+        run: npx --yes htmlhint@1 "*.html" "notes/**/*.html"
 
   links:
     name: Check links
