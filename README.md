@@ -88,6 +88,7 @@ memorial-preferences.html
 decision-assist.html
 writings.html              Poetry and prose
 consulting*.html           Old addresses kept so links to them still work: a closed notice and three redirects (noindex)
+notes/build-business/      The Business Behind the Build: five articles on home building, plain pages for an e-reader (noindex)
 resume.html                One-page resume on proof stock, with its four PDFs
 render-resume-pdf.js       Prints the four resume PDFs and checks them: one Letter page, the site's fonts, reading order
 assets/native-plants/      Static JSON datasets: plants, regions, nurseries, ZIP index
@@ -184,7 +185,8 @@ chrome script come from the same partials, pinned by `test/fixtures/chrome-freez
 contrast pairs the theme promises, the characters each vendored font carries, every figure on
 the home page against the case study's model, the back issue (its words, styles and links),
 the old consulting addresses (a notice and three redirects, linked from no other
-page and left out of `sitemap.xml` and `llms.txt`), and the integrity of the native-plant
+page and left out of `sitemap.xml` and `llms.txt`), the notes (one plain article a page that a
+reader app can take whole, links that land, unlisted), and the integrity of the native-plant
 datasets: every plant, ZIP code, and nursery has to reference vocabulary and regions that
 actually exist.
 

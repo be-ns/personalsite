@@ -14,7 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-const { ROOT, htmlPages, readPage } = require('./helpers');
+const { ROOT, htmlPages, notePages, readPage } = require('./helpers');
 
 const LIST = path.join(ROOT, '.client-names');
 
@@ -46,7 +46,7 @@ test('no name on the local list is on the site, in its Markdown or in the last c
   }
   const list = names();
   const texts = [
-    ...htmlPages().map((page) => [page, readPage(page)]),
+    ...[...htmlPages(), ...notePages()].map((page) => [page, readPage(page)]),
     ...markdownFiles().map((file) => [file, fs.readFileSync(path.join(ROOT, file), 'utf8')]),
     ...['llms.txt', 'sitemap.xml'].map((file) => [file, readPage(file)]),
   ];
